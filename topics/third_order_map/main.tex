@@ -1,0 +1,339 @@
+% topics/third_order_map/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-007}
+
+\title{\en{Third-order transfer maps of a drift space, a sector dipole magnet, and a quadrupole magnet}%
+       \ja{ドリフトスペース，扇型偏向磁石，四極磁石の 3 次の転送写像}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+% Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
+\slidetitle{\en{Third-order transfer maps of a drift space, a sector dipole magnet, and a quadrupole magnet}%
+            \ja{ドリフトスペース，扇型偏向磁石，四極磁石の 3 次の転送写像}}
+\slidepoint{\en{Third-order map U_ijkl from the equations of motion of Memo 2026-006}%
+            \ja{メモ 2026-006 の運動方程式から 3 次の写像 U_ijkl を求める}}
+\slidepoint{\en{Does the third-order part cancel the symplectic defect of the second-order map?}%
+            \ja{3 次の部分は 2 次の写像のシンプレクティック欠陥を打ち消すか}}
+\slidenote{\en{Continues Memo 2026-004 by one order.}\ja{メモ 2026-004 を 1 次進める。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{This memo derives the third-order transfer map ($U_{ijkl}$) of the three basic elements of \cite{2026-002} from the
+equations of motion (EOM) expanded to third order in \cite{2026-006}. The linear part is the transfer matrix of
+\cite{2026-002} and the second-order part is the map of \cite{2026-004}. The main question is the one left open in
+\cite[Sec.~7]{2026-004}: does the third-order part cancel the symplectic defect of the map truncated at second order?
+The assumptions and conventions are those of \cite{2026-004}: static magnetic field only, $k_s = 0$, constant $h$ and
+$k$ in each element, hard-edge model, a sector dipole magnet with perpendicular end faces, canonical momenta
+normalized by $P_0$, and no quadrupole curvature corrections. The phase-space vector is
+$\mathbf{u} = (x, p_x, y, p_y, z, \delta)^{\mathsf T}$. Every result is verified with sympy in the companion notebook
+\texttt{third\_order\_map.py}, and numerically against the exact EOM.}%
+\ja{本メモでは，\cite{2026-006} で 3 次まで展開した運動方程式（EOM）から，\cite{2026-002} の三つの基本要素の
+3 次の転送写像（$U_{ijkl}$）を求める。線形部分は \cite{2026-002} の転送行列，2 次の部分は \cite{2026-004} の写像である。
+主な問いは \cite[第 7 節]{2026-004} に残された問い，すなわち 3 次の部分が 2 次で打ち切った写像のシンプレクティック
+欠陥を打ち消すかどうかである。仮定と記号の規約は \cite{2026-004} と同じである。静磁場のみ，$k_s = 0$，各要素で
+$h$ と $k$ は一定，ハードエッジ模型，端面が垂直な扇型偏向磁石，$P_0$ で規格化した正準運動量，四極磁石の
+曲率補正なし。位相空間ベクトルは $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^{\mathsf T}$ である。すべての結果は，
+付随するノートブック \texttt{third\_order\_map.py} で sympy により検証し，さらに厳密な運動方程式に対して数値的にも
+確認している。}
+
+% Slides for this section.
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidepoint{\en{Same assumptions and conventions as Memo 2026-004}\ja{仮定と記号の規約はメモ 2026-004 と同じ}}
+\slidepoint{\en{Open question of Memo 2026-004: the symplectic defect}\ja{メモ 2026-004 の未解決の問い: シンプレクティック欠陥}}
+
+\section{\en{Third-order solution of the equations of motion}\ja{運動方程式の 3 次の解}}
+\label{sec:solution}
+
+\en{The EOM through third order of \cite{2026-006} are $\mathbf{u}' = \mathbf{A}\mathbf{u} + \mathbf{f}_2(\mathbf{u})
++ \mathbf{f}_3(\mathbf{u})$, where $\mathbf{f}_n$ is homogeneous of degree $n$ and follows from $H_{n+1}$. Write the
+solution as $\mathbf{u}(L) = \mathbf{M}(L)\,\mathbf{u}_0 + \mathbf{w}_2(L) + \mathbf{w}_3(L)$, where $\mathbf{w}_n$ is
+homogeneous of degree $n$ in $\mathbf{u}_0$ and $\mathbf{w}_2$ is the second-order part of \cite{2026-004}. Insert it
+into the EOM and keep the terms of degree three. Expanding $\mathbf{f}_2$ around the first-order solution,
+$\mathbf{f}_2(\mathbf{M}\mathbf{u}_0 + \mathbf{w}_2) = \mathbf{f}_2(\mathbf{M}\mathbf{u}_0)
++ D\mathbf{f}_2(\mathbf{M}\mathbf{u}_0)\,\mathbf{w}_2 + \cdots$, gives}%
+\ja{\cite{2026-006} の 3 次までの EOM は $\mathbf{u}' = \mathbf{A}\mathbf{u} + \mathbf{f}_2(\mathbf{u})
++ \mathbf{f}_3(\mathbf{u})$ である。ここで $\mathbf{f}_n$ は $n$ 次の斉次式で，$H_{n+1}$ から得られる。解を
+$\mathbf{u}(L) = \mathbf{M}(L)\,\mathbf{u}_0 + \mathbf{w}_2(L) + \mathbf{w}_3(L)$ と書く。$\mathbf{w}_n$ は $\mathbf{u}_0$ の
+$n$ 次の斉次式で，$\mathbf{w}_2$ は \cite{2026-004} の 2 次の部分である。これを EOM に代入し 3 次の項を残す。
+$\mathbf{f}_2$ を 1 次の解のまわりに
+$\mathbf{f}_2(\mathbf{M}\mathbf{u}_0 + \mathbf{w}_2) = \mathbf{f}_2(\mathbf{M}\mathbf{u}_0)
++ D\mathbf{f}_2(\mathbf{M}\mathbf{u}_0)\,\mathbf{w}_2 + \cdots$ と展開すると}
+\begin{equation}
+  \mathbf{w}_3' = \mathbf{A}\,\mathbf{w}_3 + D\mathbf{f}_2\big(\mathbf{M}(s)\mathbf{u}_0\big)\,\mathbf{w}_2(s)
+  + \mathbf{f}_3\big(\mathbf{M}(s)\mathbf{u}_0\big), \qquad \mathbf{w}_3(0) = \mathbf{0} .
+  \label{eq:w3_ode}
+\end{equation}
+\en{The variation of constants (Duhamel's formula), with $\mathbf{M}' = \mathbf{A}\mathbf{M}$, gives}%
+\ja{となる。$\mathbf{M}' = \mathbf{A}\mathbf{M}$ を用いた定数変化法（Duhamel の公式）により}
+\begin{equation}
+  \mathbf{w}_3(L) = \int_0^L \mathbf{M}(L - s)\Big[D\mathbf{f}_2\big(\mathbf{M}(s)\mathbf{u}_0\big)\,\mathbf{w}_2(s)
+  + \mathbf{f}_3\big(\mathbf{M}(s)\mathbf{u}_0\big)\Big]\,ds .
+  \label{eq:w3_duhamel}
+\end{equation}
+\en{The new ingredient with respect to \cite{2026-004} is the first term in the bracket: the second-order deviation
+$\mathbf{w}_2(s)$ at the running length $s$ is carried by the derivative of $\mathbf{f}_2$. The third-order transfer map
+is defined by}%
+\ja{\cite{2026-004} に対して新しいのは括弧内の第 1 項である。走行長 $s$ での 2 次の偏差 $\mathbf{w}_2(s)$ が，
+$\mathbf{f}_2$ の微分を通して伝わる。3 次の転送写像は}
+\begin{equation}
+  u_i(L) = \sum_j R_{ij}u_{0j} + \sum_{j \le k} T_{ijk}\,u_{0j}u_{0k}
+  + \sum_{j \le k \le l} U_{ijkl}\,u_{0j}u_{0k}u_{0l}
+  \label{eq:map3}
+\end{equation}
+\en{so that $U_{ijkl}$ is the coefficient of the monomial $u_{0j}u_{0k}u_{0l}$ in $w_{3,i}$.}%
+\ja{で定義する。したがって $U_{ijkl}$ は $w_{3,i}$ における単項式 $u_{0j}u_{0k}u_{0l}$ の係数である。}
+
+% Slides for this section.
+\slidetitle{\en{Third-order equation for the map}\ja{写像の 3 次の方程式}}
+\slidemath{\mathbf{w}_3' = \mathbf{A}\,\mathbf{w}_3 + D\mathbf{f}_2(\mathbf{M}\mathbf{u}_0)\,\mathbf{w}_2
+           + \mathbf{f}_3(\mathbf{M}\mathbf{u}_0)}
+\slidepoint{\en{New term: the second-order deviation w_2 is carried by Df_2}%
+            \ja{新しい項: 2 次の偏差 w_2 が Df_2 を通して伝わる}}
+
+\slidetitle{\en{Duhamel's formula}\ja{Duhamel の公式}}
+\slidemath{\mathbf{w}_3(L) = \int_0^L \mathbf{M}(L - s)\big[D\mathbf{f}_2(\mathbf{M}(s)\mathbf{u}_0)\,\mathbf{w}_2(s)}
+\slidemath{\qquad + \mathbf{f}_3(\mathbf{M}(s)\mathbf{u}_0)\big]\,ds}
+\slidepoint{\en{U_ijkl: coefficient of u_0j u_0k u_0l (j <= k <= l) in w_3,i}%
+            \ja{U_ijkl: w_3,i における u_0j u_0k u_0l（j ≤ k ≤ l）の係数}}
+
+\section{\en{Drift space}\ja{ドリフトスペース}}
+
+\en{With $h = 0$ the first-order solution has constant $p_x$, $p_y$, and $\delta$, and $\mathbf{f}_2$ depends only on
+these. Their second-order parts vanish, so $D\mathbf{f}_2\,\mathbf{w}_2$ gives no contribution and
+$\mathbf{w}_3 = L\,\mathbf{f}_3(\mathbf{u}_0)$ with $h = 0$:}%
+\ja{$h = 0$ のとき，1 次の解で $p_x$，$p_y$，$\delta$ は一定であり，$\mathbf{f}_2$ はこれらだけに依存する。それらの
+2 次の部分は 0 なので $D\mathbf{f}_2\,\mathbf{w}_2$ は寄与せず，$\mathbf{w}_3 = L\,\mathbf{f}_3(\mathbf{u}_0)$（$h = 0$）となる。}
+\begin{equation}
+  \begin{aligned}
+    w_{3,1} &= L\,p_{x0}\Big[\frac{p_{x0}^2 + p_{y0}^2}{2} + \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta_0^2\Big] , \\
+    w_{3,3} &= L\,p_{y0}\Big[\frac{p_{x0}^2 + p_{y0}^2}{2} + \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta_0^2\Big] , \\
+    w_{3,5} &= L\Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta_0\,(p_{x0}^2 + p_{y0}^2)
+      + L\Big(\frac{2}{\gamma_0^2} + \frac{1}{2\gamma_0^4}\Big)\delta_0^3 , \\
+    w_{3,2} &= w_{3,4} = w_{3,6} = 0 .
+  \end{aligned}
+  \label{eq:w3_drift}
+\end{equation}
+\en{Nine elements $U_{ijkl}$ are nonzero. The terms in $x$ and $y$ are the third-order expansion of the exact slope
+$p_{x,y}/R$ of the drift space.}%
+\ja{$U_{ijkl}$ のうち 9 個が 0 でない。$x$ と $y$ の項は，ドリフトスペースの厳密な傾き $p_{x,y}/R$ の 3 次までの展開である。}
+
+% Slides for this section.
+\slidetitle{\en{Drift space}\ja{ドリフトスペース}}
+\slidepoint{\en{D f_2 w_2 vanishes: w_3 = L f_3(u_0) with h = 0}\ja{Df_2 w_2 は 0: w_3 = L f_3(u_0)（h = 0）}}
+\slidemath{w_{3,1} = L\,p_{x0}\Big[\frac{p_{x0}^2 + p_{y0}^2}{2} + \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta_0^2\Big]}
+\slidemath{w_{3,5} = L\Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta_0\,(p_{x0}^2 + p_{y0}^2)}
+\slidemath{\qquad + L\Big(\frac{2}{\gamma_0^2} + \frac{1}{2\gamma_0^4}\Big)\delta_0^3}
+
+\section{\en{Sector dipole magnet and quadrupole magnet}\ja{扇型偏向磁石と四極磁石}}
+
+\en{For the sector dipole magnet ($h \neq 0$, $k = 0$, $\theta = hL$) and the quadrupole magnet ($h = 0$,
+$k = g^2 > 0$, $\varphi = gL$) the integrand of \eqref{eq:w3_duhamel} is a polynomial in $s$ times products of
+$\sin$ and $\cos$ (the dipole), or of $\sin$, $\cos$, $\sinh$, and $\cosh$ (the quadrupole), and the integrals are
+elementary. The closed forms are lengthy and are displayed row by row in the notebook. Their structure is as follows.}%
+\ja{扇型偏向磁石（$h \neq 0$，$k = 0$，$\theta = hL$）と四極磁石（$h = 0$，$k = g^2 > 0$，$\varphi = gL$）では，
+\eqref{eq:w3_duhamel} の被積分関数は，$s$ の多項式と $\sin$，$\cos$（偏向磁石），または $\sin$，$\cos$，$\sinh$，
+$\cosh$（四極磁石）の積の和であり，積分は初等関数で書ける。閉じた形は長いので，ノートブックに行ごとに示す。
+その構造は次のとおりである。}
+\begin{itemize}
+  \item \en{Sector dipole magnet: 32 nonzero elements $U_{ijkl}$, in the rows $x$, $p_x$, $y$, and $z$. The vertical
+    momentum has no third-order term, $w_{3,4} = 0$, and the horizontal momentum has the single product}%
+        \ja{扇型偏向磁石: 0 でない $U_{ijkl}$ は 32 個で，行は $x$，$p_x$，$y$，$z$ である。垂直方向の運動量に 3 次の項は
+        なく $w_{3,4} = 0$，水平方向の運動量は次の積だけをもつ。}
+\end{itemize}
+\begin{equation}
+  w_{3,2} = \frac{\sin\theta}{2}\,\delta_0\Big(p_{x0}^2 + p_{y0}^2 + \frac{\delta_0^2}{\gamma_0^2}\Big) .
+  \label{eq:w3_bend_px}
+\end{equation}
+\begin{itemize}
+  \item \en{Quadrupole magnet: 55 nonzero elements in the rows $x$, $p_x$, $y$, $p_y$, and $z$. The terms are no longer
+    only chromatic as in the second order. The term $p_x(p_x^2 + p_y^2)/2$ of $\mathbf{f}_3$ acts on the betatron
+    oscillation and produces $x_0^3$, $x_0 y_0^2$, and similar terms with $\sin 3\varphi$ and $\cosh 2\varphi$.}%
+        \ja{四極磁石: 0 でない要素は 55 個で，行は $x$，$p_x$，$y$，$p_y$，$z$ である。2 次のようにクロマティックな項だけ
+        ではない。$\mathbf{f}_3$ の項 $p_x(p_x^2 + p_y^2)/2$ がベータトロン振動に作用し，$\sin 3\varphi$ や
+        $\cosh 2\varphi$ を含む $x_0^3$，$x_0 y_0^2$ などの項を生じる。}
+  \item \en{For $k = -g^2 < 0$ the equations of the two planes are exchanged:
+    $\mathbf{w}_{3,k<0}(\mathbf{u}_0) = \mathbf{P}\,\mathbf{w}_{3,k>0}(\mathbf{P}\mathbf{u}_0)$ with the permutation
+    $\mathbf{P}$ of $(x, p_x)$ and $(y, p_y)$.}%
+        \ja{$k = -g^2 < 0$ では二つの面の方程式が入れ替わる。
+        $\mathbf{w}_{3,k<0}(\mathbf{u}_0) = \mathbf{P}\,\mathbf{w}_{3,k>0}(\mathbf{P}\mathbf{u}_0)$ であり，
+        $\mathbf{P}$ は $(x, p_x)$ と $(y, p_y)$ を入れ替える置換である。}
+  \item \en{Limits: the bend tends to the drift space for $h \to 0$, the quadrupole for $g \to 0$, and the third-order
+    terms of a thin quadrupole ($L \to 0$ with $kL$ fixed) vanish in proportion to $L$.}%
+        \ja{極限: 偏向磁石は $h \to 0$ でドリフトスペースに，四極磁石は $g \to 0$ でドリフトスペースに近づく。
+        薄肉四極磁石（$kL$ を固定して $L \to 0$）の 3 次の項は $L$ に比例して 0 になる。}
+\end{itemize}
+
+% Slides for this section.
+\slidetitle{\en{Sector dipole magnet}\ja{扇型偏向磁石}}
+\slidepoint{\en{32 nonzero U_ijkl; closed forms from Duhamel, shown in the notebook}%
+            \ja{0 でない U_ijkl は 32 個。閉じた形は Duhamel の積分で得てノートブックに示す}}
+\slidemath{w_{3,2} = \frac{\sin\theta}{2}\,\delta_0\Big(p_{x0}^2 + p_{y0}^2 + \frac{\delta_0^2}{\gamma_0^2}\Big)}
+\slidepoint{\en{w_3,4 = 0; the bend tends to the drift space for h -> 0}%
+            \ja{w_3,4 = 0。h → 0 で偏向磁石はドリフトスペースに近づく}}
+
+\slidetitle{\en{Quadrupole magnet}\ja{四極磁石}}
+\slidepoint{\en{55 nonzero U_ijkl; terms such as x_0^3 and x_0 y_0^2 appear}%
+            \ja{0 でない U_ijkl は 55 個。x_0^3 や x_0 y_0^2 などの項が現れる}}
+\slidepoint{\en{k < 0: planes exchanged, w_3(u_0) -> P w_3(P u_0)}%
+            \ja{k < 0 では面が入れ替わる: w_3(u_0) → P w_3(P u_0)}}
+\slidepoint{\en{Thin lens: third-order terms vanish in proportion to L}%
+            \ja{薄肉レンズ: 3 次の項は L に比例して 0}}
+
+\section{\en{Symplecticity of the truncated map}\ja{打ち切った写像のシンプレクティック性}}
+\label{sec:symplectic}
+
+\en{Let $\mathbf{D} = \partial\mathbf{u}(L)/\partial\mathbf{u}_0 = \mathbf{M} + \mathbf{W}_2 + \mathbf{W}_3$ with
+$\mathbf{W}_n = \partial\mathbf{w}_n/\partial\mathbf{u}_0$, which is of degree $n - 1$ in $\mathbf{u}_0$, and let
+$\mathbf{J}$ be the symplectic matrix. The exact map is symplectic, $\mathbf{D}^{\mathsf T}\mathbf{J}\mathbf{D} = \mathbf{J}$.
+For the map truncated at third order, the defect $\mathbf{D}^{\mathsf T}\mathbf{J}\mathbf{D} - \mathbf{J}$ splits by degree in
+$\mathbf{u}_0$. Degree 0 vanishes because $\mathbf{M}$ is symplectic, and the other degrees are}%
+\ja{$\mathbf{D} = \partial\mathbf{u}(L)/\partial\mathbf{u}_0 = \mathbf{M} + \mathbf{W}_2 + \mathbf{W}_3$ とおく。
+$\mathbf{W}_n = \partial\mathbf{w}_n/\partial\mathbf{u}_0$ は $\mathbf{u}_0$ の $n - 1$ 次であり，$\mathbf{J}$ はシンプレクティック行列
+とする。厳密な写像はシンプレクティックで $\mathbf{D}^{\mathsf T}\mathbf{J}\mathbf{D} = \mathbf{J}$ である。3 次で打ち切った写像では，
+欠陥 $\mathbf{D}^{\mathsf T}\mathbf{J}\mathbf{D} - \mathbf{J}$ は $\mathbf{u}_0$ の次数ごとに分かれる。0 次は $\mathbf{M}$ が
+シンプレクティックなので 0 であり，ほかの次数は}
+\begin{align}
+  \text{\en{degree 1}\ja{1 次}}:&\quad \mathbf{M}^{\mathsf T}\mathbf{J}\mathbf{W}_2 + \mathbf{W}_2^{\mathsf T}\mathbf{J}\mathbf{M} ,
+  \label{eq:defect1} \\
+  \text{\en{degree 2}\ja{2 次}}:&\quad \mathbf{M}^{\mathsf T}\mathbf{J}\mathbf{W}_3 + \mathbf{W}_3^{\mathsf T}\mathbf{J}\mathbf{M}
+    + \mathbf{W}_2^{\mathsf T}\mathbf{J}\mathbf{W}_2 ,
+  \label{eq:defect2} \\
+  \text{\en{degree 3}\ja{3 次}}:&\quad \mathbf{W}_2^{\mathsf T}\mathbf{J}\mathbf{W}_3 + \mathbf{W}_3^{\mathsf T}\mathbf{J}\mathbf{W}_2 ,
+  \label{eq:defect3}
+\end{align}
+\en{and a degree-4 term $\mathbf{W}_3^{\mathsf T}\mathbf{J}\mathbf{W}_3$. The degree-1 part \eqref{eq:defect1} vanishes
+\cite[Sec.~6]{2026-004}. For the map truncated at second order, the first defect was $\mathbf{W}_2^{\mathsf T}\mathbf{J}\mathbf{W}_2$,
+quadratic in $\mathbf{u}_0$ and nonzero for the bend and the quadrupole. The degree-2 part \eqref{eq:defect2} is exactly
+that defect plus the contribution of the third-order part.}%
+\ja{と，4 次の項 $\mathbf{W}_3^{\mathsf T}\mathbf{J}\mathbf{W}_3$ である。1 次の部分 \eqref{eq:defect1} は 0 である
+\cite[第 6 節]{2026-004}。2 次で打ち切った写像の最初の欠陥は $\mathbf{W}_2^{\mathsf T}\mathbf{J}\mathbf{W}_2$ で，
+$\mathbf{u}_0$ の 2 次であり，偏向磁石と四極磁石では 0 でなかった。2 次の部分 \eqref{eq:defect2} は，その欠陥に
+3 次の部分の寄与を加えたものである。}
+
+\en{\textbf{Result.} The degree-2 part \eqref{eq:defect2} vanishes for the drift space, the sector dipole magnet, and
+both signs of the quadrupole magnet: the third-order part cancels exactly the defect of the second-order map. The map
+truncated at third order is therefore symplectic through second order in $\mathbf{u}_0$. Its defect starts at third order,
+\eqref{eq:defect3}, which is nonzero for the bend and the quadrupole and zero for the drift space.}%
+\ja{\textbf{結果。} 2 次の部分 \eqref{eq:defect2} は，ドリフトスペース，扇型偏向磁石，および両符号の四極磁石について
+0 になる。すなわち 3 次の部分は，2 次の写像の欠陥を厳密に打ち消す。したがって 3 次で打ち切った写像は，
+$\mathbf{u}_0$ の 2 次までシンプレクティックである。その欠陥は 3 次 \eqref{eq:defect3} から始まり，偏向磁石と四極磁石では
+0 でなく，ドリフトスペースでは 0 である。}
+
+% Slides for this section.
+\slidetitle{\en{Defect of the truncated map by degree}\ja{打ち切った写像の欠陥（次数別）}}
+\slidepoint{\en{Degree 1: zero (Memo 2026-004)}\ja{1 次: 0（メモ 2026-004）}}
+\slidemath{\mathbf{M}^{\mathsf T}\mathbf{J}\mathbf{W}_2 + \mathbf{W}_2^{\mathsf T}\mathbf{J}\mathbf{M} = \mathbf{0}}
+\slidepoint{\en{Degree 2: second-order defect plus third-order part}\ja{2 次: 2 次の欠陥に 3 次の部分を加えたもの}}
+\slidemath{\mathbf{M}^{\mathsf T}\mathbf{J}\mathbf{W}_3 + \mathbf{W}_3^{\mathsf T}\mathbf{J}\mathbf{M}
+           + \mathbf{W}_2^{\mathsf T}\mathbf{J}\mathbf{W}_2 = \mathbf{0}}
+
+\slidetitle{\en{Third order cancels the second-order defect}\ja{3 次が 2 次の欠陥を打ち消す}}
+\slidepoint{\en{Degree-2 part vanishes for drift, bend, and both quadrupoles}%
+            \ja{2 次の部分はドリフト，偏向，両符号の四極磁石で 0}}
+\slidepoint{\en{Third-order map is symplectic through second order in u_0}%
+            \ja{3 次の写像は u_0 の 2 次までシンプレクティック}}
+\slidepoint{\en{Remaining defect starts at third order (zero for the drift)}%
+            \ja{残る欠陥は 3 次から（ドリフトでは 0）}}
+\slidemath{\mathbf{W}_2^{\mathsf T}\mathbf{J}\mathbf{W}_3 + \mathbf{W}_3^{\mathsf T}\mathbf{J}\mathbf{W}_2 \neq \mathbf{0}}
+
+\section{\en{Checks}\ja{確認}}
+
+\en{The notebook performs the following checks, each for the drift space, the bend, and both quadrupoles.}%
+\ja{ノートブックでは，ドリフトスペース，偏向磁石，両符号の四極磁石のそれぞれについて次の確認を行っている。}
+\begin{enumerate}
+  \item \en{The defocusing quadrupole from Duhamel's formula equals $\mathbf{P}\,\mathbf{w}_3(\mathbf{P}\mathbf{u}_0)$ of the
+    focusing one.}%
+        \ja{Duhamel の公式による $k < 0$ の四極磁石は，$k > 0$ の $\mathbf{P}\,\mathbf{w}_3(\mathbf{P}\mathbf{u}_0)$
+        に等しい。}
+  \item \en{The ODE \eqref{eq:w3_ode} and $\mathbf{w}_3(0) = \mathbf{0}$ hold, checked independently of the integration. The
+    largest residual at random points is $1.5\times10^{-14}$.}%
+        \ja{ODE \eqref{eq:w3_ode} と $\mathbf{w}_3(0) = \mathbf{0}$ は，積分とは独立に確認でき，ランダムな点での
+        最大の残差は $1.5\times10^{-14}$ である。}
+  \item \en{Composition: the map of $L_1 + L_2$ equals the map of $L_1$ followed by the map of $L_2$ through third order,
+    $\mathbf{w}_3(L_1 + L_2) = \mathbf{M}(L_2)\,\mathbf{w}_3(L_1) + D\mathbf{w}_{2,L_2}(\mathbf{M}(L_1)\mathbf{u}_0)\,\mathbf{w}_2(L_1)
+    + \mathbf{w}_{3,L_2}(\mathbf{M}(L_1)\mathbf{u}_0)$. The largest residual is $2.7\times10^{-13}$.}%
+        \ja{合成: 長さ $L_1 + L_2$ の写像は，長さ $L_1$ の写像に長さ $L_2$ の写像を続けたものに 3 次まで等しい。
+        $\mathbf{w}_3(L_1 + L_2) = \mathbf{M}(L_2)\,\mathbf{w}_3(L_1) + D\mathbf{w}_{2,L_2}(\mathbf{M}(L_1)\mathbf{u}_0)\,\mathbf{w}_2(L_1)
+        + \mathbf{w}_{3,L_2}(\mathbf{M}(L_1)\mathbf{u}_0)$。最大の残差は $2.7\times10^{-13}$ である。}
+  \item \en{Limits: the errors of the bend and of the quadrupole with respect to the drift space drop by a factor of 10 when
+    $h$ or $g$ drops from $10^{-4}$ to $10^{-5}$, and the third-order terms of a thin quadrupole drop in the same way
+    with $L$.}%
+        \ja{極限: 偏向磁石と四極磁石のドリフトスペースに対する差は，$h$ または $g$ を $10^{-4}$ から $10^{-5}$ に
+        小さくすると 10 分の 1 になる。薄肉四極磁石の 3 次の項も $L$ について同様に小さくなる。}
+  \item \en{Symplecticity by degree: the parts \eqref{eq:defect1} and \eqref{eq:defect2} vanish to $4\times10^{-15}$ at random
+    points, and the part \eqref{eq:defect3} is of order $0.3$ to $19$ for the bend and the quadrupole.}%
+        \ja{次数別のシンプレクティック性: \eqref{eq:defect1} と \eqref{eq:defect2} はランダムな点で $4\times10^{-15}$
+        まで 0 になり，\eqref{eq:defect3} は偏向磁石と四極磁石で $0.3$ から $19$ の大きさである。}
+  \item \en{Numerical defect scaling: with $h = 0.2~\mathrm{m^{-1}}$, $L = 1.5~\mathrm{m}$ for the bend, and
+    $k = \pm 2~\mathrm{m^{-2}}$, $L = 0.4~\mathrm{m}$ for the quadrupole, $\beta_0 = 0.9$, the defect of the second-order map
+    scales as $a^2$ and that of the third-order map as $a^3$; the measured ratios between $a$ and $a/2$ are 4.00 and
+    8.00 (7.99 for the focusing quadrupole).}%
+        \ja{数値的な欠陥の振幅依存性: 偏向磁石は $h = 0.2~\mathrm{m^{-1}}$，$L = 1.5~\mathrm{m}$，四極磁石は
+        $k = \pm 2~\mathrm{m^{-2}}$，$L = 0.4~\mathrm{m}$，$\beta_0 = 0.9$ とする。2 次の写像の欠陥は $a^2$，3 次の写像の
+        欠陥は $a^3$ に比例し，$a$ と $a/2$ の比は 4.00 と 8.00（集束する四極磁石では 7.99）である。}
+  \item \en{Comparison with the exact EOM for the same elements: the errors of the linear, second-order, and third-order
+    maps scale as $a^2$, $a^3$, and $a^4$; the measured ratios are 3.99 to 4.00, 7.99, and 15.97 to 15.98, against the expected
+    4, 8, and 16.}%
+        \ja{同じ要素について厳密な EOM との比較: 線形，2 次，3 次の写像の誤差はそれぞれ $a^2$，$a^3$，$a^4$ に比例する。
+        比の測定値は 3.99 から 4.00，7.99，15.97 から 15.98 であり，期待値 4，8，16 に一致する。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Checks}\ja{確認}}
+\slidepoint{\en{ODE residual 1.5e-14; composition residual 2.7e-13}\ja{ODE の残差 1.5e-14，合成の残差 2.7e-13}}
+\slidepoint{\en{Defect scaling a^2 (second order) and a^3 (third order)}\ja{欠陥は 2 次で a^2，3 次で a^3}}
+\slidepoint{\en{Error against exact EOM: a^2, a^3, a^4 with ratios 4, 8, 16}%
+            \ja{厳密な EOM との誤差は a^2，a^3，a^4: 比は 4，8，16}}
+
+\section{\en{Summary and open points}\ja{まとめと未解決の点}}
+
+\begin{enumerate}
+  \item \en{The third-order part is \eqref{eq:w3_duhamel}, with the new term $D\mathbf{f}_2\,\mathbf{w}_2$, and $U_{ijkl}$ is
+    the coefficient of $u_{0j}u_{0k}u_{0l}$ ($j \le k \le l$) in $w_{3,i}$.}%
+        \ja{3 次の部分は \eqref{eq:w3_duhamel} であり，新しい項 $D\mathbf{f}_2\,\mathbf{w}_2$ を含む。$U_{ijkl}$ は
+        $w_{3,i}$ における $u_{0j}u_{0k}u_{0l}$（$j \le k \le l$）の係数である。}
+  \item \en{Drift space: $\mathbf{w}_3 = L\,\mathbf{f}_3(\mathbf{u}_0)$, \eqref{eq:w3_drift}. The bend and the quadrupole are
+    closed forms of Duhamel's formula, with 32 and 55 nonzero elements, and they tend to the drift space in the limits
+    $h \to 0$ and $g \to 0$.}%
+        \ja{ドリフトスペース: $\mathbf{w}_3 = L\,\mathbf{f}_3(\mathbf{u}_0)$，\eqref{eq:w3_drift}。偏向磁石と四極磁石は
+        Duhamel の公式による閉じた形で，0 でない要素はそれぞれ 32 個と 55 個であり，$h \to 0$，$g \to 0$ の極限で
+        ドリフトスペースに近づく。}
+  \item \en{\textbf{Symplecticity.} The third-order part cancels exactly the defect $\mathbf{W}_2^{\mathsf T}\mathbf{J}\mathbf{W}_2$
+    of the second-order map of \cite{2026-004}. The map truncated at third order is symplectic through second order in
+    $\mathbf{u}_0$ and its defect starts at third order.}%
+        \ja{\textbf{シンプレクティック性。} 3 次の部分は，\cite{2026-004} の 2 次の写像の欠陥
+        $\mathbf{W}_2^{\mathsf T}\mathbf{J}\mathbf{W}_2$ を厳密に打ち消す。3 次で打ち切った写像は $\mathbf{u}_0$ の 2 次まで
+        シンプレクティックであり，その欠陥は 3 次から始まる。}
+  \item \en{Open points, not covered here: a truncated map that is exactly symplectic, by a Lie-algebraic representation or
+    a generating function; chromaticity and amplitude-dependent tune shift from $T_{ijk}$ and $U_{ijkl}$ of a ring; fringe
+    fields, edge focusing, and the combined-function magnet; sextupole and octupole terms, quadrupole curvature
+    corrections, the skew quadrupole, and RF.}%
+        \ja{本メモで扱わない点: リー代数的な表現や母関数による，厳密にシンプレクティックな打ち切り写像，リングの
+        $T_{ijk}$ と $U_{ijkl}$ から得るクロマティシティと振幅依存チューンシフト，フリンジ場，エッジフォーカス，機能結合型磁石，
+        六極磁石と八極磁石の項，四極磁石の曲率補正，スキュー四極磁石，RF。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidepoint{\en{w_3 from Duhamel with the new term Df_2 w_2; drift: w_3 = L f_3}%
+            \ja{w_3 は Duhamel の公式と新しい項 Df_2 w_2 から。ドリフト: w_3 = L f_3}}
+\slidepoint{\en{Third order cancels the second-order symplectic defect exactly}%
+            \ja{3 次は 2 次のシンプレクティック欠陥を厳密に打ち消す}}
+\slidepoint{\en{Not covered: exactly symplectic truncation, ring chromaticity, fringe fields}%
+            \ja{未対応: 厳密にシンプレクティックな打ち切り，リングのクロマティシティ，フリンジ場}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}

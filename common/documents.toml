@@ -47,3 +47,8 @@ status = "active"
 slug = "third_order_eom"
 title = "Canonical equations of motion expanded to third order in curvilinear coordinates"
 status = "active"
+
+[documents."2026-007"]
+slug = "third_order_map"
+title = "Third-order transfer maps of a drift space, a sector dipole magnet, and a quadrupole magnet"
+status = "active"
