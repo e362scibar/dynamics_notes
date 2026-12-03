@@ -1,0 +1,262 @@
+% topics/monomial_factorization/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-009}
+
+\title{\en{Monomial factorization of the Lie map: closed-form symplectic transfer maps}%
+       \ja{リー写像の単項式分解: 閉じた形のシンプレクティック転送写像}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+% Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
+\slidetitle{\en{Monomial factorization of the Lie map}\ja{リー写像の単項式分解}}
+\slidepoint{\en{Factorize exp(:F:) into exponentials of single monomials}%
+            \ja{exp(:F:) を単項式の指数関数の積に分解する}}
+\slidepoint{\en{Each factor has a closed-form flow: a closed-form, exactly symplectic map}%
+            \ja{各因子の流れは閉じた形: 閉じた形で厳密にシンプレクティックな写像}}
+\slidenote{\en{Continues Memo 2026-008.}\ja{メモ 2026-008 の続き。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{Memo~\cite{2026-008} wrote the third-order transfer map of a sector dipole magnet or a quadrupole magnet as
+$\mathbf{M}\exp({:}F_3 + F_4{:})\,\mathbf{u}_0$. That map is symplectic, but the flow of the generator $F_3 + F_4$ has no
+closed form: it couples the horizontal and vertical planes and is not known to be integrable. This memo factorizes the
+exponential into a product of exponentials of single monomials. The flow of one monomial Hamiltonian is solvable in closed
+form, so the product is a closed-form map. It is exactly symplectic, because every factor is, and it agrees with the maps of
+\cite{2026-007} and \cite{2026-008} through third order. The assumptions and the generators $F_3$ and $F_4$ are those of
+\cite{2026-008}. The neglected terms have degree five in the generator and degree four in $\mathbf{u}$. The closed forms are
+real expressions with real exponents; a factor such as $x^3 p_x$ has a finite blow-up time, and the formulas are valid for
+the small amplitudes of interest. Every result is verified with sympy in the companion notebook
+\texttt{monomial\_factorization.py}, and numerically against the exact EOM.}%
+\ja{メモ \cite{2026-008} では，扇型偏向磁石や四極磁石の 3 次の転送写像を $\mathbf{M}\exp({:}F_3 + F_4{:})\,\mathbf{u}_0$ と書いた。
+この写像はシンプレクティックだが，生成子 $F_3 + F_4$ の流れには閉じた形がない。水平面と垂直面が結合し，可積分かどうかも
+分かっていないからである。本メモでは，この指数関数を単項式 1 個ずつの指数関数の積に分解する。単項式 1 個のハミルトニアンの流れは
+閉じた形で解けるので，その積は閉じた形の写像になる。すべての因子がシンプレクティックなので積も厳密にシンプレクティックであり，
+3 次まで \cite{2026-007} と \cite{2026-008} の写像に一致する。仮定と生成子 $F_3$，$F_4$ は \cite{2026-008} のものである。
+無視する項は，生成子では 5 次，$\mathbf{u}$ では 4 次である。閉じた形は実数の指数をもつ実数の式であり，$x^3 p_x$ のような因子は
+有限時間で発散するので，式が有効なのは対象とする小さな振幅の範囲である。すべての結果は，付随するノートブック
+\texttt{monomial\_factorization.py} で sympy により検証し，さらに厳密な運動方程式に対して数値的にも確認している。}
+
+% Slides for this section.
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidepoint{\en{The flow of exp(:F_3 + F_4:) has no closed form: the planes are coupled}%
+            \ja{exp(:F_3 + F_4:) の流れに閉じた形はない: 面が結合している}}
+\slidepoint{\en{Neglected: degree five in the generator, degree four in u}%
+            \ja{無視する項: 生成子で 5 次，u で 4 次}}
+
+\section{\en{Factorization of the exponential}\ja{指数関数の分解}}
+\label{sec:factorization}
+
+\en{Write the cubic generator as a sum of monomials, $F_3 = \sum_i A_i$ with $A_i = a_i m_i$. By the
+Baker--Campbell--Hausdorff formula $\exp({:}A{:})\exp({:}B{:}) = \exp({:}A + B + \tfrac{1}{2}\{A, B\} + \cdots{:})$. The
+next terms have degree $3 + 3 + 3 - 4 = 5$ and are neglected. Therefore}%
+\ja{3 次の生成子を単項式の和 $F_3 = \sum_i A_i$，$A_i = a_i m_i$ として書く。Baker--Campbell--Hausdorff の公式
+$\exp({:}A{:})\exp({:}B{:}) = \exp({:}A + B + \tfrac{1}{2}\{A, B\} + \cdots{:})$ において，次の項の次数は
+$3 + 3 + 3 - 4 = 5$ なので無視する。したがって}
+\begin{equation}
+  \begin{aligned}
+    \exp({:}F_3 + F_4{:}) &= \exp({:}A_1{:})\cdots\exp({:}A_n{:})\,\exp({:}C_4{:}) + O(5), \\
+    C_4 &= F_4 - \frac{1}{2}\sum_{i<j}\{A_i, A_j\} .
+  \end{aligned}
+  \label{eq:factorization}
+\end{equation}
+\en{The brackets of cubic monomials are quartic. They are exactly the terms that the splitting of $F_3$ into factors
+generates, and $C_4$ differs from $F_4$ by this correction. It depends on the order of the factors $A_i$. Write
+$C_4 = \sum_j c_j n_j$ as a sum of quartic monomials. The brackets of two quartic monomials have degree $4 + 4 - 2 = 6$, so
+$\exp({:}C_4{:}) = \prod_j\exp({:}c_j n_j{:}) + O(6)$ with a free order of the quartic factors. The map is a finite product
+of monomial Lie maps,}%
+\ja{3 次の単項式の括弧は 4 次になる。これは $F_3$ を因子に分けることで生じる項そのものであり，$C_4$ は $F_4$ にこの補正を
+加えたものとなる。補正は因子 $A_i$ の順序に依存する。$C_4 = \sum_j c_j n_j$ を 4 次の単項式の和として書く。4 次の単項式
+2 個の括弧は次数が $4 + 4 - 2 = 6$ なので，$\exp({:}C_4{:}) = \prod_j\exp({:}c_j n_j{:}) + O(6)$ であり，4 次の因子の順序は
+自由である。写像は単項式のリー写像の有限個の積}
+\begin{equation}
+  \mathbf{u}(L) = \mathbf{M}(L)\,\prod_i\exp({:}a_i m_i{:})\,\prod_j\exp({:}c_j n_j{:})\,\mathbf{u}_0 .
+  \label{eq:product_map}
+\end{equation}
+\en{The factors act from the left to the right in \eqref{eq:product_map}: $\exp({:}A{:})\exp({:}B{:})\,\mathbf{u}_0$ is the flow
+of $B$ after the flow of $A$. For the drift space the generator is a function of $p_x$, $p_y$, $\delta$ only, all monomials
+commute, and the factorization is exact.}%
+\ja{となる。\eqref{eq:product_map} では因子は左から右へ作用する。$\exp({:}A{:})\exp({:}B{:})\,\mathbf{u}_0$ は，$A$ の流れの後に
+$B$ の流れを施したものである。ドリフトスペースでは生成子は $p_x$，$p_y$，$\delta$ だけの関数であり，すべての単項式が可換なので，
+分解は厳密である。}
+
+% Slides for this section.
+\slidetitle{\en{Factorization}\ja{分解}}
+\slidemath{\exp(:F_3 + F_4:) = \exp(:A_1:)\cdots\exp(:A_n:)\,\exp(:C_4:) + O(5)}
+\slidemath{C_4 = F_4 - \frac{1}{2}\sum_{i<j}\{A_i, A_j\}}
+\slidepoint{\en{The bracket terms come from splitting F_3; C_4 depends on the order}%
+            \ja{括弧の項は F_3 の分割から生じる。C_4 は順序に依存する}}
+\slidepoint{\en{Drift space: the monomials commute, the factorization is exact}%
+            \ja{ドリフトスペース: 単項式は可換で，分解は厳密}}
+
+\section{\en{Closed-form flow of one monomial}\ja{単項式 1 個の閉じた形の流れ}}
+\label{sec:flow}
+
+\en{Let $H = c\,x^{\alpha}p_x^{\beta}\,y^{\alpha'}p_y^{\beta'}\,\delta^{e}$ be a monomial. The coordinate $z$ does not appear in
+any generator, so $z$ is cyclic, $\delta$ is conserved, and $H$ is conserved. The flow of $H$ for the time $t$ is the following
+for each plane. Let $q$ and $p$ stand for $x$ and $p_x$ (or $y$ and $p_y$) with the exponents $(\alpha, \beta)$, and let
+$\rho = H/(q\,p)$ be the polynomial $c\,q^{\alpha-1}p^{\beta-1}\times(\text{the other factors})$ at the entrance. All
+quantities on the right-hand sides are evaluated at the entrance.}%
+\ja{$H = c\,x^{\alpha}p_x^{\beta}\,y^{\alpha'}p_y^{\beta'}\,\delta^{e}$ を単項式とする。座標 $z$ はどの生成子にも現れないので
+$z$ は循環座標であり，$\delta$ は保存し，$H$ も保存する。$H$ の時間 $t$ の流れは，各面について次のとおりである。$q$，$p$ を
+指数 $(\alpha, \beta)$ をもつ $x$，$p_x$（または $y$，$p_y$）とし，$\rho = H/(q\,p)$ とおく。これは入口での
+$c\,q^{\alpha-1}p^{\beta-1}\times(\text{ほかの因子})$ という多項式である。右辺の量はすべて入口での値である。}
+\begin{center}
+\begin{tabular}{lll}
+  \hline
+  \en{case}\ja{場合} & $q(t)$ & $p(t)$ \\ \hline
+  $\alpha = \beta = 0$ & $q_0$ & $p_0$ \\
+  $\beta = 0$, $\alpha > 0$ & $q_0$ & $p_0 - t\,\partial H/\partial q$ \\
+  $\alpha = 0$, $\beta > 0$ & $q_0 + t\,\partial H/\partial p$ & $p_0$ \\
+  $\alpha = \beta > 0$ & $q_0\,e^{\beta\rho t}$ & $p_0\,e^{-\alpha\rho t}$ \\
+  $\alpha \neq \beta$, both $> 0$ & $q_0\,S^{\beta/(\beta - \alpha)}$ & $p_0\,S^{-\alpha/(\beta - \alpha)}$ \\ \hline
+\end{tabular}
+\end{center}
+\en{with $S = 1 + (\beta - \alpha)\rho t$ in the last row. For the longitudinal plane, $\delta(t) = \delta_0$ and
+$z(t) = z_0 + t\,\partial H/\partial\delta$.}%
+\ja{ただし最後の行では $S = 1 + (\beta - \alpha)\rho t$ である。縦方向の面では，$\delta(t) = \delta_0$，
+$z(t) = z_0 + t\,\partial H/\partial\delta$ である。}
+
+\en{\textbf{Derivation.} When both $q$ and $p$ appear, $(qp)' = (\beta - \alpha)H$ with $H$ constant, so $qp$ is linear in $t$;
+then $q'/q = \beta H/(qp)$ is integrated directly. The derivatives in the second and third rows are constants of the motion:
+if the other plane changes in time, $H$ is conserved and $q$ (or $p$) is constant, so the derivative cannot change, and if
+$q_0 = 0$ the vector field of the other plane carries the factor $q^{\alpha} = 0$ and that plane is frozen. The expressions
+contain only polynomials and powers and no division by $q_0$ or $p_0$, so they are valid at entrance vectors with vanishing
+components. Two examples: for $H = c\,x^3 p_x$, $x = x_0/\sqrt{1 - 2ctx_0^2}$ and
+$p_x = p_{x0}(1 - 2ctx_0^2)^{3/2}$; for $H = c\,x p_x\delta^2$, $x = x_0 e^{c\delta_0^2 t}$, $p_x = p_{x0}e^{-c\delta_0^2 t}$, and
+$z = z_0 + 2c\,\delta_0 x_0 p_{x0}\,t$.}%
+\ja{\textbf{導出。} $q$ と $p$ の両方が現れるときは，$H$ が一定なので $(qp)' = (\beta - \alpha)H$ であり，$qp$ は $t$ に線形である。
+そこから $q'/q = \beta H/(qp)$ を直接積分する。2 行目と 3 行目の微分は運動の定数である。ほかの面が時間変化しても，
+$H$ は保存し $q$（または $p$）は一定なので微分は変わらない。また $q_0 = 0$ ならほかの面のベクトル場は因子 $q^{\alpha} = 0$ をもち，
+その面は凍結する。式は多項式と冪だけを含み，$q_0$ や $p_0$ での割り算を含まないので，成分が 0 の入口ベクトルでも有効である。
+例を二つ挙げる。$H = c\,x^3 p_x$ では $x = x_0/\sqrt{1 - 2ctx_0^2}$，$p_x = p_{x0}(1 - 2ctx_0^2)^{3/2}$。
+$H = c\,x p_x\delta^2$ では $x = x_0 e^{c\delta_0^2 t}$，$p_x = p_{x0}e^{-c\delta_0^2 t}$，$z = z_0 + 2c\,\delta_0 x_0 p_{x0}\,t$ である。}
+
+% Slides for this section.
+\slidetitle{\en{Flow of one monomial}\ja{単項式 1 個の流れ}}
+\slidepoint{\en{z is cyclic, delta and H are conserved; qp is linear in t}%
+            \ja{z は循環座標，δ と H は保存。qp は t に線形}}
+\slidemath{q = q_0\,S^{\beta/(\beta - \alpha)}, \quad p = p_0\,S^{-\alpha/(\beta - \alpha)}}
+\slidemath{S = 1 + (\beta - \alpha)\rho t, \quad \rho = H/(qp)}
+\slidepoint{\en{q or p absent: a kick or a drift; alpha = beta: exponentials}%
+            \ja{q または p がない場合はキックかドリフト。α = β は指数関数}}
+\slidepoint{\en{No division by the entrance coordinates: valid at zero components}%
+            \ja{入口座標での割り算がない: 成分が 0 でも有効}}
+
+\section{\en{The elements}\ja{各要素}}
+
+\en{The number of factors follows from the monomials of $F_3$ and of $C_4$ in each element.}%
+\ja{因子の数は，各要素の $F_3$ と $C_4$ の単項式の数で決まる。}
+\begin{center}
+\begin{tabular}{lcc}
+  \hline
+  \en{element}\ja{要素} & \en{cubic factors}\ja{3 次の因子} & \en{quartic factors}\ja{4 次の因子} \\ \hline
+  \en{drift space}\ja{ドリフトスペース} & 3 & 6 \\
+  \en{sector dipole magnet}\ja{扇型偏向磁石} & 13 & 22 \\
+  \en{quadrupole magnet ($k > 0$ and $k < 0$)}\ja{四極磁石（$k > 0$ と $k < 0$）} & 7 & 26 \\ \hline
+\end{tabular}
+\end{center}
+\en{The quartic factors of the bend and of the quadrupole contain the correction of \eqref{eq:factorization}. Together there
+are 49 distinct monomials in the four elements. The factors are products of the closed forms of Section~\ref{sec:flow}, so
+the transfer map of one element is a short closed-form sequence of kicks, drifts, and rescalings.}%
+\ja{偏向磁石と四極磁石の 4 次の因子には \eqref{eq:factorization} の補正が含まれる。四つの要素に現れる相異なる単項式は
+合わせて 49 個である。因子は \ref{sec:flow} 節の閉じた形なので，1 要素の転送写像は，キック，ドリフト，スケール変換からなる
+短い閉じた形の列である。}
+
+% Slides for this section.
+\slidetitle{\en{The elements}\ja{各要素}}
+\slidepoint{\en{Drift space: 3 + 6 factors; bend: 13 + 22; quadrupole: 7 + 26}%
+            \ja{ドリフトスペース: 3 + 6 個。偏向磁石: 13 + 22 個。四極磁石: 7 + 26 個}}
+\slidepoint{\en{49 distinct monomials in total, each with a closed-form flow}%
+            \ja{相異なる単項式は合計 49 個で，どれも閉じた形の流れをもつ}}
+
+\section{\en{Checks}\ja{確認}}
+
+\en{The notebook performs the following checks for the drift space, the bend, and both quadrupoles.}%
+\ja{ノートブックでは，ドリフトスペース，偏向磁石，両符号の四極磁石について次の確認を行っている。}
+\begin{enumerate}
+  \item \en{The closed form of every monomial flow satisfies the EOM of its Hamiltonian, and it starts at the identity. At
+    entrance vectors with some components set to zero it agrees with a direct numerical integration to $9\times10^{-15}$.}%
+        \ja{すべての単項式の流れの閉じた形は，そのハミルトニアンの運動方程式を満たし，恒等写像から始まる。一部の成分を 0 にした
+        入口ベクトルでも，直接の数値積分と $9\times10^{-15}$ まで一致する。}
+  \item \en{The factorized map equals the Lie map of \cite{2026-008} through degree three; the composition of the truncated
+    Lie series of the factors is compared exactly, and the largest coefficient of the difference is $4\times10^{-16}$.}%
+        \ja{分解した写像は，3 次まで \cite{2026-008} のリー写像に等しい。因子の打ち切ったリー級数の合成を厳密に比較し，
+        差の係数の最大値は $4\times10^{-16}$ である。}
+  \item \en{Symplecticity: the Jacobian of the factorized map, from the chain rule through the factors, has the defect
+    $\max\lvert\mathbf{D}^{\mathsf T}\mathbf{J}\mathbf{D} - \mathbf{J}\rvert \le 1.3\times10^{-15}$ at the amplitudes
+    $a = 2\times10^{-3}$ and $2\times10^{-2}$, for $h = 0.2~\mathrm{m^{-1}}$, $L = 1.5~\mathrm{m}$ (bend),
+    $k = \pm 2~\mathrm{m^{-2}}$, $L = 0.4~\mathrm{m}$ (quadrupole), and $\beta_0 = 0.9$. The Taylor map of \cite{2026-007} has
+    $1.7\times10^{-9}$ and $1.6\times10^{-6}$ for the bend.}%
+        \ja{シンプレクティック性: 因子を通した連鎖律による分解した写像のヤコビ行列について，欠陥
+        $\max\lvert\mathbf{D}^{\mathsf T}\mathbf{J}\mathbf{D} - \mathbf{J}\rvert$ は，振幅 $a = 2\times10^{-3}$ と
+        $2\times10^{-2}$ のどちらでも $1.3\times10^{-15}$ 以下である。条件は $h = 0.2~\mathrm{m^{-1}}$，$L = 1.5~\mathrm{m}$
+        （偏向磁石），$k = \pm 2~\mathrm{m^{-2}}$，$L = 0.4~\mathrm{m}$（四極磁石），$\beta_0 = 0.9$ である。偏向磁石での
+        \cite{2026-007} のテイラー写像の欠陥は $1.7\times10^{-9}$ と $1.6\times10^{-6}$ である。}
+  \item \en{Accuracy: the error with respect to the exact EOM scales as $a^4$ (ratios 15.97 to 15.98, expected 16). The
+    difference from the flow of $-F$ and from the Taylor map also scales as $a^4$ (ratios between 15.6 and 16.3), the order
+    of the neglected terms. For the drift space the factorization is exact (difference $4\times10^{-19}$).}%
+        \ja{精度: 厳密な運動方程式との誤差は $a^4$ に比例する（比は 15.97 から 15.98，期待値 16）。$-F$ の流れおよび
+        テイラー写像との差も，無視した項の次数である $a^4$ に比例する（比は 15.6 から 16.3）。ドリフトスペースでは分解は
+        厳密である（差は $4\times10^{-19}$）。}
+  \item \en{At the entrance vector with $x_0 = p_{y0} = \delta_0 = 0$ nothing breaks: the errors are at most $2.2\times10^{-12}$
+    for all elements.}%
+        \ja{入口ベクトルが $x_0 = p_{y0} = \delta_0 = 0$ のときも破綻せず，誤差はすべての要素で $2.2\times10^{-12}$ 以下である。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Checks}\ja{確認}}
+\slidepoint{\en{Monomial flows solve the EOM, also at zero components: 9e-15}%
+            \ja{単項式の流れは EOM を満たす。成分 0 でも 9e-15}}
+\slidepoint{\en{Symplectic defect at most 1.3e-15; the Taylor map: 1.6e-6 at a = 2e-2}%
+            \ja{シンプレクティック欠陥は 1.3e-15 以下。テイラー写像は a = 2e-2 で 1.6e-6}}
+\slidepoint{\en{Error against the exact EOM scales as a^4: ratio 15.98}%
+            \ja{厳密な EOM との誤差は a^4 に比例: 比は 15.98}}
+
+\section{\en{Summary and open points}\ja{まとめと未解決の点}}
+
+\begin{enumerate}
+  \item \en{The exponential of the generator of \cite{2026-008} factorizes into monomial Lie maps,
+    \eqref{eq:factorization} and \eqref{eq:product_map}, with the quartic correction $C_4 = F_4 -
+    \tfrac{1}{2}\sum_{i<j}\{A_i, A_j\}$.}%
+        \ja{\cite{2026-008} の生成子の指数関数は，単項式のリー写像の積に分解される（\eqref{eq:factorization}，
+        \eqref{eq:product_map}）。4 次の補正は $C_4 = F_4 - \tfrac{1}{2}\sum_{i<j}\{A_i, A_j\}$ である。}
+  \item \en{The flow of one monomial is a closed form of polynomials, exponentials, and rational powers, with no division by
+    the entrance coordinates.}%
+        \ja{単項式 1 個の流れは，多項式，指数関数，有理数冪からなる閉じた形であり，入口座標での割り算を含まない。}
+  \item \en{The factorized map is a closed-form, exactly symplectic transfer map. It reproduces the map of \cite{2026-007}
+    through third order and has the accuracy $a^4$ against the exact EOM. The drift space factorizes exactly.}%
+        \ja{分解した写像は，閉じた形で厳密にシンプレクティックな転送写像である。3 次まで \cite{2026-007} の写像を再現し，
+        厳密な運動方程式に対する精度は $a^4$ である。ドリフトスペースは厳密に分解できる。}
+  \item \en{Open points, not covered here: the choice of the order of the factors to reduce their number or the neglected
+    degree-five terms, and the merging of factors of the same monomial type; the concatenation of the elements of a ring and
+    the cost of tracking compared with a symplectic integrator of $H_\mathrm{eff}$; degree-five generator terms, sextupole and
+    octupole terms, and fringe fields.}%
+        \ja{本メモで扱わない点: 因子の数や無視した 5 次の項を減らすための因子の順序の選び方，同じ種類の単項式の因子の統合，
+        リングの要素の連結と $H_\mathrm{eff}$ のシンプレクティック積分器と比べたトラッキングの計算量，5 次の生成子の項，
+        六極磁石と八極磁石の項，フリンジ場。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidepoint{\en{exp(:F_3 + F_4:) factorizes into monomial Lie maps with a quartic correction}%
+            \ja{exp(:F_3 + F_4:) は 4 次の補正つきで単項式のリー写像に分解される}}
+\slidepoint{\en{Closed form and exactly symplectic; accuracy a^4 against the exact EOM}%
+            \ja{閉じた形で厳密にシンプレクティック。厳密な EOM に対する精度は a^4}}
+\slidepoint{\en{Not covered: factor ordering, a ring, degree five, sextupoles}%
+            \ja{未対応: 因子の順序，リング，5 次，六極磁石}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}

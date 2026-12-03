@@ -57,3 +57,8 @@ status = "active"
 slug = "lie_map"
 title = "Lie-map representation and effective Hamiltonian of the transfer maps of a drift space, a sector dipole magnet, and a quadrupole magnet"
 status = "active"
+
+[documents."2026-009"]
+slug = "monomial_factorization"
+title = "Monomial factorization of the Lie map: closed-form symplectic transfer maps"
+status = "active"
