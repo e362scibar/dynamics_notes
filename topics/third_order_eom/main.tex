@@ -1,0 +1,317 @@
+% topics/third_order_eom/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-006}
+
+\title{\en{Canonical equations of motion expanded to third order in curvilinear coordinates}%
+       \ja{曲線座標における正準運動方程式の 3 次までの展開}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+% Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
+\slidetitle{\en{Canonical equations of motion expanded to third order in curvilinear coordinates}%
+            \ja{曲線座標における正準運動方程式の 3 次までの展開}}
+\slidepoint{\en{Expand the exact Hamiltonian to fourth order in the deviations}%
+            \ja{厳密なハミルトニアンを偏差の 4 次まで展開する}}
+\slidepoint{\en{Are the truncated equations of motion still symplectic?}%
+            \ja{打ち切った運動方程式はシンプレクティックか}}
+\slidenote{\en{Continues Memo 2026-003 by one order.}%
+           \ja{メモ 2026-003 を 1 次進める。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{Memo~\cite{2026-003} expanded the canonical equations of motion (EOM) to second order. This memo goes one order
+further. The exact Hamiltonian of \cite[Sec.~10]{2026-001} is expanded to fourth order in the deviations
+$(x, p_x, y, p_y, \delta)$, so that the EOM derived from it are exact through third order. The question is whether
+the truncated EOM are still symplectic, that is, whether the flow they generate preserves the symplectic form.
+Third-order transfer maps are not covered here. Every result is verified with sympy in the companion notebook
+\texttt{third\_order\_eom.py}, and numerically against the exact EOM.}%
+\ja{メモ \cite{2026-003} では正準運動方程式を 2 次まで展開した。本メモでは 1 次先へ進む。
+\cite[第 10 節]{2026-001} の厳密なハミルトニアンを偏差 $(x, p_x, y, p_y, \delta)$ の 4 次まで展開すると，そこから得られる
+運動方程式は 3 次まで厳密になる。問題は，打ち切った運動方程式がなおシンプレクティックか，すなわちそれが生成する
+流れがシンプレクティック形式を保つかどうかである。3 次の転送写像は本メモでは扱わない。すべての結果は，付随する
+ノートブック \texttt{third\_order\_eom.py} で sympy により検証し，さらに厳密な運動方程式に対して数値的にも
+確認している。}
+
+\en{The assumptions and conventions are those of \cite{2026-003}: static magnetic field only ($\delta' = 0$); dipole
+and quadrupole fields with $k_s = 0$ and the gauge $A_x = A_y = 0$; $z = s - \beta_0 c\,t$ and
+$\delta = (E - E_0)/(\beta_0 cP_0)$; $h > 0$ when the center of curvature lies inside; $k > 0$ focuses in $x$.
+The potential terms of the dipole and quadrupole are exactly quadratic in $x$ and $y$
+\cite[Sec.~10]{2026-001}, so they give no fourth-order terms either.}%
+\ja{仮定と記号の規約は \cite{2026-003} と同じである。静磁場のみ（$\delta' = 0$），$k_s = 0$ の偏向磁場と四極磁場，
+ゲージは $A_x = A_y = 0$，$z = s - \beta_0 c\,t$，$\delta = (E - E_0)/(\beta_0 cP_0)$，曲率中心が内側のとき $h > 0$，
+$k > 0$ は $x$ 方向に集束する。偏向磁場と四極磁場のポテンシャル項は $x$ と $y$ について厳密に 2 次式である
+\cite[第 10 節]{2026-001} ので，4 次の項も与えない。}
+
+% Slides for this section.
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidepoint{\en{H expanded to fourth order gives equations of motion exact through third order}%
+            \ja{4 次まで展開した H から 3 次まで厳密な運動方程式を得る}}
+\slidepoint{\en{Same assumptions and conventions as Memo 2026-003}%
+            \ja{仮定と記号の規約はメモ 2026-003 と同じ}}
+\slidepoint{\en{Potential terms are quadratic: no fourth-order term}%
+            \ja{ポテンシャル項は 2 次式: 4 次の項はない}}
+
+\section{\en{Expansion of the Hamiltonian to fourth order}\ja{ハミルトニアンの 4 次までの展開}}
+\label{sec:expansion}
+
+\en{The exact Hamiltonian of \cite[Sec.~10]{2026-001} with $k_s = 0$ is}%
+\ja{$k_s = 0$ のときの \cite[第 10 節]{2026-001} の厳密なハミルトニアンは}
+\begin{equation}
+  \begin{aligned}
+    H &= -(1+hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2), \\
+    R &= \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2} .
+  \end{aligned}
+  \label{eq:H_exact}
+\end{equation}
+\en{Scale every deviation by the bookkeeping parameter $\epsilon$ and expand. With $p_\perp^2 = p_x^2 + p_y^2$ and
+$1 - \beta_0^2 = 1/\gamma_0^2$, the square root through fourth order is}%
+\ja{すべての偏差にパラメータ $\epsilon$ を掛けて展開する。$p_\perp^2 = p_x^2 + p_y^2$ と $1 - \beta_0^2 = 1/\gamma_0^2$
+を用いると，平方根は 4 次まで}
+\begin{equation}
+  \begin{aligned}
+    R &= 1 + \delta - \frac{p_\perp^2}{2} - \frac{\delta^2}{2\gamma_0^2}
+         + \frac{\delta\,p_\perp^2}{2} + \frac{\delta^3}{2\gamma_0^2} \\
+      &\quad - \frac{1}{8}\Big(p_\perp^2 + \frac{\delta^2}{\gamma_0^2}\Big)
+         \Big(p_\perp^2 + \Big(4 + \frac{1}{\gamma_0^2}\Big)\delta^2\Big) + O(5) .
+  \end{aligned}
+  \label{eq:R_series}
+\end{equation}
+\en{Substituting this into \eqref{eq:H_exact} gives $H = H_0 + H_1 + H_2 + H_3 + H_4 + \cdots$, where $H_n$ is
+homogeneous of degree $n$ in the deviations. $H_0 = -1$ is a constant and $H_1 = 0$. The quadratic and cubic parts
+$H_2$ and $H_3$ are those of \cite[Sec.~2]{2026-003}. The new quartic part is}%
+\ja{となる。これを \eqref{eq:H_exact} に代入すると $H = H_0 + H_1 + H_2 + H_3 + H_4 + \cdots$ が得られる。ここで $H_n$ は
+偏差について $n$ 次の斉次式である。$H_0 = -1$ は定数，$H_1 = 0$ であり，2 次と 3 次の部分 $H_2$，$H_3$ は
+\cite[第 2 節]{2026-003} のものと同じである。新たに加わる 4 次の部分は}
+\begin{equation}
+  H_4 = \frac{1}{8}\Big(p_\perp^2 + \frac{\delta^2}{\gamma_0^2}\Big)
+        \Big(p_\perp^2 + \Big(4 + \frac{1}{\gamma_0^2}\Big)\delta^2 - 4\,hx\,\delta\Big) .
+  \label{eq:H4}
+\end{equation}
+\en{The curvature $h$ enters only through $-4hx\delta$, which comes from the product of $hx$ in the factor $1 + hx$
+with the third-order part of $R$. There is no quartic term in $x$ and $y$ alone, because the potential terms in
+\eqref{eq:H_exact} are exactly quadratic.}%
+\ja{曲率 $h$ は $-4hx\delta$ を通してのみ現れる。これは，因子 $1 + hx$ の $hx$ と $R$ の 3 次の部分との積から生じる。
+\eqref{eq:H_exact} のポテンシャル項は厳密に 2 次式なので，$x$ と $y$ だけの 4 次の項はない。}
+
+% Slides for this section.
+\slidetitle{\en{Expansion of the square root to fourth order}\ja{平方根の 4 次までの展開}}
+\slidemath{R = 1 + \delta - \frac{p_\perp^2}{2} - \frac{\delta^2}{2\gamma_0^2}
+           + \frac{\delta\,p_\perp^2}{2} + \frac{\delta^3}{2\gamma_0^2}}
+\slidemath{\qquad - \frac{1}{8}\Big(p_\perp^2 + \frac{\delta^2}{\gamma_0^2}\Big)
+           \Big(p_\perp^2 + \Big(4 + \frac{1}{\gamma_0^2}\Big)\delta^2\Big) + O(5)}
+
+\slidetitle{\en{Quartic Hamiltonian}\ja{4 次のハミルトニアン}}
+\slidepoint{\en{H_2 and H_3 are the same as in Memo 2026-003}\ja{H_2 と H_3 はメモ 2026-003 と同じ}}
+\slidemath{H_4 = \frac{1}{8}\Big(p_\perp^2 + \frac{\delta^2}{\gamma_0^2}\Big)
+           \Big(p_\perp^2 + \Big(4 + \frac{1}{\gamma_0^2}\Big)\delta^2 - 4\,hx\,\delta\Big)}
+\slidepoint{\en{No quartic term in x and y alone}\ja{x と y だけの 4 次の項はない}}
+
+\section{\en{Equations of motion through third order}\ja{3 次までの運動方程式}}
+\label{sec:eom3}
+
+\en{Hamilton's equations with $H_2 + H_3 + H_4$ give the EOM through third order. Write
+$\mathbf{u}' = \mathbf{f}_1 + \mathbf{f}_2 + \mathbf{f}_3$, where $\mathbf{f}_n$ comes from $H_{n+1}$ and is homogeneous
+of degree $n$. The parts $\mathbf{f}_1$ and $\mathbf{f}_2$ are the linear and second-order EOM of
+\cite[Sec.~3]{2026-003}. The third-order part is}%
+\ja{$H_2 + H_3 + H_4$ に対する正準方程式が，3 次までの運動方程式を与える。
+$\mathbf{u}' = \mathbf{f}_1 + \mathbf{f}_2 + \mathbf{f}_3$ と書く。ここで $\mathbf{f}_n$ は $H_{n+1}$ から得られる
+$n$ 次の斉次式である。$\mathbf{f}_1$ と $\mathbf{f}_2$ は \cite[第 3 節]{2026-003} の線形および 2 次の運動方程式であり，
+3 次の部分は}
+\begin{equation}
+  \begin{aligned}
+    x'_{(3)} &= p_x\Big[\frac{p_\perp^2}{2} + \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta^2 - hx\,\delta\Big] , \\
+    p'_{x(3)} &= \frac{h\,\delta}{2}\Big(p_\perp^2 + \frac{\delta^2}{\gamma_0^2}\Big) , \\
+    y'_{(3)} &= p_y\Big[\frac{p_\perp^2}{2} + \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta^2 - hx\,\delta\Big] , \\
+    p'_{y(3)} &= 0 , \\
+    z'_{(3)} &= \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta\,p_\perp^2
+               + \Big(\frac{2}{\gamma_0^2} + \frac{1}{2\gamma_0^4}\Big)\delta^3
+               - \frac{h\,x}{2}\Big(p_\perp^2 + \frac{3\delta^2}{\gamma_0^2}\Big) , \\
+    \delta'_{(3)} &= 0 .
+  \end{aligned}
+  \label{eq:eom3}
+\end{equation}
+\en{Reading of the third-order terms.}\ja{3 次の項の意味は次のとおりである。}
+\begin{itemize}
+  \item \en{$x' = (1 + hx)\,p_x/R$ and $y' = (1 + hx)\,p_y/R$ are exact, so $x'$ and $y'$ are $p_x$ and $p_y$ times one
+    common scalar. The degree-two part of that scalar, which gives the third-order term, contains $p_\perp^2/2$ (the
+    slope expansion of $1/R$), $(1 + 1/(2\gamma_0^2))\,\delta^2$, and the cross term $-hx\,\delta$ from
+    $(1 + hx)(-\delta)$.}%
+        \ja{$x' = (1 + hx)\,p_x/R$，$y' = (1 + hx)\,p_y/R$ は厳密であり，$x'$ と $y'$ は $p_x$，$p_y$ に共通のスカラーを掛けた
+        ものである。そのスカラーの 2 次の部分が 3 次の項を与え，$p_\perp^2/2$（$1/R$ の傾きによる展開），
+        $(1 + 1/(2\gamma_0^2))\,\delta^2$，および $(1 + hx)(-\delta)$ からの交差項 $-hx\,\delta$ を含む。}
+  \item \en{$p_y' = k\,y$ is still exact: no third-order term appears in the vertical momentum or in $\delta$.}%
+        \ja{$p_y' = k\,y$ は依然として厳密であり，垂直方向の運動量と $\delta$ に 3 次の項はない。}
+  \item \en{$p_x'$ gains $h\,\delta\,(p_\perp^2 + \delta^2/\gamma_0^2)/2$, which couples the sagitta term of
+    \cite[Sec.~3]{2026-003} to the energy deviation.}%
+        \ja{$p_x'$ には $h\,\delta\,(p_\perp^2 + \delta^2/\gamma_0^2)/2$ が加わる。これは \cite[第 3 節]{2026-003} の矢高による項と
+        エネルギー偏差を結び付ける。}
+\end{itemize}
+
+% Slides for this section.
+\slidetitle{\en{Third-order terms: x plane}\ja{3 次の項: x 面}}
+\slidemath{x'_{(3)} = p_x\Big[\frac{p_\perp^2}{2} + \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta^2 - hx\,\delta\Big]}
+\slidemath{p'_{x(3)} = \frac{h\,\delta}{2}\Big(p_\perp^2 + \frac{\delta^2}{\gamma_0^2}\Big)}
+\slidepoint{\en{y' has the same factor as x'; p_y' = k y stays exact}%
+            \ja{y' は x' と同じ因子をもつ。p_y' = k y は厳密のまま}}
+
+\slidetitle{\en{Third-order terms: z}\ja{3 次の項: z}}
+\slidemath{z'_{(3)} = \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta\,p_\perp^2
+           + \Big(\frac{2}{\gamma_0^2} + \frac{1}{2\gamma_0^4}\Big)\delta^3}
+\slidemath{\qquad - \frac{h\,x}{2}\Big(p_\perp^2 + \frac{3\delta^2}{\gamma_0^2}\Big)}
+\slidepoint{\en{delta' = 0 still holds}\ja{δ' = 0 は変わらない}}
+
+\section{\en{Symplecticity of the truncated equations of motion}\ja{打ち切った運動方程式のシンプレクティック性}}
+\label{sec:symplectic}
+
+\en{Order the state as $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^{\mathsf T}$ and let
+$\mathbf{S} = \operatorname{diag}(\mathbf{S}_2, \mathbf{S}_2, \mathbf{S}_2)$ with
+$\mathbf{S}_2 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$, so that Hamilton's equations read
+$\mathbf{u}' = \mathbf{S}\,\nabla_{\mathbf{u}} H$. For any Hamiltonian $H$, the Jacobian of the right-hand side is
+$D\mathbf{f} = \mathbf{S}\,\mathbf{H}_{uu}$ with the symmetric Hessian $\mathbf{H}_{uu}$. Since
+$\mathbf{S}^{\mathsf T}\mathbf{S} = \mathbf{1}$ and $\mathbf{S}\mathbf{S} = -\mathbf{1}$,}%
+\ja{状態を $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^{\mathsf T}$ の順に並べ，
+$\mathbf{S} = \operatorname{diag}(\mathbf{S}_2, \mathbf{S}_2, \mathbf{S}_2)$，
+$\mathbf{S}_2 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ とすると，正準方程式は
+$\mathbf{u}' = \mathbf{S}\,\nabla_{\mathbf{u}} H$ と書ける。任意のハミルトニアン $H$ について，右辺のヤコビ行列は
+対称なヘッセ行列 $\mathbf{H}_{uu}$ を用いて $D\mathbf{f} = \mathbf{S}\,\mathbf{H}_{uu}$ である。
+$\mathbf{S}^{\mathsf T}\mathbf{S} = \mathbf{1}$，$\mathbf{S}\mathbf{S} = -\mathbf{1}$ なので}
+\begin{equation}
+  D\mathbf{f}^{\mathsf T}\mathbf{S} + \mathbf{S}\,D\mathbf{f}
+  = \mathbf{H}_{uu}\,\mathbf{S}^{\mathsf T}\mathbf{S} + \mathbf{S}\mathbf{S}\,\mathbf{H}_{uu}
+  = \mathbf{H}_{uu} - \mathbf{H}_{uu} = \mathbf{0} .
+  \label{eq:hamiltonian_matrix}
+\end{equation}
+\en{The flow Jacobian $\mathbf{J}(s) = \partial\mathbf{u}(s)/\partial\mathbf{u}(0)$ obeys $\mathbf{J}' = D\mathbf{f}\,\mathbf{J}$
+with $\mathbf{J}(0) = \mathbf{1}$, hence}%
+\ja{流れのヤコビ行列 $\mathbf{J}(s) = \partial\mathbf{u}(s)/\partial\mathbf{u}(0)$ は
+$\mathbf{J}' = D\mathbf{f}\,\mathbf{J}$，$\mathbf{J}(0) = \mathbf{1}$ に従うので}
+\begin{equation}
+  \frac{d}{ds}\big(\mathbf{J}^{\mathsf T}\mathbf{S}\mathbf{J}\big)
+  = \mathbf{J}^{\mathsf T}\big(D\mathbf{f}^{\mathsf T}\mathbf{S} + \mathbf{S}\,D\mathbf{f}\big)\mathbf{J} = \mathbf{0}
+  \quad\Rightarrow\quad \mathbf{J}^{\mathsf T}\mathbf{S}\mathbf{J} = \mathbf{S} .
+  \label{eq:flow_symplectic}
+\end{equation}
+\en{The flow of a right-hand side is therefore symplectic exactly when it satisfies \eqref{eq:hamiltonian_matrix}.}%
+\ja{したがって，右辺の流れがシンプレクティックであることと，右辺が \eqref{eq:hamiltonian_matrix} を満たすことは
+同値である。}
+
+\en{\textbf{Result.} The EOM through third order are Hamilton's equations of the polynomial $H_2 + H_3 + H_4$,
+because differentiation lowers the degree by one and $\mathbf{f}_n$ comes from $H_{n+1}$. They therefore satisfy
+\eqref{eq:hamiltonian_matrix} exactly, and the truncated EOM are symplectic. Because \eqref{eq:hamiltonian_matrix}
+is linear in $\mathbf{f}$ and $D\mathbf{f}_n$ is homogeneous of degree $n - 1$, it also holds separately for each
+$\mathbf{f}_n$: the truncation can be made at any order without losing symplecticity.}%
+\ja{\textbf{結果。} 3 次までの運動方程式は多項式 $H_2 + H_3 + H_4$ に対する正準方程式である。微分は次数を 1 だけ下げ，
+$\mathbf{f}_n$ は $H_{n+1}$ から得られるからである。したがって \eqref{eq:hamiltonian_matrix} を厳密に満たし，
+打ち切った運動方程式はシンプレクティックである。\eqref{eq:hamiltonian_matrix} は $\mathbf{f}$ について線形であり，
+$D\mathbf{f}_n$ は $n - 1$ 次の斉次式なので，各 $\mathbf{f}_n$ についても個別に成り立つ。すなわち，どの次数で打ち切っても
+シンプレクティック性は失われない。}
+
+\en{\textbf{A negative control.} The test must be able to fail. Drop only the third-order term of $p_x'$ and keep every
+other term. The remaining right-hand side is correct through second order, and still correct through third order in
+five of the six equations, but it is no longer a Hamiltonian vector field. Its defect
+$D\mathbf{f}^{\mathsf T}\mathbf{S} + \mathbf{S}\,D\mathbf{f}$ is minus that of the dropped term alone, so it does not vanish and
+is homogeneous of degree two.}%
+\ja{\textbf{否定的な対照。} 検定は失敗し得るものでなければならない。$p_x'$ の 3 次の項だけを落とし，ほかの項はすべて
+残す。残った右辺は 2 次まで正しく，6 本のうち 5 本の式では 3 次まで正しいが，ハミルトン的なベクトル場ではなくなる。
+その欠陥 $D\mathbf{f}^{\mathsf T}\mathbf{S} + \mathbf{S}\,D\mathbf{f}$ は，落とした項だけの欠陥の符号を反転したものなので，
+消えず，2 次の斉次式となる。}
+
+% Slides for this section.
+\slidetitle{\en{Symplectic condition}\ja{シンプレクティック条件}}
+\slidepoint{\en{u' = S grad H gives a Hamiltonian matrix Df}\ja{u' = S ∇H のとき Df はハミルトン行列}}
+\slidemath{D\mathbf{f}^{\mathsf T}\mathbf{S} + \mathbf{S}\,D\mathbf{f} = \mathbf{0}}
+\slidemath{\frac{d}{ds}\big(\mathbf{J}^{\mathsf T}\mathbf{S}\mathbf{J}\big) = \mathbf{0}
+           \;\Rightarrow\; \mathbf{J}^{\mathsf T}\mathbf{S}\mathbf{J} = \mathbf{S}}
+
+\slidetitle{\en{The third-order equations are symplectic}\ja{3 次までの運動方程式はシンプレクティック}}
+\slidepoint{\en{They are Hamilton's equations of H_2 + H_3 + H_4}\ja{H_2 + H_3 + H_4 に対する正準方程式}}
+\slidepoint{\en{The condition holds exactly, and for each order f_n separately}%
+            \ja{条件は厳密に成り立ち，各次数 f_n でも個別に成り立つ}}
+\slidepoint{\en{Negative control: dropping one term breaks it at degree two}%
+            \ja{対照: 1 項を落とすと 2 次の欠陥が現れる}}
+
+\section{\en{Checks}\ja{確認}}
+
+\en{The notebook performs three checks.}\ja{ノートブックでは次の三つの確認を行っている。}
+\begin{enumerate}
+  \item \en{Symbolic: the series of the exact right-hand sides in $\epsilon$ agrees with
+    $\epsilon\,\mathbf{f}_1 + \epsilon^2\mathbf{f}_2 + \epsilon^3\mathbf{f}_3$ through $\epsilon^3$, and
+    \eqref{eq:hamiltonian_matrix} holds identically for $\mathbf{f}_1$, $\mathbf{f}_2$, $\mathbf{f}_3$, and their sum.}%
+        \ja{記号的な確認: 厳密な右辺の $\epsilon$ 展開は $\epsilon^3$ まで
+        $\epsilon\,\mathbf{f}_1 + \epsilon^2\mathbf{f}_2 + \epsilon^3\mathbf{f}_3$ と一致し，\eqref{eq:hamiltonian_matrix} は
+        $\mathbf{f}_1$，$\mathbf{f}_2$，$\mathbf{f}_3$ とその和について恒等的に成り立つ。}
+  \item \en{Error scaling: the exact EOM and the EOM truncated at each order are integrated over a magnet with
+    $h = 0.2~\mathrm{m^{-1}}$, $k = 0.5~\mathrm{m^{-2}}$, $L = 1~\mathrm{m}$, and $\beta_0 = 0.9$ for the amplitude $a$ and
+    for $a/2$. The errors of the linear, second-order, and third-order EOM scale as $a^2$, $a^3$, and $a^4$; the
+    measured ratios between $a$ and $a/2$ are 3.99, 7.99, and 15.98, against the expected 4, 8, and 16.}%
+        \ja{誤差の振幅依存性: 厳密な運動方程式と，各次数で打ち切った運動方程式を，$h = 0.2~\mathrm{m^{-1}}$，
+        $k = 0.5~\mathrm{m^{-2}}$，$L = 1~\mathrm{m}$，$\beta_0 = 0.9$ の磁石について，振幅 $a$ と $a/2$ で積分する。
+        線形，2 次，3 次の運動方程式の誤差はそれぞれ $a^2$，$a^3$，$a^4$ に比例する。$a$ と $a/2$ の誤差の比は
+        3.99，7.99，15.98 であり，期待値 4，8，16 に一致する。}
+  \item \en{Numerical symplecticity: the variational equation $\mathbf{J}' = D\mathbf{f}\,\mathbf{J}$ is integrated together
+    with the state, and the defect $\max\lvert\mathbf{J}^{\mathsf T}\mathbf{S}\mathbf{J} - \mathbf{S}\rvert$ is measured. It is
+    $4\times10^{-16}$ for both the third-order EOM and the exact EOM, at the level of the machine precision. For the
+    negative control it is $5\times10^{-7}$ at the amplitude $a$ and a quarter of that at $a/2$, a scaling of $a^2$.}%
+        \ja{数値的なシンプレクティック性の確認: 変分方程式 $\mathbf{J}' = D\mathbf{f}\,\mathbf{J}$ を状態とともに積分し，
+        欠陥 $\max\lvert\mathbf{J}^{\mathsf T}\mathbf{S}\mathbf{J} - \mathbf{S}\rvert$ を測る。3 次までの運動方程式でも
+        厳密な運動方程式でも $4\times10^{-16}$ であり，機械精度の水準である。否定的な対照では，振幅 $a$ で
+        $5\times10^{-7}$，$a/2$ ではその 4 分の 1 であり，$a^2$ に比例する。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Checks}\ja{確認}}
+\slidepoint{\en{Series of the exact EOM agrees through epsilon^3}\ja{厳密な運動方程式の展開は ε^3 まで一致}}
+\slidepoint{\en{Error scaling a^2, a^3, a^4: ratios 3.99, 7.99, 15.98}%
+            \ja{誤差は a^2，a^3，a^4: 比は 3.99，7.99，15.98}}
+\slidepoint{\en{Symplectic defect 4e-16; the negative control gives 5e-7}%
+            \ja{シンプレクティック欠陥は 4e-16，対照は 5e-7}}
+
+\section{\en{Summary and open points}\ja{まとめと未解決の点}}
+
+\begin{enumerate}
+  \item \en{$H = H_2 + H_3 + H_4 + \cdots$ with the new quartic part \eqref{eq:H4}.}%
+        \ja{$H = H_2 + H_3 + H_4 + \cdots$ であり，新たに加わる 4 次の部分は \eqref{eq:H4} である。}
+  \item \en{The EOM through third order are \eqref{eq:eom3} together with the linear and second-order parts of
+    \cite{2026-003}. The third-order terms come only from the square root $R$ and the curvature factor $1 + hx$; the
+    dipole and quadrupole potentials add none.}%
+        \ja{3 次までの運動方程式は，\cite{2026-003} の線形部分と 2 次の部分に \eqref{eq:eom3} を加えたものである。
+        3 次の項は平方根 $R$ と曲率因子 $1 + hx$ だけから生じ，偏向磁場と四極磁場のポテンシャルは寄与しない。}
+  \item \en{The truncated EOM are symplectic exactly, order by order, because they are Hamilton's equations of the
+    truncated polynomial $H_2 + H_3 + H_4$. This is confirmed symbolically and numerically, and the test fails for
+    a right-hand side with one term dropped.}%
+        \ja{打ち切った運動方程式は，打ち切った多項式 $H_2 + H_3 + H_4$ に対する正準方程式なので，次数ごとに厳密に
+        シンプレクティックである。これは記号的にも数値的にも確認され，1 項を落とした右辺では検定が失敗する。}
+  \item \en{Open points, not covered here: the third-order transfer maps. The flow of the truncated EOM is
+    symplectic, but a map truncated at third order in the Taylor sense is symplectic only up to higher-order terms;
+    making it exactly symplectic needs a Lie-algebraic or generating-function representation. Also not covered:
+    quadrupole curvature corrections, sextupole and octupole terms, the skew quadrupole, and RF.}%
+        \ja{本メモで扱わない点: 3 次の転送写像。打ち切った運動方程式の流れはシンプレクティックだが，テイラー展開の意味で
+        3 次に打ち切った写像は高次の項を除いてしかシンプレクティックでない。厳密にシンプレクティックにするには，
+        リー代数的な表現か母関数による表現が必要である。また，四極磁石の曲率補正，六極磁石と八極磁石の項，
+        スキュー四極磁石と RF も扱わない。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidepoint{\en{New quartic Hamiltonian H_4; third-order terms come from R and 1 + hx only}%
+            \ja{新たな 4 次の H_4。3 次の項は R と 1 + hx だけから生じる}}
+\slidepoint{\en{Truncated equations are exactly symplectic, order by order}%
+            \ja{打ち切った運動方程式は次数ごとに厳密にシンプレクティック}}
+\slidepoint{\en{Not covered: third-order maps, sextupoles, RF}%
+            \ja{未対応: 3 次の写像，六極磁石，RF}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}
