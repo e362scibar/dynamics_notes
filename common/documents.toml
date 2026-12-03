@@ -62,3 +62,8 @@ status = "active"
 slug = "monomial_factorization"
 title = "Monomial factorization of the Lie map: closed-form symplectic transfer maps"
 status = "active"
+
+[documents."2026-010"]
+slug = "exact_second_order_eom"
+title = "Exact solution of the equations of motion for the Hamiltonian truncated at third order"
+status = "active"

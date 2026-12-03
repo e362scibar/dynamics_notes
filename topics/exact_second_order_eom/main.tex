@@ -1,0 +1,189 @@
+% topics/exact_second_order_eom/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-010}
+
+\title{\en{Exact solution of the equations of motion for the Hamiltonian truncated at third order}%
+       \ja{3 次で打ち切ったハミルトニアンの運動方程式の厳密解}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+\slidetitle{\en{Exact solution of the equations of motion for the Hamiltonian truncated at third order}%
+            \ja{3 次で打ち切ったハミルトニアンの運動方程式の厳密解}}
+\slidepoint{\en{Integrate the EOM of H2 + H3 without further truncation}%
+            \ja{H2 + H3 の EOM をそれ以上打ち切らずに積分する}}
+\slidepoint{\en{The resulting map is exactly symplectic}\ja{得られる写像は厳密にシンプレクティック}}
+\slidepoint{\en{Drift and quadrupole: elementary functions; sector bend: Jacobi elliptic functions}%
+            \ja{ドリフトと四極磁石は初等関数，扇型偏向磁石はヤコビの楕円関数}}
+\slidenote{\en{Continues Memos 2026-006 to 2026-008.}\ja{メモ 2026-006 から 2026-008 の続き。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{Truncating a Hamiltonian keeps the flow symplectic, whereas truncating the transfer map does not
+\cite{2026-006,2026-007}. This memo integrates the equations of motion (EOM) of $H_2 + H_3$ without any further
+truncation, so the resulting transfer map is exactly symplectic. The assumptions and conventions are those of
+\cite{2026-004}: $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^{\mathsf T}$, static field, $k_s = 0$, hard-edge model. A
+bend has $h \neq 0$ and $k = 0$, a quadrupole has $h = 0$ and $k \neq 0$; the combined-function magnet is not solved.
+All results are verified in the companion notebook \texttt{exact\_second\_order\_eom.py} against direct integration
+of the EOM.}%
+\ja{ハミルトニアンを打ち切ってもそのフローはシンプレクティックだが，転送写像を打ち切るとそうならない
+\cite{2026-006,2026-007}。本メモでは $H_2 + H_3$ の運動方程式（EOM）をそれ以上打ち切らずに積分し，厳密に
+シンプレクティックな転送写像を得る。仮定と記号の規約は \cite{2026-004} と同じである。
+$\mathbf{u} = (x, p_x, y, p_y, z, \delta)^{\mathsf T}$，静磁場，$k_s = 0$，ハードエッジ模型。偏向磁石は $h \neq 0$，
+$k = 0$，四極磁石は $h = 0$，$k \neq 0$ とし，機能結合型磁石は扱わない。すべての結果は，付随するノートブック
+\texttt{exact\_second\_order\_eom.py} で EOM の直接積分と比較して検証している。}
+
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidepoint{\en{Flow of H2 + H3 integrated exactly}\ja{H2 + H3 のフローを厳密に積分}}
+\slidepoint{\en{Bend: k = 0; quadrupole: h = 0}\ja{偏向磁石は k = 0，四極磁石は h = 0}}
+\slidepoint{\en{Combined-function magnet not solved}\ja{機能結合型磁石は対象外}}
+
+\section{\en{Reduction of the equations of motion}\ja{運動方程式の簡約}}
+
+\en{With $p_\perp^2 = p_x^2 + p_y^2$ and $a = 1 + hx - \delta$, the Hamiltonian through third order is}%
+\ja{$p_\perp^2 = p_x^2 + p_y^2$，$a = 1 + hx - \delta$ とすると，3 次までのハミルトニアンは}
+\begin{equation}
+  H_2 + H_3 = \frac{a}{2}\,p_\perp^2 + V(x), \qquad
+  V = \frac{h^2x^2}{2} - hx\delta + \frac{\delta^2}{2\gamma_0^2}\,a + \frac{k}{2}(x^2 - y^2),
+\end{equation}
+\en{where the $k$ term is kept for $h = 0$ only. Since $z$ is cyclic, $\delta$ is conserved, and}%
+\ja{である。ただし $k$ の項は $h = 0$ のときだけ残す。$z$ は循環座標なので $\delta$ は保存し，}
+\begin{equation}
+  x' = a\,p_x, \quad y' = a\,p_y, \quad
+  z' = -\frac{p_\perp^2}{2} + W(x), \quad
+  W = -hx + \frac{\delta}{\gamma_0^2} + \frac{hx\delta}{\gamma_0^2} - \frac{3\delta^2}{2\gamma_0^2}.
+\end{equation}
+
+\slidetitle{\en{Reduction of the equations of motion}\ja{運動方程式の簡約}}
+\slidepoint{\en{H2 + H3 has the form a p^2 / 2 + V(x)}\ja{H2 + H3 は a p^2 / 2 + V(x) の形}}
+\slidemath{H_2 + H_3 = \frac{a}{2}\,p_\perp^2 + V(x), \qquad a = 1 + hx - \delta}
+\slidepoint{\en{z is cyclic, so delta is conserved}\ja{z は循環座標なので delta は保存}}
+
+\section{\en{Drift space and quadrupole magnet}\ja{ドリフトスペースと四極磁石}}
+
+\en{In a drift space $p_x$, $p_y$ and $\delta$ are constant, and}%
+\ja{ドリフトスペースでは $p_x$，$p_y$，$\delta$ が一定で，}
+\begin{equation}
+  x = x_0 + L(1 - \delta)p_{x0}, \quad
+  z = z_0 + L\Big(\frac{\delta}{\gamma_0^2} - \frac{3\delta^2}{2\gamma_0^2} - \frac{p_\perp^2}{2}\Big),
+\end{equation}
+\en{and likewise for $y$. In a quadrupole ($h = 0$) each plane obeys $q' = \mu p$, $p' = -\kappa q$ with
+$\mu = 1 - \delta$, where $\kappa = k$ for $x$ and $\kappa = -k$ for $y$. With $\omega = \sqrt{|\kappa|\mu}$ and
+for $\kappa > 0$,}%
+\ja{$y$ も同様である。四極磁石（$h = 0$）では各面が $q' = \mu p$，$p' = -\kappa q$（$\mu = 1 - \delta$）に従う。
+ここで $x$ では $\kappa = k$，$y$ では $\kappa = -k$ である。$\omega = \sqrt{|\kappa|\mu}$ とし，$\kappa > 0$ では}
+\begin{equation}
+  q = q_0\cos\omega L + \frac{\mu p_0}{\omega}\sin\omega L, \qquad
+  p = p_0\cos\omega L - \frac{\omega q_0}{\mu}\sin\omega L .
+\end{equation}
+\en{For $\kappa < 0$ the functions are hyperbolic. The variable $z$ follows from the closed form of
+$\int_0^L p^2\,dt$, which is elementary.}%
+\ja{$\kappa < 0$ では双曲線関数になる。$z$ は初等関数で書ける $\int_0^L p^2\,dt$ から得られる。}
+
+\slidetitle{\en{Drift space and quadrupole magnet}\ja{ドリフトスペースと四極磁石}}
+\slidepoint{\en{Drift: elementary closed form}\ja{ドリフト: 初等関数の閉じた形}}
+\slidemath{x = x_0 + L(1 - \delta)p_{x0}}
+\slidepoint{\en{Quadrupole: circular and hyperbolic functions}\ja{四極磁石: 三角関数と双曲線関数}}
+\slidemath{\omega = \sqrt{k(1 - \delta)}}
+
+\section{\en{Sector dipole magnet}\ja{扇型偏向磁石}}
+
+\en{For $k = 0$, $y$ is cyclic and $p_y$ is conserved, together with the energy $E = H(\mathbf{u}_0)$. Eliminating
+$p_x$ gives $(x')^2 = a\,Q(x)$ with $Q = 2(E - V) - a\,p_y^2$ quadratic in $x$. As $a = h(x - r_1)$ with
+$r_1 = (\delta - 1)/h$,}%
+\ja{$k = 0$ では $y$ が循環座標で $p_y$ が保存し，エネルギー $E = H(\mathbf{u}_0)$ も保存する。$p_x$ を消去すると
+$(x')^2 = a\,Q(x)$ となる。ここで $Q = 2(E - V) - a\,p_y^2$ は $x$ の 2 次式である。$a = h(x - r_1)$，
+$r_1 = (\delta - 1)/h$ なので}
+\begin{equation}
+  (x')^2 = h^3 (x - r_1)(x - r_2)(r_3 - x),
+\end{equation}
+\en{where $r_2 < r_3$ are the roots of $Q$, the turning points of the betatron oscillation. This is a cubic, solved by
+Jacobi elliptic functions with $m = (r_3 - r_2)/(r_3 - r_1)$ and $\kappa = \tfrac12\sqrt{h^3(r_3 - r_1)}$:}%
+\ja{となる。$r_2 < r_3$ は $Q$ の根，すなわちベータトロン振動の折り返し点である。これは 3 次式で，
+$m = (r_3 - r_2)/(r_3 - r_1)$，$\kappa = \tfrac12\sqrt{h^3(r_3 - r_1)}$ としてヤコビの楕円関数で解ける。}
+\begin{equation}
+  x(t) = r_3 - (r_3 - r_2)\,\mathrm{sn}^2(\kappa t + u_0 \,|\, m), \qquad p_x = \frac{x'}{a(x)},
+\end{equation}
+\en{with $u_0 = F(\arcsin\sqrt{(r_3 - x_0)/(r_3 - r_2)}\,|\,m)$, negative when $x_0' > 0$. Then
+$\int_0^L x\,dt = r_3L - [(r_3 - r_2)/\kappa]\,[S(u_1) - S(u_0)]$ with $S(u) = [u - \mathcal{E}(u|m)]/m$,
+$u_1 = \kappa L + u_0$ and $\mathcal{E}$ the Jacobi epsilon function, and}%
+\ja{である。$u_0 = F(\arcsin\sqrt{(r_3 - x_0)/(r_3 - r_2)}\,|\,m)$ で，$x_0' > 0$ のときは負にとる。
+このとき $\int_0^L x\,dt = r_3L - [(r_3 - r_2)/\kappa]\,[S(u_1) - S(u_0)]$ である。ここで
+$S(u) = [u - \mathcal{E}(u|m)]/m$，$u_1 = \kappa L + u_0$，$\mathcal{E}$ はヤコビのイプシロン関数であり，}
+\begin{align}
+  y &= y_0 + p_y\Big[(1 - \delta)L + h\!\int_0^L\! x\,dt\Big], \\
+  z &= z_0 + (w_1 - A_1)\!\int_0^L\! x\,dt + (w_0 - A_0)L - R_0\!\int_0^L\!\frac{dt}{a}.
+\end{align}
+\en{Here $W = w_1x + w_0$ and $E - V = a(A_1x + A_0) + R_0$, and, by the energy relation
+$a\,p_\perp^2/2 = E - V$, $z' = -(E - V)/a + W$. The last integral is
+$[D(u_1) - D(u_0)]/[h(r_3 - r_1)\kappa]$ with $D(u) = [\mathcal{E}(u|m) - m\,\mathrm{sn}\,\mathrm{cn}/\mathrm{dn}]/(1 - m)$.
+Equivalently, $x = (4\wp(t + t_0) - c)/a_3$ with $c = a_2/3$, $g_2 = (3c^2 - a_1a_3)/4$ and
+$g_3 = -(2c^3 - a_1a_3c + a_0a_3^2)/16$ for $(x')^2 = a_3x^3 + a_2x^2 + a_1x + a_0$ (Weierstrass form).}%
+\ja{ここで $W = w_1x + w_0$，$E - V = a(A_1x + A_0) + R_0$ であり，エネルギーの関係式 $a\,p_\perp^2/2 = E - V$ から
+$z' = -(E - V)/a + W$ となる。最後の積分は $[D(u_1) - D(u_0)]/[h(r_3 - r_1)\kappa]$，
+$D(u) = [\mathcal{E}(u|m) - m\,\mathrm{sn}\,\mathrm{cn}/\mathrm{dn}]/(1 - m)$ である。同じ解は，
+$(x')^2 = a_3x^3 + a_2x^2 + a_1x + a_0$ に対して $x = (4\wp(t + t_0) - c)/a_3$，$c = a_2/3$，
+$g_2 = (3c^2 - a_1a_3)/4$，$g_3 = -(2c^3 - a_1a_3c + a_0a_3^2)/16$ とするワイエルシュトラス形でも書ける。}
+
+\slidetitle{\en{Sector dipole magnet}\ja{扇型偏向磁石}}
+\slidepoint{\en{p_y and energy conserved: (x')^2 is a cubic in x}\ja{p_y とエネルギーが保存: (x')^2 は x の 3 次式}}
+\slidemath{(x')^2 = h^3 (x - r_1)(x - r_2)(r_3 - x)}
+\slidepoint{\en{Jacobi elliptic function solution}\ja{ヤコビの楕円関数による解}}
+\slidemath{x(t) = r_3 - (r_3 - r_2)\,\mathrm{sn}^2(\kappa t + u_0 \,|\, m)}
+
+\section{\en{Numerical checks}\ja{数値的な確認}}
+
+\en{The closed forms are compared with a direct integration of the EOM of $H_2 + H_3$ (DOP853, relative tolerance
+$10^{-13}$), at amplitudes from $10^{-3}$ to $5 \times 10^{-2}$ and at random entrance vectors, for the drift space, the bend, and
+the focusing and defocusing quadrupoles. The maximum deviations are $10^{-15}$ or below. The Jacobian of the closed
+forms, evaluated by a five-point finite difference, satisfies $\mathbf{M}^{\mathsf T}\mathbf{J}\mathbf{M} = \mathbf{J}$ to
+$10^{-12}$, at the noise floor of the finite difference. In contrast, a map truncated at third order has a defect of
+order $a^3$ \cite{2026-007}.}%
+\ja{閉じた形を $H_2 + H_3$ の EOM の直接積分（DOP853，相対許容誤差 $10^{-13}$）と，振幅 $10^{-3}$ から
+$5 \times 10^{-2}$ まで，およびランダムな入口ベクトルで比較した。対象はドリフトスペース，偏向磁石，集束および
+発散の四極磁石である。最大の差は $10^{-15}$ 程度以下である。閉じた形のヤコビアンを 5 点差分で評価すると，
+$\mathbf{M}^{\mathsf T}\mathbf{J}\mathbf{M} = \mathbf{J}$ が差分のノイズの水準である $10^{-12}$ で成り立つ。
+これに対し 3 次で打ち切った写像の欠陥は $a^3$ 程度である \cite{2026-007}。}
+
+\slidetitle{\en{Numerical checks}\ja{数値的な確認}}
+\slidepoint{\en{Closed forms agree with ODE integration to about 1e-15}\ja{閉じた形は ODE 積分と 1e-15 程度で一致}}
+\slidepoint{\en{Symplectic defect at the finite-difference noise floor, about 1e-12}\ja{シンプレクティック欠陥は差分のノイズ水準 1e-12 程度}}
+
+\section{\en{Summary}\ja{まとめ}}
+
+\begin{enumerate}
+  \item \en{$\delta$ is conserved, and for the bend so are $p_y$ and the energy.}%
+        \ja{$\delta$ は保存し，偏向磁石では $p_y$ とエネルギーも保存する。}
+  \item \en{Drift space and quadrupole magnet: elementary closed forms, with $\omega = \sqrt{k(1 - \delta)}$.}%
+        \ja{ドリフトスペースと四極磁石は初等関数の閉じた形で，$\omega = \sqrt{k(1 - \delta)}$ である。}
+  \item \en{Sector dipole magnet: $x(t)$ is a Jacobi $\mathrm{sn}^2$ (Weierstrass $\wp$), $y$ and $z$ follow from incomplete
+    elliptic integrals of the second kind.}%
+        \ja{扇型偏向磁石は $x(t)$ がヤコビの $\mathrm{sn}^2$（ワイエルシュトラスの $\wp$）で，$y$ と $z$ は第 2 種不完全
+        楕円積分から得られる。}
+  \item \en{The maps agree with direct integration to rounding error and are exactly symplectic.}%
+        \ja{写像は直接積分と丸め誤差の範囲で一致し，厳密にシンプレクティックである。}
+  \item \en{Open points: the combined-function magnet ($h \neq 0$, $k \neq 0$); the validity conditions $1 - \delta > 0$ and
+    real turning points; $H_4$, which has no closed form.}%
+        \ja{未対応の点: 機能結合型磁石（$h \neq 0$，$k \neq 0$），成立条件 $1 - \delta > 0$ と折り返し点が実数であること，
+        閉じた形のない $H_4$。}
+\end{enumerate}
+
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidepoint{\en{Drift, quadrupole: elementary; sector bend: Jacobi elliptic functions}\ja{ドリフト，四極磁石は初等関数，扇型偏向磁石はヤコビの楕円関数}}
+\slidepoint{\en{Exactly symplectic maps, agreeing with direct integration to rounding error}\ja{厳密にシンプレクティックで，直接積分と丸め誤差の範囲で一致}}
+\slidepoint{\en{Not covered: combined-function magnet, H4}\ja{未対応: 機能結合型磁石，H4}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}

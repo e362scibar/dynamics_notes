@@ -27,6 +27,7 @@ topics/<topic>/
 | 2026-007 | [third_order_map](third_order_map/) | [third_order_map.py](third_order_map/third_order_map.py) | [main.tex](third_order_map/main.tex) (en, ja) | `build/third_order_map/2026-007-slides-{en,ja}.pptx` via `common/slides/build_slides.py` | Draft |
 | 2026-008 | [lie_map](lie_map/) | [lie_map.py](lie_map/lie_map.py) | [main.tex](lie_map/main.tex) (en, ja) | `build/lie_map/2026-008-slides-{en,ja}.pptx` via `common/slides/build_slides.py` | Draft |
 | 2026-009 | [monomial_factorization](monomial_factorization/) | [monomial_factorization.py](monomial_factorization/monomial_factorization.py) | [main.tex](monomial_factorization/main.tex) (en, ja) | `build/monomial_factorization/2026-009-slides-{en,ja}.pptx` via `common/slides/build_slides.py` | Draft |
+| 2026-010 | [exact_second_order_eom](exact_second_order_eom/) | [exact_second_order_eom.py](exact_second_order_eom/exact_second_order_eom.py) | [main.tex](exact_second_order_eom/main.tex) (en, ja) | `build/exact_second_order_eom/2026-010-slides-{en,ja}.pptx` via `common/slides/build_slides.py` | Draft |
 
 The number is the document number `YYYY-NNN` registered in [common/documents.toml](../common/documents.toml). It is used to cite a topic from other documents (`\cite{2026-001}` in LaTeX, `[2026-001]` in notebooks) and in the names of the output files, for example `build/curvilinear_coordinates/2026-001-en.pdf`.
 
