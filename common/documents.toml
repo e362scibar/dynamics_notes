@@ -67,3 +67,8 @@ status = "active"
 slug = "exact_second_order_eom"
 title = "Exact solution of the equations of motion for the Hamiltonian truncated at third order"
 status = "active"
+
+[documents."2026-011"]
+slug = "combined_function_splitting"
+title = "Symplectic perturbative solution for the combined-function magnet"
+status = "active"

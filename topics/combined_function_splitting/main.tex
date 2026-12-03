@@ -1,0 +1,109 @@
+% topics/combined_function_splitting/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-011}
+
+\title{\en{Symplectic perturbative solution for the combined-function magnet}%
+       \ja{機能結合型磁石の シンプレクティック な摂動解}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+\slidetitle{\en{Symplectic perturbative solution for the combined-function magnet}%
+            \ja{機能結合型磁石の シンプレクティック な摂動解}}
+\slidepoint{\en{No closed form is known for h and k both nonzero}\ja{h と k がともに 0 でないとき閉じた形は未知}}
+\slidepoint{\en{Treat the quadrupole term as a perturbation of the exact bend}\ja{四極項を厳密な偏向磁石解への摂動として扱う}}
+\slidenote{\en{Continues Memo 2026-010.}\ja{メモ 2026-010 の続き。}}
+
+\section{\en{Scope and splitting}\ja{対象と分割}}
+
+\en{\cite{2026-010} solved the EOM of $H_2 + H_3$ exactly for the sector bend ($k = 0$) and the quadrupole ($h = 0$).
+For the combined-function magnet ($h \neq 0$, $k \neq 0$), $y$ is not cyclic, $p_y$ is not conserved, and no closed
+form is known. The quadrupole term is therefore treated as a perturbation of the exact bend:}%
+\ja{\cite{2026-010} では $H_2 + H_3$ の EOM を扇型偏向磁石（$k = 0$）と四極磁石（$h = 0$）について厳密に解いた。
+機能結合型磁石（$h \neq 0$，$k \neq 0$）では $y$ が循環座標でなく $p_y$ も保存せず，閉じた形は知られていない。
+そこで四極項を，厳密な偏向磁石の解に対する摂動として扱う。}
+\begin{equation}
+  H_2 + H_3 = H_B + k\,H_Q, \qquad H_Q = \tfrac12 (x^2 - y^2).
+\end{equation}
+\en{The flow of $H_B$ is the elliptic solution of \cite{2026-010}. The flow of $kH_Q$ is an exact kick,
+$p_x \to p_x - kxs$, $p_y \to p_y + kys$ for a step $s$, with $x$, $y$, $z$, $\delta$ unchanged.}%
+\ja{$H_B$ のフローは \cite{2026-010} の楕円関数解である。$kH_Q$ のフローは厳密なキックで，ステップ $s$ に対し
+$p_x \to p_x - kxs$，$p_y \to p_y + kys$ であり，$x$，$y$，$z$，$\delta$ は変わらない。}
+
+\slidetitle{\en{Scope and splitting}\ja{対象と分割}}
+\slidepoint{\en{Split the Hamiltonian into the exact bend and the quadrupole term}\ja{ハミルトニアンを厳密な偏向磁石と四極項に分割}}
+\slidemath{H_2 + H_3 = H_B + k\,H_Q, \qquad H_Q = \tfrac12 (x^2 - y^2)}
+\slidepoint{\en{Both flows are exact: elliptic bend and a quadrupole kick}\ja{どちらのフローも厳密: 楕円関数の偏向磁石とキック}}
+
+\section{\en{Composition of the exact flows}\ja{厳密なフローの合成}}
+
+\en{Divide the length $L$ into $n$ slices of length $\ell = L/n$. The second-order (Strang) step is
+$K(\ell/2)\,B(\ell)\,K(\ell/2)$, with $K$ the kick and $B$ the exact bend flow. The fourth-order composition of
+Yoshida applies the Strang step with the lengths $w_1\ell$, $w_0\ell$, $w_1\ell$, where $w_1 = 1/(2 - 2^{1/3})$ and
+$w_0 = -2^{1/3}w_1$. A negative length is allowed because the bend flow is exact for any real length. Every factor
+is a symplectic flow, so the composed map is exactly symplectic for any $n$. At $k = 0$ it equals the exact bend
+flow for any $n$.}%
+\ja{長さ $L$ を長さ $\ell = L/n$ の $n$ 個のスライスに分ける。2 次の（Strang）ステップは
+$K(\ell/2)\,B(\ell)\,K(\ell/2)$ で，$K$ はキック，$B$ は厳密な偏向磁石のフローである。4 次の Yoshida の合成は，
+Strang ステップを長さ $w_1\ell$，$w_0\ell$，$w_1\ell$ で適用する。ここで $w_1 = 1/(2 - 2^{1/3})$，
+$w_0 = -2^{1/3}w_1$ である。偏向磁石のフローは任意の実数の長さで厳密なので，負の長さも使える。各因子は
+シンプレクティック なフローなので，合成した写像は任意の $n$ で厳密に シンプレクティック である。$k = 0$ では任意の $n$ で
+厳密な偏向磁石のフローに一致する。}
+
+\slidetitle{\en{Composition of the exact flows}\ja{厳密なフローの合成}}
+\slidepoint{\en{Strang step: half kick, exact bend, half kick}\ja{Strang ステップ: 半キック，厳密な偏向磁石，半キック}}
+\slidepoint{\en{Yoshida 4th order: three Strang steps, one of negative length}\ja{Yoshida 4 次: 3 つの Strang ステップ（1 つは負の長さ）}}
+\slidepoint{\en{Exactly symplectic for any number of slices}\ja{スライス数によらず厳密に シンプレクティック}}
+
+\section{\en{Numerical checks}\ja{数値的な確認}}
+
+\en{The maps are compared with a direct integration of the EOM of $H_2 + H_3$ ($h = 0.2$, $k = \pm 0.8$, $L = 1.5$,
+amplitude $5 \times 10^{-2}$). For $n = 1, 2, 4, 8, 16$ the error falls from $10^{-2}$ to $5 \times 10^{-5}$ for the
+Strang composition with the ratio $4$ per doubling of $n$, and from $3 \times 10^{-2}$ or $8 \times 10^{-3}$ to
+$4 \times 10^{-7}$ or $5 \times 10^{-8}$ for the Yoshida composition with the ratio $16$. The symplectic defect
+of the Jacobian is $4 \times 10^{-12}$ or below, the noise floor of the finite difference, independent of $n$.}%
+\ja{写像を $H_2 + H_3$ の EOM の直接積分と比較した（$h = 0.2$，$k = \pm 0.8$，$L = 1.5$，振幅 $5 \times 10^{-2}$）。
+$n = 1, 2, 4, 8, 16$ で，誤差は Strang の合成では $10^{-2}$ 程度から $5 \times 10^{-5}$ まで $n$ を 2 倍にするごとに
+$1/4$ に，Yoshida の合成では $3 \times 10^{-2}$ または $8 \times 10^{-3}$ から $4 \times 10^{-7}$ または
+$5 \times 10^{-8}$ まで $1/16$ に減る。ヤコビアンの シンプレクティック 欠陥は $n$ によらず $4 \times 10^{-12}$ 以下で，
+差分のノイズ水準である。}
+
+\slidetitle{\en{Numerical checks}\ja{数値的な確認}}
+\slidepoint{\en{Error falls 4x (Strang) and 16x (Yoshida) per doubling of n}\ja{誤差は n の 2 倍ごとに Strang で 1/4，Yoshida で 1/16}}
+\slidepoint{\en{Symplectic defect about 1e-12, independent of n}\ja{シンプレクティック 欠陥は n によらず 1e-12 程度}}
+
+\section{\en{Summary}\ja{まとめ}}
+
+\begin{enumerate}
+  \item \en{For $h \neq 0$ and $k \neq 0$ no closed form is known.}\ja{$h \neq 0$，$k \neq 0$ では閉じた形は知られていない。}
+  \item \en{Splitting into the exact elliptic bend and the exact quadrupole kick gives two solvable flows.}%
+        \ja{厳密な楕円関数の偏向磁石と厳密な四極キックに分割すると，解ける二つのフローが得られる。}
+  \item \en{Their composition is exactly symplectic; the error against direct integration falls as $n^{-2}$ (Strang)
+    and $n^{-4}$ (Yoshida) and vanishes at $k = 0$.}%
+        \ja{その合成は厳密に シンプレクティック で，直接積分に対する誤差は $n^{-2}$（Strang），$n^{-4}$（Yoshida）で減り，
+        $k = 0$ では 0 になる。}
+  \item \en{Open points: the cost of the elliptic flow per slice, an error estimate in terms of $k$ and $L$, and an
+    analytic generator at first order in $k$.}%
+        \ja{未対応の点: スライスごとの楕円関数フローの計算コスト，$k$ と $L$ による誤差の見積もり，$k$ の 1 次の
+        解析的な母関数。}
+\end{enumerate}
+
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidepoint{\en{Exact bend flow and exact kick composed symplectically}\ja{厳密な偏向磁石フローと厳密なキックを シンプレクティック に合成}}
+\slidepoint{\en{Error falls as n^-2 (Strang) and n^-4 (Yoshida)}\ja{誤差は n^-2（Strang），n^-4（Yoshida）で減少}}
+\slidepoint{\en{Not covered: cost, error estimate in k and L, analytic generator}\ja{未対応: コスト，k と L による誤差見積もり，解析的な母関数}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}
