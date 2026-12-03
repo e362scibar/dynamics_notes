@@ -52,3 +52,8 @@ status = "active"
 slug = "third_order_map"
 title = "Third-order transfer maps of a drift space, a sector dipole magnet, and a quadrupole magnet"
 status = "active"
+
+[documents."2026-008"]
+slug = "lie_map"
+title = "Lie-map representation and effective Hamiltonian of the transfer maps of a drift space, a sector dipole magnet, and a quadrupole magnet"
+status = "active"

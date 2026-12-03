@@ -1,0 +1,363 @@
+% topics/lie_map/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-008}
+
+\title{\en{Lie-map representation and effective Hamiltonian of the transfer maps of a drift space, a sector dipole magnet, and a quadrupole magnet}%
+       \ja{ドリフトスペース，扇型偏向磁石，四極磁石の転送写像のリー写像表示と有効ハミルトニアン}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+% Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
+\slidetitle{\en{Lie-map representation and effective Hamiltonian of the transfer maps}%
+            \ja{転送写像のリー写像表示と有効ハミルトニアン}}
+\slidepoint{\en{Write the third-order map as a Lie map with an effective Hamiltonian}%
+            \ja{3 次の写像を有効ハミルトニアンをもつリー写像として書く}}
+\slidepoint{\en{The Lie map is symplectic to all orders in the entrance vector}%
+            \ja{リー写像は入口ベクトルの全次数でシンプレクティック}}
+\slidenote{\en{Continues Memo 2026-007. The Taylor map there is symplectic only through second order.}%
+           \ja{メモ 2026-007 の続き。そこでのテイラー写像は 2 次までしかシンプレクティックでない。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{Memo~\cite{2026-007} derived the third-order transfer map as a truncated Taylor polynomial, which is symplectic only
+through second order in the entrance vector. This memo writes the same map as a Lie map,
+$\mathbf{u}(L) = \mathbf{M}(L)\,\exp(-L\,{:}H_\mathrm{eff}{:})\,\mathbf{u}_0$, where $H_\mathrm{eff}$ is an effective
+Hamiltonian of degree three and four. The exponential of a Poisson-bracket operator is symplectic for any
+$H_\mathrm{eff}$, so the map is symplectic to all orders in $\mathbf{u}_0$, while its Taylor expansion reproduces the map
+of \cite{2026-007} through third order. The assumptions and conventions are those of \cite{2026-007}, and the
+Hamiltonian is truncated at fourth order, $H = H_2 + H_3 + H_4$ \cite{2026-006}. $H_\mathrm{eff}$ is computed through
+degree four, which needs the first two terms of the Magnus expansion. Every result is verified with sympy in the
+companion notebook \texttt{lie\_map.py}, and numerically against the exact EOM.}%
+\ja{メモ \cite{2026-007} では，3 次の転送写像を打ち切ったテイラー多項式として求めた。それは入口ベクトルの 2 次まで
+しかシンプレクティックでない。本メモでは，同じ写像をリー写像
+$\mathbf{u}(L) = \mathbf{M}(L)\,\exp(-L\,{:}H_\mathrm{eff}{:})\,\mathbf{u}_0$ として書く。ここで $H_\mathrm{eff}$ は
+3 次と 4 次の有効ハミルトニアンである。ポアソン括弧の演算子の指数関数は，$H_\mathrm{eff}$ が何であってもシンプレクティック
+なので，この写像は $\mathbf{u}_0$ の全次数でシンプレクティックであり，そのテイラー展開は 3 次まで \cite{2026-007} の
+写像を再現する。仮定と記号の規約は \cite{2026-007} と同じで，ハミルトニアンは 4 次で打ち切る
+$H = H_2 + H_3 + H_4$ \cite{2026-006}。$H_\mathrm{eff}$ は 4 次まで求め，そのためにマグヌス展開の最初の 2 項を用いる。
+すべての結果は，付随するノートブック \texttt{lie\_map.py} で sympy により検証し，さらに厳密な運動方程式に対して
+数値的にも確認している。}
+
+% Slides for this section.
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidepoint{\en{Same assumptions as Memo 2026-007; H = H_2 + H_3 + H_4}\ja{仮定はメモ 2026-007 と同じ。H = H_2 + H_3 + H_4}}
+\slidepoint{\en{H_eff through degree four needs two Magnus terms}\ja{4 次までの H_eff にはマグヌス展開の 2 項が必要}}
+
+\section{\en{Interaction picture and the effective Hamiltonian}\ja{相互作用表示と有効ハミルトニアン}}
+\label{sec:eff}
+
+\en{Write the truncated Hamiltonian as $H = H_2 + H_\mathrm{nl}$ with $H_\mathrm{nl} = H_3 + H_4$. The linear EOM
+$\mathbf{u}' = \mathbf{A}\mathbf{u}$ of $H_2$ has the solution $\mathbf{M}(s)$. Substitute
+$\mathbf{u}(s) = \mathbf{M}(s)\,\tilde{\mathbf{u}}(s)$. Since $\mathbf{M}$ is symplectic, $\mathbf{M}^{-1}\mathbf{S} =
+\mathbf{S}\mathbf{M}^{\mathsf T}$, and the new variable obeys Hamilton's equations with the interaction-picture Hamiltonian}%
+\ja{打ち切ったハミルトニアンを $H = H_2 + H_\mathrm{nl}$，$H_\mathrm{nl} = H_3 + H_4$ と書く。$H_2$ の線形 EOM
+$\mathbf{u}' = \mathbf{A}\mathbf{u}$ の解が $\mathbf{M}(s)$ である。$\mathbf{u}(s) = \mathbf{M}(s)\,\tilde{\mathbf{u}}(s)$ を代入する。
+$\mathbf{M}$ はシンプレクティックなので $\mathbf{M}^{-1}\mathbf{S} = \mathbf{S}\mathbf{M}^{\mathsf T}$ であり，新しい変数は，
+相互作用表示のハミルトニアン}
+\begin{equation}
+  H_I(\tilde{\mathbf{u}}, s) = H_\mathrm{nl}\big(\mathbf{M}(s)\,\tilde{\mathbf{u}}\big), \qquad
+  \tilde{\mathbf{u}}(0) = \mathbf{u}_0, \qquad \mathbf{u}(L) = \mathbf{M}(L)\,\tilde{\mathbf{u}}(L)
+  \label{eq:HI}
+\end{equation}
+\en{in Hamilton's equations. The linear part is thus factored out exactly, and $\tilde{\mathbf{u}}(L)$ is a nonlinear
+symplectic map of $\mathbf{u}_0$ that is the identity to first order.}%
+\ja{に対する正準方程式に従う。こうして線形部分は厳密に分離され，$\tilde{\mathbf{u}}(L)$ は 1 次までは恒等写像となる
+$\mathbf{u}_0$ の非線形シンプレクティック写像である。}
+
+\en{\textbf{Lie operator.} For the Poisson bracket
+$\{f, g\} = \sum_{(q,p)}(\partial_q f\,\partial_p g - \partial_p f\,\partial_q g)$ over the pairs $(x, p_x)$, $(y, p_y)$,
+$(z, \delta)$, let ${:}f{:}\,g = \{f, g\}$. Along the flow $dg/ds = \{g, H_I\} = -{:}H_I{:}\,g$, and
+$[{:}a{:}, {:}b{:}] = {:}\{a, b\}{:}$. For a constant $H_I$ the flow is $\exp(-s\,{:}H_I{:})$. For an $s$-dependent $H_I$
+the Magnus expansion gives}%
+\ja{\textbf{リー演算子。} 組 $(x, p_x)$，$(y, p_y)$，$(z, \delta)$ についてのポアソン括弧
+$\{f, g\} = \sum_{(q,p)}(\partial_q f\,\partial_p g - \partial_p f\,\partial_q g)$ に対し，${:}f{:}\,g = \{f, g\}$
+とおく。流れに沿って $dg/ds = \{g, H_I\} = -{:}H_I{:}\,g$ であり，$[{:}a{:}, {:}b{:}] = {:}\{a, b\}{:}$ が成り立つ。
+$H_I$ が一定なら流れは $\exp(-s\,{:}H_I{:})$ である。$H_I$ が $s$ に依存するときは，マグヌス展開により}
+\begin{equation}
+  \begin{aligned}
+    \tilde{\mathbf{u}}(L) &= \exp({:}F{:})\,\mathbf{u}_0, \\
+    F &= -\int_0^L H_I\,ds - \frac{1}{2}\int_0^L ds_1\int_0^{s_1} ds_2\,\{H_I(s_1), H_I(s_2)\} + \cdots
+  \end{aligned}
+  \label{eq:magnus}
+\end{equation}
+\en{with $H_I(s) = H_\mathrm{nl}(\mathbf{M}(s)\mathbf{u}_0)$ as a function of $\mathbf{u}_0$; the bracket is taken with respect to
+$\mathbf{u}_0$. Define the \textbf{effective Hamiltonian} $H_\mathrm{eff} = -F/L$, the average of $H_I$ with the Magnus
+correction, so that $\mathbf{u}(L) = \mathbf{M}(L)\exp(-L\,{:}H_\mathrm{eff}{:})\,\mathbf{u}_0$. By degree in $\mathbf{u}_0$,
+$F = F_3 + F_4 + \cdots$ with}%
+\ja{となる。ここで $H_I(s) = H_\mathrm{nl}(\mathbf{M}(s)\mathbf{u}_0)$ は $\mathbf{u}_0$ の関数であり，括弧は $\mathbf{u}_0$ について
+とる。\textbf{有効ハミルトニアン}を $H_\mathrm{eff} = -F/L$，すなわちマグヌス補正を加えた $H_I$ の平均と定義すると
+$\mathbf{u}(L) = \mathbf{M}(L)\exp(-L\,{:}H_\mathrm{eff}{:})\,\mathbf{u}_0$ である。$\mathbf{u}_0$ の次数ごとに
+$F = F_3 + F_4 + \cdots$ とし，}
+\begin{align}
+  F_3 &= -\int_0^L H_3\big(\mathbf{M}(s)\mathbf{u}_0\big)\,ds ,
+  \label{eq:F3} \\
+  F_4 &= -\int_0^L H_4\big(\mathbf{M}(s)\mathbf{u}_0\big)\,ds
+         - \frac{1}{2}\int_0^L ds_1\int_0^{s_1} ds_2\,\{H_3(s_1), H_3(s_2)\} .
+  \label{eq:F4}
+\end{align}
+\en{The double integral is evaluated as $\int_0^L\{H_3(s), G(s)\}\,ds$ with $G(s) = \int_0^s H_3(t)\,dt$, which needs
+only single integrals. The neglected terms of $F$ have degree five and come from $\{H_3, H_4\}$,
+$\{H_3,\{H_3, H_3\}\}$, and so on. The map $\exp({:}F_3 + F_4{:})$ is nevertheless exactly symplectic.}%
+\ja{二重積分は $G(s) = \int_0^s H_3(t)\,dt$ を用いて $\int_0^L\{H_3(s), G(s)\}\,ds$ として評価でき，単一の積分だけで済む。
+$F$ の無視した項は 5 次で，$\{H_3, H_4\}$，$\{H_3,\{H_3, H_3\}\}$ などから生じる。それでも写像
+$\exp({:}F_3 + F_4{:})$ は厳密にシンプレクティックである。}
+
+% Slides for this section.
+\slidetitle{\en{Interaction picture}\ja{相互作用表示}}
+\slidemath{\mathbf{u}(s) = \mathbf{M}(s)\,\tilde{\mathbf{u}}(s)}
+\slidemath{H_I(\tilde{\mathbf{u}}, s) = (H_3 + H_4)\big(\mathbf{M}(s)\,\tilde{\mathbf{u}}\big)}
+\slidepoint{\en{The linear part is factored out exactly; M is symplectic}%
+            \ja{線形部分は厳密に分離される。M はシンプレクティック}}
+
+\slidetitle{\en{Effective Hamiltonian}\ja{有効ハミルトニアン}}
+\slidemath{\mathbf{u}(L) = \mathbf{M}(L)\,\exp(-L\,:H_\mathrm{eff}:)\,\mathbf{u}_0, \qquad H_\mathrm{eff} = -F/L}
+\slidemath{F_3 = -\int_0^L H_3\,ds}
+\slidemath{F_4 = -\int_0^L H_4\,ds - \frac{1}{2}\int_0^L ds_1\int_0^{s_1} ds_2\,\{H_3(s_1), H_3(s_2)\}}
+
+\section{\en{Drift space}\ja{ドリフトスペース}}
+
+\en{With $h = 0$ the first-order solution has constant $p_x$, $p_y$, $\delta$, so $H_I$ does not depend on $s$. The bracket
+$\{H_3, H_3\}$ vanishes, the Magnus series stops, and $F = -L\,(H_3 + H_4)$ with $h = 0$, that is,
+$H_\mathrm{eff} = H_3 + H_4$ itself:}%
+\ja{$h = 0$ のとき，1 次の解で $p_x$，$p_y$，$\delta$ は一定なので $H_I$ は $s$ に依存しない。括弧 $\{H_3, H_3\}$ は
+0 となり，マグヌス級数はここで終わる。$F = -L\,(H_3 + H_4)$（$h = 0$）であり，すなわち $H_\mathrm{eff}$ は
+$H_3 + H_4$ そのものである。}
+\begin{equation}
+  \begin{aligned}
+    H_\mathrm{eff} &= -\delta_0\Big(\frac{p_{x0}^2 + p_{y0}^2}{2} + \frac{\delta_0^2}{2\gamma_0^2}\Big) \\
+    &\quad + \frac{1}{8}\Big(p_{x0}^2 + p_{y0}^2 + \frac{\delta_0^2}{\gamma_0^2}\Big)
+      \Big(p_{x0}^2 + p_{y0}^2 + \Big(4 + \frac{1}{\gamma_0^2}\Big)\delta_0^2\Big) .
+  \end{aligned}
+  \label{eq:Heff_drift}
+\end{equation}
+
+% Slides for this section.
+\slidetitle{\en{Drift space}\ja{ドリフトスペース}}
+\slidepoint{\en{H_I is constant, the bracket vanishes: H_eff = H_3 + H_4 with h = 0}%
+            \ja{H_I は一定で括弧は 0: H_eff = H_3 + H_4（h = 0）}}
+\slidemath{H_\mathrm{eff} = -\delta_0\Big(\frac{p_{x0}^2 + p_{y0}^2}{2} + \frac{\delta_0^2}{2\gamma_0^2}\Big)}
+\slidemath{\qquad + \frac{1}{8}\Big(p_{x0}^2 + p_{y0}^2 + \frac{\delta_0^2}{\gamma_0^2}\Big)
+           \Big(p_{x0}^2 + p_{y0}^2 + \Big(4 + \frac{1}{\gamma_0^2}\Big)\delta_0^2\Big)}
+
+\section{\en{Quadrupole magnet}\ja{四極磁石}}
+
+\en{With $h = 0$, $k = g^2 > 0$, and $\varphi = gL$, the generator of degree three is}%
+\ja{$h = 0$，$k = g^2 > 0$，$\varphi = gL$ のとき，3 次の生成子は}
+\begin{equation}
+  \begin{aligned}
+    F_3 &= \delta_0\Big[\frac{g\,(2\varphi - \sin 2\varphi)}{8}\,x_0^2 - \frac{\sin^2\varphi}{2}\,x_0 p_{x0} \\
+    &\qquad + \Big(\frac{L}{4} + \frac{\sin 2\varphi}{8g}\Big)p_{x0}^2 \\
+    &\qquad - \frac{g\,(2\varphi - \sinh 2\varphi)}{8}\,y_0^2 + \frac{\sinh^2\varphi}{2}\,y_0 p_{y0} \\
+    &\qquad + \Big(\frac{L}{4} + \frac{\sinh 2\varphi}{8g}\Big)p_{y0}^2\Big] + \frac{L}{2\gamma_0^2}\,\delta_0^3 .
+  \end{aligned}
+  \label{eq:F3_quad}
+\end{equation}
+\en{It is $\delta_0$ times a quadratic form in the transverse variables, the chromatic effect of the quadrupole, plus the
+longitudinal term. $F_4$ has 26 monomials and is displayed in the notebook. For $k = -g^2 < 0$ the planes are exchanged,
+$F(\mathbf{u}_0)_{k<0} = F(\mathbf{P}\mathbf{u}_0)_{k>0}$, with the permutation $\mathbf{P}$ of $(x, p_x)$ and $(y, p_y)$.}%
+\ja{これは，横方向の変数の 2 次形式に $\delta_0$ を掛けたもの（四極磁石のクロマティックな効果）と，縦方向の項からなる。
+$F_4$ は 26 個の単項式をもち，ノートブックに示す。$k = -g^2 < 0$ では二つの面が入れ替わり，
+$F(\mathbf{u}_0)_{k<0} = F(\mathbf{P}\mathbf{u}_0)_{k>0}$ である。$\mathbf{P}$ は $(x, p_x)$ と $(y, p_y)$ を入れ替える置換である。}
+
+% Slides for this section.
+\slidetitle{\en{Quadrupole magnet: generator of degree three}\ja{四極磁石: 3 次の生成子}}
+\slidemath{F_3 = \delta_0\Big[\frac{g\,(2\varphi - \sin 2\varphi)}{8}\,x_0^2 - \frac{\sin^2\varphi}{2}\,x_0 p_{x0}}
+\slidemath{\qquad + \Big(\frac{L}{4} + \frac{\sin 2\varphi}{8g}\Big)p_{x0}^2 + (y\ \text{terms})\Big] + \frac{L}{2\gamma_0^2}\,\delta_0^3}
+\slidepoint{\en{delta_0 times a transverse quadratic form: the chromatic effect}%
+            \ja{δ_0 と横方向の 2 次形式の積: クロマティックな効果}}
+\slidepoint{\en{k < 0: planes exchanged; F_4 has 26 monomials}\ja{k < 0 は面の入れ替え。F_4 は 26 個の単項式}}
+
+\section{\en{Sector dipole magnet}\ja{扇型偏向磁石}}
+
+\en{With $h \neq 0$, $k = 0$, and $\theta = hL$, the generator of degree three is a polynomial in $\sin\theta$,
+$\cos\theta$, $\sin 3\theta$, and $\cos 3\theta$ divided by powers of $h$. The harmonic $3\theta$ comes from the cubic
+$H_3$ evaluated on the first-order solution.}%
+\ja{$h \neq 0$，$k = 0$，$\theta = hL$ のとき，3 次の生成子は $\sin\theta$，$\cos\theta$，$\sin 3\theta$，$\cos 3\theta$ の
+多項式を $h$ の冪で割ったものである。高調波 $3\theta$ は，3 次の $H_3$ を 1 次の解で評価することから生じる。}
+\begin{equation}
+  \begin{aligned}
+    F_3 &= \frac{h^2(\sin 3\theta - 3\sin\theta)}{24}\,x_0^3
+      + \frac{h(\cos\theta - \cos 3\theta)}{8}\,x_0^2 p_{x0} \\
+    &\quad + \frac{h(3\sin\theta - \sin 3\theta)}{8}\,x_0^2\delta_0
+      - \frac{\sin\theta + \sin 3\theta}{8}\,x_0 p_{x0}^2 \\
+    &\quad + \frac{\cos 3\theta - \cos\theta}{4}\,x_0 p_{x0}\delta_0
+      - \frac{\sin\theta}{2}\,x_0 p_{y0}^2 \\
+    &\quad + \Big[\frac{\sin 3\theta - 3\sin\theta}{8} - \frac{\sin\theta}{2\gamma_0^2}\Big]x_0\delta_0^2
+      + \frac{3\cos\theta + \cos 3\theta - 4}{24h}\,p_{x0}^3 \\
+    &\quad + \frac{\sin\theta + \sin 3\theta}{8h}\,p_{x0}^2\delta_0
+      + \frac{\cos\theta - 1}{2h}\,p_{x0}p_{y0}^2 \\
+    &\quad + \Big[\frac{\cos\theta - \cos 3\theta}{8h} + \frac{\cos\theta - 1}{2\gamma_0^2 h}\Big]p_{x0}\delta_0^2
+      + \frac{\sin\theta}{2h}\,p_{y0}^2\delta_0 \\
+    &\quad + \Big[\frac{3\sin\theta - \sin 3\theta}{24h} + \frac{\sin\theta}{2\gamma_0^2 h}\Big]\delta_0^3 .
+  \end{aligned}
+  \label{eq:F3_bend}
+\end{equation}
+\en{It has 13 monomials, and $F_4$ has 20. $z_0$ does not appear in any generator.}%
+\ja{単項式は 13 個で，$F_4$ は 20 個である。どの生成子にも $z_0$ は現れない。}
+
+% Slides for this section.
+\slidetitle{\en{Sector dipole magnet}\ja{扇型偏向磁石}}
+\slidepoint{\en{F_3: 13 monomials with harmonics theta and 3 theta; F_4: 20 monomials}%
+            \ja{F_3 は 13 個の単項式で高調波 θ と 3θ を含む。F_4 は 20 個}}
+\slidepoint{\en{3 theta comes from the cubic H_3 on the first-order solution}%
+            \ja{3θ は 3 次の H_3 を 1 次の解で評価して生じる}}
+\slidepoint{\en{z_0 does not appear in any generator}\ja{どの生成子にも z_0 は現れない}}
+
+\section{\en{Taylor expansion and symplecticity}\ja{テイラー展開とシンプレクティック性}}
+\label{sec:taylor}
+
+\en{Through degree three the Lie map is $\exp({:}F{:})\,\mathbf{u}_0 = \mathbf{u}_0 + \{F_3, \mathbf{u}_0\} +
+\{F_4, \mathbf{u}_0\} + \tfrac{1}{2}\{F_3, \{F_3, \mathbf{u}_0\}\} + \cdots$. The parts of the map of
+\cite{2026-007} are therefore}%
+\ja{3 次までで $\exp({:}F{:})\,\mathbf{u}_0 = \mathbf{u}_0 + \{F_3, \mathbf{u}_0\} + \{F_4, \mathbf{u}_0\} +
+\tfrac{1}{2}\{F_3, \{F_3, \mathbf{u}_0\}\} + \cdots$ なので，\cite{2026-007} の写像の各部分は}
+\begin{equation}
+  \mathbf{w}_2 = \mathbf{M}\,\{F_3, \mathbf{u}_0\}, \qquad
+  \mathbf{w}_3 = \mathbf{M}\Big(\{F_4, \mathbf{u}_0\} + \frac{1}{2}\{F_3, \{F_3, \mathbf{u}_0\}\}\Big) .
+  \label{eq:w_from_F}
+\end{equation}
+\en{These satisfy the ODEs $\mathbf{w}_2' = \mathbf{A}\mathbf{w}_2 + \mathbf{f}_2(\mathbf{M}\mathbf{u}_0)$ and
+$\mathbf{w}_3' = \mathbf{A}\mathbf{w}_3 + D\mathbf{f}_2(\mathbf{M}\mathbf{u}_0)\,\mathbf{w}_2 + \mathbf{f}_3(\mathbf{M}\mathbf{u}_0)$ with zero
+initial values. The solution of these ODEs is unique, so \eqref{eq:w_from_F} are the maps of \cite{2026-004} and
+\cite{2026-007}. The degree-two part comes from $F_3$ alone, and the degree-three part from $F_4$ and from the second-order
+term of the exponential: the cancellation of the defect found in \cite{2026-007} is built in, because the exponential
+is symplectic for every $F$.}%
+\ja{これらは，初期値 0 の ODE $\mathbf{w}_2' = \mathbf{A}\mathbf{w}_2 + \mathbf{f}_2(\mathbf{M}\mathbf{u}_0)$ および
+$\mathbf{w}_3' = \mathbf{A}\mathbf{w}_3 + D\mathbf{f}_2(\mathbf{M}\mathbf{u}_0)\,\mathbf{w}_2 + \mathbf{f}_3(\mathbf{M}\mathbf{u}_0)$ を満たす。
+これらの ODE の解は一意なので，\eqref{eq:w_from_F} は \cite{2026-004} と \cite{2026-007} の写像である。2 次の部分は
+$F_3$ だけから，3 次の部分は $F_4$ と指数関数の 2 次の項から生じる。\cite{2026-007} で見た欠陥の打ち消しは，
+指数関数がどの $F$ についてもシンプレクティックであることから，初めから組み込まれている。}
+
+\en{\textbf{Symplecticity.} The exact Lie map is the unit-time flow of the Hamiltonian $-F$, so it is symplectic to all
+orders in $\mathbf{u}_0$. The Taylor polynomial of \cite{2026-007}, by contrast, is the truncation of this series at
+degree three, and its defect starts at third order. The notebook confirms this numerically with the variational
+equation, as follows in the next section.}%
+\ja{\textbf{シンプレクティック性。} リー写像そのものは，ハミルトニアン $-F$ の単位時間の流れなので，$\mathbf{u}_0$ の全次数で
+シンプレクティックである。これに対して \cite{2026-007} のテイラー多項式は，この級数を 3 次で打ち切ったものであり，
+欠陥は 3 次から始まる。ノートブックでは変分方程式を用いて数値的に確認しており，結果は次節に示す。}
+
+\en{\textbf{Composition of sections.} Because $\mathbf{M}(s)$ is a group in $s$, the generators of two successive
+sections of the same element satisfy
+$F_3(L_1 + L_2) = F_3(L_1) + F_3(L_2)\circ\mathbf{M}(L_1)$ and
+$F_4(L_1 + L_2) = F_4(L_1) + F_4(L_2)\circ\mathbf{M}(L_1) - \tfrac{1}{2}\{F_3(L_2)\circ\mathbf{M}(L_1), F_3(L_1)\}$.
+The bracket in $F_4$ is the Baker--Campbell--Hausdorff correction. The same rule concatenates the elements of a ring,
+with $\mathbf{M}$ of the elements that follow acting on the generators of the preceding ones.}%
+\ja{\textbf{区間の合成。} $\mathbf{M}(s)$ は $s$ について群をなすので，同じ要素の連続する二つの区間の生成子は
+$F_3(L_1 + L_2) = F_3(L_1) + F_3(L_2)\circ\mathbf{M}(L_1)$，
+$F_4(L_1 + L_2) = F_4(L_1) + F_4(L_2)\circ\mathbf{M}(L_1) - \tfrac{1}{2}\{F_3(L_2)\circ\mathbf{M}(L_1), F_3(L_1)\}$
+を満たす。$F_4$ の括弧は Baker--Campbell--Hausdorff の補正である。同じ規則でリングの要素を連結でき，
+その際は後に続く要素の $\mathbf{M}$ が，先行する要素の生成子に作用する。}
+
+% Slides for this section.
+\slidetitle{\en{Taylor expansion of the Lie map}\ja{リー写像のテイラー展開}}
+\slidemath{\mathbf{w}_2 = \mathbf{M}\,\{F_3, \mathbf{u}_0\}}
+\slidemath{\mathbf{w}_3 = \mathbf{M}\Big(\{F_4, \mathbf{u}_0\} + \frac{1}{2}\{F_3, \{F_3, \mathbf{u}_0\}\}\Big)}
+\slidepoint{\en{Reproduces the maps of Memos 2026-004 and 2026-007 exactly}%
+            \ja{メモ 2026-004 と 2026-007 の写像を厳密に再現する}}
+
+\slidetitle{\en{Symplecticity and composition}\ja{シンプレクティック性と合成}}
+\slidepoint{\en{exp(:F:) is the unit-time flow of -F: symplectic to all orders}%
+            \ja{exp(:F:) は -F の単位時間の流れ: 全次数でシンプレクティック}}
+\slidemath{F_4(L_1 + L_2) = F_4(L_1) + F_4(L_2)\circ\mathbf{M}(L_1)}
+\slidemath{\qquad - \frac{1}{2}\{F_3(L_2)\circ\mathbf{M}(L_1), F_3(L_1)\}}
+
+\section{\en{Checks}\ja{確認}}
+
+\en{The notebook performs the following checks for the drift space, the bend, and both quadrupoles.}%
+\ja{ノートブックでは，ドリフトスペース，偏向磁石，両符号の四極磁石について次の確認を行っている。}
+\begin{enumerate}
+  \item \en{$\mathbf{M}\mathbf{S}\mathbf{M}^{\mathsf T} = \mathbf{S}$ to $9\times10^{-16}$, which makes the interaction picture
+    canonical, and the plane exchange of the generators of the quadrupole holds exactly.}%
+        \ja{$\mathbf{M}\mathbf{S}\mathbf{M}^{\mathsf T} = \mathbf{S}$ が $9\times10^{-16}$ まで成り立ち，相互作用表示が正準となる。
+        四極磁石の生成子の面の入れ替えは厳密に成り立つ。}
+  \item \en{The Taylor expansion \eqref{eq:w_from_F} satisfies the ODEs of $\mathbf{w}_2$ and $\mathbf{w}_3$ with zero initial
+    values; the largest residual at random points is $4\times10^{-14}$.}%
+        \ja{テイラー展開 \eqref{eq:w_from_F} は，$\mathbf{w}_2$ と $\mathbf{w}_3$ の ODE を初期値 0 で満たし，ランダムな点での
+        最大の残差は $4\times10^{-14}$ である。}
+  \item \en{The composition rule of generators holds with the largest residual $4\times10^{-14}$.}%
+        \ja{生成子の合成則は，最大の残差 $4\times10^{-14}$ で成り立つ。}
+  \item \en{Numerical symplecticity: the Lie map is integrated as the unit-time flow of $-F$ together with its variational
+    equation, for $h = 0.2~\mathrm{m^{-1}}$, $L = 1.5~\mathrm{m}$ (bend), $k = \pm 2~\mathrm{m^{-2}}$,
+    $L = 0.4~\mathrm{m}$ (quadrupole), and $\beta_0 = 0.9$. The defect
+    $\max\lvert\mathbf{D}^{\mathsf T}\mathbf{J}\mathbf{D} - \mathbf{J}\rvert$ is at most $7\times10^{-16}$ at both the amplitudes
+    $a = 2\times10^{-3}$ and $2\times10^{-2}$. The Taylor map of \cite{2026-007} has defects of $1.7\times10^{-9}$
+    (bend) and $2.7\times10^{-10}$ (focusing quadrupole) at the smaller amplitude, and $1.6\times10^{-6}$ and
+    $2.6\times10^{-7}$ at the larger one.}%
+        \ja{数値的なシンプレクティック性: リー写像を $-F$ の単位時間の流れとして変分方程式とともに積分する。条件は
+        $h = 0.2~\mathrm{m^{-1}}$，$L = 1.5~\mathrm{m}$（偏向磁石），$k = \pm 2~\mathrm{m^{-2}}$，$L = 0.4~\mathrm{m}$
+        （四極磁石），$\beta_0 = 0.9$ である。欠陥 $\max\lvert\mathbf{D}^{\mathsf T}\mathbf{J}\mathbf{D} - \mathbf{J}\rvert$ は
+        振幅 $a = 2\times10^{-3}$ と $2\times10^{-2}$ のどちらでも $7\times10^{-16}$ 以下である。\cite{2026-007} の
+        テイラー写像の欠陥は，小さい振幅では偏向磁石で $1.7\times10^{-9}$，集束する四極磁石で $2.7\times10^{-10}$，
+        大きい振幅では $1.6\times10^{-6}$ と $2.6\times10^{-7}$ である。}
+  \item \en{Accuracy: a generator of degree $n$ changes $\mathbf{u}$ at degree $n - 1$, and the neglected terms of $F$ have
+    degree five, so the Lie map differs from the exact EOM at degree four. The measured error ratios between $a$ and
+    $a/2$ are 15.97 to 15.98, against the expected 16. The difference from the flow of the truncated Hamiltonian
+    $H_2 + H_3 + H_4$ scales in the same way (ratio 15.99), and it vanishes for the drift space, where the Magnus
+    series stops.}%
+        \ja{精度: $n$ 次の生成子は $\mathbf{u}$ に $n - 1$ 次で効き，$F$ の無視した項は 5 次なので，リー写像は厳密な EOM と
+        4 次でずれる。$a$ と $a/2$ の誤差の比は 15.97 から 15.98 であり，期待値 16 に一致する。打ち切った
+        ハミルトニアン $H_2 + H_3 + H_4$ の流れとの差も同様に変化し（比 15.99），マグヌス級数が終わるドリフトスペース
+        では 0 になる。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Checks}\ja{確認}}
+\slidepoint{\en{Taylor expansion solves the w_2 and w_3 ODEs: residual 4e-14}%
+            \ja{テイラー展開は w_2，w_3 の ODE を満たす: 残差 4e-14}}
+\slidepoint{\en{Lie-map defect at most 7e-16 at a = 2e-3 and 2e-2}%
+            \ja{リー写像の欠陥は a = 2e-3 と 2e-2 で 7e-16 以下}}
+\slidepoint{\en{Taylor-map defect of Memo 2026-007: 1.6e-6 (bend) at a = 2e-2}%
+            \ja{メモ 2026-007 のテイラー写像の欠陥: a = 2e-2 で 1.6e-6（偏向磁石）}}
+\slidepoint{\en{Error against the exact EOM scales as a^4: ratio 15.98}%
+            \ja{厳密な EOM との誤差は a^4 に比例: 比は 15.98}}
+
+\section{\en{Summary and open points}\ja{まとめと未解決の点}}
+
+\begin{enumerate}
+  \item \en{The transfer map is
+    $\mathbf{u}(L) = \mathbf{M}(L)\,\exp(-L\,{:}H_\mathrm{eff}{:})\,\mathbf{u}_0$, where
+    $H_\mathrm{eff} = -F/L$ and $F = F_3 + F_4$ is given by \eqref{eq:F3} and \eqref{eq:F4}.}%
+        \ja{線形写像の相互作用表示で $\mathbf{u}(L) = \mathbf{M}(L)\exp(-L\,{:}H_\mathrm{eff}{:})\,\mathbf{u}_0$ であり，
+        $H_\mathrm{eff} = -F/L$，$F = F_3 + F_4$ は \eqref{eq:F3} と \eqref{eq:F4} で与えられる。}
+  \item \en{Drift space: $H_\mathrm{eff} = H_3 + H_4$ with $h = 0$, see \eqref{eq:Heff_drift}. The $F_3$ of the quadrupole
+    is \eqref{eq:F3_quad}, and that of the bend is \eqref{eq:F3_bend}. $F_4$ is lengthy and is displayed in the notebook.}%
+        \ja{ドリフトスペース: $H_\mathrm{eff} = H_3 + H_4$（$h = 0$），\eqref{eq:Heff_drift}。四極磁石: $F_3$ は
+        \eqref{eq:F3_quad}。偏向磁石: $F_3$ は \eqref{eq:F3_bend}。$F_4$ は長いのでノートブックに示す。}
+  \item \en{The Taylor expansion through degree three reproduces the map of \cite{2026-007}, and the exponential is
+    symplectic to all orders: the numerical defect stays at the integration error at an amplitude ten times larger, where
+    the Taylor map has a defect of $10^{-6}$ to $10^{-7}$.}%
+        \ja{3 次までのテイラー展開は \cite{2026-007} の写像を再現し，指数関数は全次数でシンプレクティックである。
+        振幅を 10 倍にしても数値的な欠陥は積分誤差の水準にとどまるが，テイラー写像の欠陥は $10^{-6}$ から $10^{-7}$ になる。}
+  \item \en{Open points, not covered here: the Magnus terms of degree five in $F$; evaluating $\exp({:}F{:})$ without
+    integrating a flow, for example by a generating function or by a symplectic integrator of $F$; sextupole and octupole
+    terms, fringe fields, and the combined-function magnet; and the concatenation of the elements of a ring, with
+    chromaticity and the amplitude-dependent tune shift from $F_3$ and $F_4$.}%
+        \ja{本メモで扱わない点: $F$ の 5 次のマグヌス項，流れを積分せずに $\exp({:}F{:})$ を評価する方法（母関数や，$F$ に
+        対するシンプレクティック積分器など），六極磁石と八極磁石の項，フリンジ場，機能結合型磁石，リングの要素の連結と
+        $F_3$，$F_4$ から得るクロマティシティおよび振幅依存チューンシフト。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidepoint{\en{u(L) = M exp(-L :H_eff:) u_0 with H_eff = -F/L, F = F_3 + F_4}%
+            \ja{u(L) = M exp(-L :H_eff:) u_0，H_eff = -F/L，F = F_3 + F_4}}
+\slidepoint{\en{Taylor expansion reproduces Memo 2026-007; the exponential is exactly symplectic}%
+            \ja{テイラー展開はメモ 2026-007 を再現し，指数関数は厳密にシンプレクティック}}
+\slidepoint{\en{Not covered: degree-five Magnus terms, evaluating exp(:F:), sextupoles, ring}%
+            \ja{未対応: 5 次のマグヌス項，exp(:F:) の評価，六極磁石，リング}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}
