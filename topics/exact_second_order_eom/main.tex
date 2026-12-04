@@ -44,6 +44,7 @@ $k = 0$，四極磁石は $h = 0$，$k \neq 0$ とし，機能結合型磁石は
 \slidepoint{\en{Flow of H2 + H3 integrated exactly}\ja{H2 + H3 のフローを厳密に積分}}
 \slidepoint{\en{Bend: k = 0; quadrupole: h = 0}\ja{偏向磁石は k = 0，四極磁石は h = 0}}
 \slidepoint{\en{Combined-function magnet not solved}\ja{機能結合型磁石は対象外}}
+\slidemath{\mathbf{u} = (x, p_x, y, p_y, z, \delta)^{\mathsf T}}
 
 \section{\en{Reduction of the equations of motion}\ja{運動方程式の簡約}}
 
@@ -61,10 +62,17 @@ $k = 0$，四極磁石は $h = 0$，$k \neq 0$ とし，機能結合型磁石は
   W = -hx + \frac{\delta}{\gamma_0^2} + \frac{hx\delta}{\gamma_0^2} - \frac{3\delta^2}{2\gamma_0^2}.
 \end{equation}
 
-\slidetitle{\en{Reduction of the equations of motion}\ja{運動方程式の簡約}}
+\slidetitle{\en{Reduction of the Hamiltonian}\ja{ハミルトニアンの簡約}}
 \slidepoint{\en{H2 + H3 has the form a p^2 / 2 + V(x)}\ja{H2 + H3 は a p^2 / 2 + V(x) の形}}
 \slidemath{H_2 + H_3 = \frac{a}{2}\,p_\perp^2 + V(x), \qquad a = 1 + hx - \delta}
+\slidemath{V = \frac{h^2x^2}{2} - hx\delta + \frac{\delta^2}{2\gamma_0^2}\,a + \frac{k}{2}(x^2 - y^2)}
+\slidepoint{\en{The k term is kept for h = 0 only}\ja{k の項は h = 0 のときだけ残す}}
+
+\slidetitle{\en{Reduced equations of motion}\ja{簡約した運動方程式}}
 \slidepoint{\en{z is cyclic, so delta is conserved}\ja{z は循環座標なので delta は保存}}
+\slidemath{x' = a\,p_x, \qquad y' = a\,p_y}
+\slidemath{z' = -\frac{p_\perp^2}{2} + W(x)}
+\slidemath{W = -hx + \frac{\delta}{\gamma_0^2} + \frac{hx\delta}{\gamma_0^2} - \frac{3\delta^2}{2\gamma_0^2}}
 
 \section{\en{Drift space and quadrupole magnet}\ja{ドリフトスペースと四極磁石}}
 
@@ -87,11 +95,19 @@ for $\kappa > 0$,}%
 $\int_0^L p^2\,dt$, which is elementary.}%
 \ja{$\kappa < 0$ では双曲線関数になる。$z$ は初等関数で書ける $\int_0^L p^2\,dt$ から得られる。}
 
-\slidetitle{\en{Drift space and quadrupole magnet}\ja{ドリフトスペースと四極磁石}}
-\slidepoint{\en{Drift: elementary closed form}\ja{ドリフト: 初等関数の閉じた形}}
+\slidetitle{\en{Drift space}\ja{ドリフトスペース}}
+\slidepoint{\en{p_x, p_y, and delta are constant: elementary closed form}\ja{p_x，p_y，delta は一定: 初等関数の閉じた形}}
 \slidemath{x = x_0 + L(1 - \delta)p_{x0}}
-\slidepoint{\en{Quadrupole: circular and hyperbolic functions}\ja{四極磁石: 三角関数と双曲線関数}}
-\slidemath{\omega = \sqrt{k(1 - \delta)}}
+\slidemath{z = z_0 + L\Big(\frac{\delta}{\gamma_0^2} - \frac{3\delta^2}{2\gamma_0^2} - \frac{p_\perp^2}{2}\Big)}
+\slidepoint{\en{y is obtained in the same way}\ja{y も同様}}
+
+\slidetitle{\en{Quadrupole magnet}\ja{四極磁石}}
+\slidemath{q' = \mu p, \quad p' = -\kappa q, \qquad \mu = 1 - \delta}
+\slidemath{\omega = \sqrt{|\kappa|\mu}, \qquad \kappa = k\ (x), \quad \kappa = -k\ (y)}
+\slidemath{q = q_0\cos\omega L + \frac{\mu p_0}{\omega}\sin\omega L}
+\slidemath{p = p_0\cos\omega L - \frac{\omega q_0}{\mu}\sin\omega L}
+\slidenote{\en{The formulas hold for kappa > 0. For kappa < 0 the functions are hyperbolic. The variable z follows from the closed form of the integral of p^2, which is elementary.}%
+           \ja{式は kappa > 0 のもの。kappa < 0 では双曲線関数になる。z は p^2 の積分の閉じた形（初等関数）から得られる。}}
 
 \section{\en{Sector dipole magnet}\ja{扇型偏向磁石}}
 
@@ -132,11 +148,38 @@ $D(u) = [\mathcal{E}(u|m) - m\,\mathrm{sn}\,\mathrm{cn}/\mathrm{dn}]/(1 - m)$ �
 $(x')^2 = a_3x^3 + a_2x^2 + a_1x + a_0$ に対して $x = (4\wp(t + t_0) - c)/a_3$，$c = a_2/3$，
 $g_2 = (3c^2 - a_1a_3)/4$，$g_3 = -(2c^3 - a_1a_3c + a_0a_3^2)/16$ とするワイエルシュトラス形でも書ける。}
 
-\slidetitle{\en{Sector dipole magnet}\ja{扇型偏向磁石}}
-\slidepoint{\en{p_y and energy conserved: (x')^2 is a cubic in x}\ja{p_y とエネルギーが保存: (x')^2 は x の 3 次式}}
+\slidetitle{\en{Sector dipole magnet: the cubic}\ja{扇型偏向磁石: 3 次式}}
+\slidepoint{\en{k = 0: p_y and the energy E are conserved}\ja{k = 0: p_y とエネルギー E が保存}}
+\slidemath{(x')^2 = a\,Q(x), \qquad Q = 2(E - V) - a\,p_y^2}
+\slidemath{a = h(x - r_1), \qquad r_1 = \frac{\delta - 1}{h}}
 \slidemath{(x')^2 = h^3 (x - r_1)(x - r_2)(r_3 - x)}
-\slidepoint{\en{Jacobi elliptic function solution}\ja{ヤコビの楕円関数による解}}
-\slidemath{x(t) = r_3 - (r_3 - r_2)\,\mathrm{sn}^2(\kappa t + u_0 \,|\, m)}
+
+\slidetitle{\en{Sector dipole magnet: the orbit}\ja{扇型偏向磁石: 軌道}}
+\slidepoint{\en{r_2 < r_3 are the roots of Q: the turning points}\ja{r_2 < r_3 は Q の根（折り返し点）}}
+\slidemath{m = \frac{r_3 - r_2}{r_3 - r_1}, \qquad \kappa = \tfrac12\sqrt{h^3(r_3 - r_1)}}
+\slidemath{x(t) = r_3 - (r_3 - r_2)\,\mathrm{sn}^2(\kappa t + u_0 \,|\, m), \qquad p_x = \frac{x'}{a(x)}}
+\slidemath{u_0 = F\Big(\arcsin\sqrt{\frac{r_3 - x_0}{r_3 - r_2}}\,\Big|\,m\Big)}
+\slidenote{\en{u_0 is taken negative when x_0' > 0.}\ja{x_0' > 0 のとき u_0 は負にとる。}}
+
+\slidetitle{\en{Sector dipole magnet: y and the integral of x}\ja{扇型偏向磁石: y と x の積分}}
+\slidemath{\int_0^L x\,dt = r_3L - \frac{r_3 - r_2}{\kappa}\,\big[S(u_1) - S(u_0)\big]}
+\slidemath{S(u) = \frac{u - \mathcal{E}(u|m)}{m}, \qquad u_1 = \kappa L + u_0}
+\slidemath{y = y_0 + p_y\Big[(1 - \delta)L + h\!\int_0^L\! x\,dt\Big]}
+\slidenote{\en{E is the Jacobi epsilon function.}\ja{E はヤコビのイプシロン関数。}}
+
+\slidetitle{\en{Sector dipole magnet: z}\ja{扇型偏向磁石: z}}
+\slidemath{z = z_0 + (w_1 - A_1)\!\int_0^L\! x\,dt + (w_0 - A_0)L}
+\slidemath{\qquad - R_0\!\int_0^L\!\frac{dt}{a}}
+\slidemath{W = w_1x + w_0, \qquad E - V = a(A_1x + A_0) + R_0}
+\slidemath{z' = -\frac{E - V}{a} + W}
+
+\slidetitle{\en{Sector dipole magnet: the last integral}\ja{扇型偏向磁石: 最後の積分}}
+\slidemath{\int_0^L\frac{dt}{a} = \frac{D(u_1) - D(u_0)}{h(r_3 - r_1)\kappa}}
+\slidemath{D(u) = \frac{\mathcal{E}(u|m) - m\,\mathrm{sn}\,\mathrm{cn}/\mathrm{dn}}{1 - m}}
+\slidemath{x = \frac{4\wp(t + t_0) - c}{a_3}, \qquad c = \frac{a_2}{3}}
+\slidemath{g_2 = \frac{3c^2 - a_1a_3}{4}, \qquad g_3 = -\frac{2c^3 - a_1a_3c + a_0a_3^2}{16}}
+\slidenote{\en{Weierstrass form of the same solution for (x')^2 = a_3 x^3 + a_2 x^2 + a_1 x + a_0.}%
+           \ja{(x')^2 = a_3 x^3 + a_2 x^2 + a_1 x + a_0 に対する同じ解のワイエルシュトラス形。}}
 
 \section{\en{Numerical checks}\ja{数値的な確認}}
 
