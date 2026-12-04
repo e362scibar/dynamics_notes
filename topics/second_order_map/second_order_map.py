@@ -6,7 +6,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.3
+#       jupytext_version: 1.19.6
 #   kernelspec:
 #     display_name: dynamics_notes
 #     language: python
@@ -29,7 +29,7 @@
 # transfer matrix of [2026-002].
 #
 # Scope:
-# - Static magnetic fields only, $k_s = 0$, constant $h$ and $k$ in each element, hard-edge model, and a sector dipole
+# - Static magnetic fields only, $\grave{k} = 0$, constant $h$ and $k$ in each element, hard-edge model, and a sector dipole
 #   magnet with perpendicular end faces (no edge focusing).
 # - Phase-space vector $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$ with the conventions of [2026-001]. The
 #   momenta are the canonical ones, normalized by $P_0$. They are not the slopes $x'$ and $y'$.
@@ -584,7 +584,7 @@ display(sp.Eq(sp.Symbol(r"w_{thin}"), thin))
 assert thin == sp.zeros(6, 1)
 
 # %%
-# Check 6: comparison with the exact EOM. The exact Hamiltonian of [2026-001, Sec. 10] with k_s = 0.
+# Check 6: comparison with the exact EOM. The exact Hamiltonian of [2026-001, Sec. 10] with the skew quadrupole coefficient set to zero.
 R_exact = sp.sqrt(1 + 2 * d + (1 - 1 / gamma0**2) * d**2 - px**2 - py**2)
 H_exact = -(1 + h * x_) * R_exact + d + h * (x_ + h * x_**2 / 2) + k_sym * (x_**2 - y_**2) / 2
 rhs_exact = [sp.diff(H_exact, px), -sp.diff(H_exact, x_), sp.diff(H_exact, py), -sp.diff(H_exact, y_),

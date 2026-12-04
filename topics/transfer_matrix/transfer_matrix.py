@@ -26,7 +26,7 @@
 #
 # This memo derives the linear transfer matrix of three basic elements (drift space, sector dipole magnet, and
 # quadrupole magnet) from the linearized equations of motion (EOM) of the curvilinear-coordinate memo
-# [2026-001, Sec. 11]. The reference orbit is planar and there is no x-y coupling ($k_s = 0$).
+# [2026-001, Sec. 11]. The reference orbit is planar and there is no x-y coupling ($\grave{k} = 0$).
 #
 # Scope:
 # - Static magnetic fields only (no RF), so $\delta' = 0$.
@@ -71,7 +71,7 @@ ENTRANCE_DIRECTION = np.array([1.0, -0.7, 0.5, 0.3, 0.2, 0.8])  # generic direct
 # %% [markdown]
 # ## 2. Transfer matrix
 #
-# The linearized EOM of [2026-001, Sec. 11] with $k_s = 0$ are
+# The linearized EOM of [2026-001, Sec. 11] with $\grave{k} = 0$ are
 #
 # $$
 # x'' + (h^2 + k)\,x = h\,\delta, \qquad y'' - k\,y = 0, \qquad
@@ -92,10 +92,10 @@ ENTRANCE_DIRECTION = np.array([1.0, -0.7, 0.5, 0.3, 0.2, 0.8])  # generic direct
 # $$
 #
 # The matrix is rebuilt here as the Jacobian of the exact EOM at the origin (Hamiltonian of [2026-001, Sec. 10]
-# with $k_s = 0$).
+# with $\grave{k} = 0$).
 
 # %%
-# Exact Hamiltonian with k_s = 0 and the exact EOM [2026-001].
+# Exact Hamiltonian with the skew quadrupole coefficient set to zero and the exact EOM [2026-001].
 H_full = (-(1 + h * x_) * sp.sqrt(1 + 2 * d + beta0**2 * d**2 - px**2 - py**2) + d
           + h * (x_ + h * x_**2 / 2) + k * (x_**2 - y_**2) / 2)
 rhs_exact = [sp.diff(H_full, px), -sp.diff(H_full, x_), sp.diff(H_full, py), -sp.diff(H_full, y_),
@@ -164,7 +164,7 @@ display(sp.Eq(M_sym, sp.exp(A_sym * sp.Symbol("s"))))
 # %% [markdown]
 # ## 3. Symplectic property
 #
-# Expand the exact Hamiltonian of [2026-001, Sec. 10] with $k_s = 0$ in the deviations $(x, p_x, y, p_y, \delta)$:
+# Expand the exact Hamiltonian of [2026-001, Sec. 10] with $\grave{k} = 0$ in the deviations $(x, p_x, y, p_y, \delta)$:
 # $H = H_0 + H_1 + H_2 + \cdots$, where $H_n$ is homogeneous of degree $n$ (the expansion is carried to third order in
 # [2026-003, Sec. 2]). The first terms are
 #
@@ -562,7 +562,7 @@ assert sp.simplify(M_bend_expected[4, 1] + M_bend_expected[0, 5]) == 0
 #
 # - Edge focusing of dipole magnets with end-face angles, and fringe fields.
 # - The combined-function magnet ($h \neq 0$, $k \neq 0$), whose horizontal block uses $K^2 = h^2 + k$.
-# - The skew quadrupole ($k_s \neq 0$) and other x-y coupling elements.
+# - The skew quadrupole ($\grave{k} \neq 0$) and other x-y coupling elements.
 # - RF cavities, which make $\delta$ non-constant, and nonlinear (sextupole and octupole) elements.
 
 # %% [markdown]

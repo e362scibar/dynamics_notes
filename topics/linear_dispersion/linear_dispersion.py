@@ -6,7 +6,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.3
+#       jupytext_version: 1.19.6
 #   kernelspec:
 #     display_name: dynamics_notes
 #     language: python
@@ -73,7 +73,7 @@ RANDOM_LOW, RANDOM_HIGH = 0.2, 1.5
 # %% [markdown]
 # ## 2. Dispersion equation
 #
-# The linear horizontal EOM of [2026-001, Sec. 11] with $k_s = 0$ is
+# The linear horizontal EOM of [2026-001, Sec. 11] with $\grave{k} = 0$ is
 #
 # $$
 # x'' + (h^2 + k)\,x = h\,\delta .
@@ -535,7 +535,7 @@ for name, (h_value, k_value, D_closed, Dp_closed) in ELEMENTS.items():
     assert residual < RESIDUAL_TOLERANCE
 
 # %%
-# Check 4: the exact nonlinear EOM of [2026-001, Sec. 10] with k_s = 0.
+# Check 4: the exact nonlinear EOM of [2026-001, Sec. 10] with the skew quadrupole coefficient set to zero.
 R_exact = sp.sqrt(1 + 2 * d + (1 - 1 / gamma0**2) * d**2 - px**2 - py**2)
 H_exact = -(1 + h * x_) * R_exact + d + h * (x_ + h * x_**2 / 2) + k * (x_**2 - y_**2) / 2
 rhs_exact = [sp.diff(H_exact, px), -sp.diff(H_exact, x_), sp.diff(H_exact, py), -sp.diff(H_exact, y_),

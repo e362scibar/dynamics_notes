@@ -31,7 +31,7 @@
 #
 # Scope:
 # - Static magnetic fields only (no RF), so $\delta' = 0$.
-# - Dipole and quadrupole fields with $k_s = 0$ and gauge $A_x = A_y = 0$. Their potential terms are exactly
+# - Dipole and quadrupole fields with $\grave{k} = 0$ and gauge $A_x = A_y = 0$. Their potential terms are exactly
 #   quadratic in $x$ and $y$ [2026-001, Sec. 10], so they give no third-order terms.
 # - Conventions of [2026-001]: $z = s - \beta_0 c\,t$, $\delta = (E - E_0)/(\beta_0 c P_0)$, $h > 0$ when the
 #   center of curvature lies inside, $k > 0$ focuses in $x$.
@@ -83,7 +83,7 @@ RATIO_TOLERANCE = 0.15  # relative tolerance on the expected error ratios 4 and 
 #       + 3\,(\partial_x\partial_y^2 a_s)_0\,x y^2 + (\partial_y^3 a_s)_0\,y^3\Big] + O(4).
 # $$
 #
-# For the dipole and quadrupole fields with $k_s = 0$ and $A_s = 0$ on the reference orbit, the potential is
+# For the dipole and quadrupole fields with $\grave{k} = 0$ and $A_s = 0$ on the reference orbit, the potential is
 # [2026-001, Sec. 7]
 #
 # $$
@@ -107,7 +107,7 @@ RATIO_TOLERANCE = 0.15  # relative tolerance on the expected error ratios 4 and 
 # -(1 + hx)\,a_s = h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2).
 # $$
 #
-# Substituting this into the Hamiltonian gives the exact Hamiltonian of [2026-001, Sec. 10] with $k_s = 0$,
+# Substituting this into the Hamiltonian gives the exact Hamiltonian of [2026-001, Sec. 10] with $\grave{k} = 0$,
 #
 # $$
 # H = -(1 + hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2),
@@ -210,7 +210,7 @@ assert sp.simplify(H3_text.subs({px: 0, py: 0, d: 0})) == 0
 # ## 3. Equations of motion through second order
 #
 # Hamilton's equations with $H_2 + H_3$ give the EOM through second order. The $H_2$ part is the linear EOM of
-# [2026-001, Sec. 11] with $k_s = 0$, and the $H_3$ part is the second-order correction:
+# [2026-001, Sec. 11] with $\grave{k} = 0$, and the $H_3$ part is the second-order correction:
 #
 # $$
 # \begin{aligned}
@@ -244,7 +244,7 @@ for name, lin, quad, text in zip(state_names, eom_lin, eom_quad, eom_text):
     display(sp.Eq(sp.Symbol(f"{name}'"), text))
     assert sp.simplify(lin + quad - text) == 0
 
-# The linear part reproduces the matrix A of [2026-001, Sec. 11] and [2026-002, Sec. 2] (k_s = 0).
+# The linear part reproduces the matrix A of [2026-001, Sec. 11] and [2026-002, Sec. 2] (the skew quadrupole coefficient set to zero).
 A_lin = sp.Matrix(eom_lin).jacobian(state)
 A_expected = sp.Matrix([
     [0, 1, 0, 0, 0, 0],
@@ -333,7 +333,7 @@ assert second_a < lin_a
 # - Second-order transfer maps (the tensor $T_{ijk}$) of the drift space, the sector dipole magnet, and the
 #   quadrupole magnet from these EOM, and the chromaticity that follows.
 # - Quadrupole curvature corrections, which are neglected in [2026-001], and sextupole and octupole terms.
-# - Skew quadrupole ($k_s \neq 0$) and RF.
+# - Skew quadrupole ($\grave{k} \neq 0$) and RF.
 
 # %% [markdown]
 # ## License

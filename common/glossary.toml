@@ -22,6 +22,10 @@ note = "Kept as is. Do not shorten to 偏向 alone."
 en = "quadrupole magnet"
 ja = "四極磁石"
 
+[terms.skew_quadrupole_magnet]
+en = "skew quadrupole magnet"
+ja = "スキュー四極磁石"
+
 [terms.sextupole_magnet]
 en = "sextupole magnet"
 ja = "六極磁石"

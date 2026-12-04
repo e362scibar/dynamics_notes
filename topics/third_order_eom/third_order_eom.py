@@ -31,7 +31,7 @@
 #
 # Scope:
 # - Same assumptions and conventions as [2026-003]: static magnetic fields ($\delta' = 0$), dipole and quadrupole
-#   fields with $k_s = 0$ and gauge $A_x = A_y = 0$, $z = s - \beta_0 c\,t$, $\delta = (E - E_0)/(\beta_0 c P_0)$,
+#   fields with $\grave{k} = 0$ and gauge $A_x = A_y = 0$, $z = s - \beta_0 c\,t$, $\delta = (E - E_0)/(\beta_0 c P_0)$,
 #   $h > 0$ when the center of curvature lies inside, $k > 0$ focuses in $x$.
 # - The potential terms of the dipole and quadrupole are exactly quadratic in $x$ and $y$ [2026-001, Sec. 10], so
 #   they give no fourth-order terms either.
@@ -69,7 +69,7 @@ CONTROL_MARGIN = 1.0e3  # the negative control must exceed the tolerance by at l
 # %% [markdown]
 # ## 2. Expansion of the Hamiltonian to fourth order
 #
-# The exact Hamiltonian of [2026-001, Sec. 10] with $k_s = 0$ is
+# The exact Hamiltonian of [2026-001, Sec. 10] with $\grave{k} = 0$ is
 #
 # $$
 # H = -(1 + hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2),
@@ -376,7 +376,7 @@ assert abs(defect_control / defect_control_half - 4.0) < 4.0 * RATIO_TOLERANCE  
 # - Third-order transfer maps (the tensor $U_{ijkl}$). Even though the flow of the truncated EOM is symplectic, a
 #   map truncated at third order in the Taylor sense is symplectic only up to terms of higher order. Making it
 #   exactly symplectic needs a Lie-algebraic or generating-function representation.
-# - Quadrupole curvature corrections, sextupole and octupole terms, the skew quadrupole ($k_s \neq 0$), and RF.
+# - Quadrupole curvature corrections, sextupole and octupole terms, the skew quadrupole ($\grave{k} \neq 0$), and RF.
 
 # %% [markdown]
 # ## License

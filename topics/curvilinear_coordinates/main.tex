@@ -530,23 +530,23 @@ $B_y = B_0 = P_0 h/q$ を持つので，}
 \end{equation}
 \en{The convention $A_s = 0$ at $x = 0$ sets $C(s) = 0$. A normal quadrupole with normalized gradient
 $k(s) = qg/P_0$ (focusing in $x$ for $k>0$) and a skew quadrupole with normalized skew gradient
-$k_s(s) = qg_s/P_0$ add the transverse fields $B_x \propto ky + k_s x$ and $B_y \propto kx - k_s y$, that is, the
-potential terms $\tfrac{1}{2}k\,(x^2 - y^2)$ and $k_s\,xy$. With the sign convention of this memo, the potential of a
+$\grave{k}(s) = q\grave{g}/P_0$ add the transverse fields $B_x \propto ky + \grave{k} x$ and $B_y \propto kx - \grave{k} y$, that is, the
+potential terms $\tfrac{1}{2}k\,(x^2 - y^2)$ and $\grave{k}\,xy$. With the sign convention of this memo, the potential of a
 dipole, a normal quadrupole, and a skew quadrupole is}%
 \ja{$x = 0$ で $A_s = 0$ とする規約により $C(s) = 0$ となる。規格化された勾配 $k(s) = qg/P_0$（$k>0$ で $x$ 方向に
-集束）を持つノーマル四極磁石と，規格化されたスキュー勾配 $k_s(s) = qg_s/P_0$ を持つスキュー四極磁石は，
-横方向の磁場 $B_x \propto ky + k_s x$，$B_y \propto kx - k_s y$ を加える。これはポテンシャルの項
-$\tfrac{1}{2}k\,(x^2 - y^2)$ と $k_s\,xy$ に対応する。本メモの符号の規約では，偏向磁石，ノーマル四極磁石，
+集束）を持つノーマル四極磁石と，規格化されたスキュー勾配 $\grave{k}(s) = q\grave{g}/P_0$ を持つスキュー四極磁石は，
+横方向の磁場 $B_x \propto ky + \grave{k} x$，$B_y \propto kx - \grave{k} y$ を加える。これはポテンシャルの項
+$\tfrac{1}{2}k\,(x^2 - y^2)$ と $\grave{k}\,xy$ に対応する。本メモの符号の規約では，偏向磁石，ノーマル四極磁石，
 スキュー四極磁石のポテンシャルは}
 \begin{equation}
   a_s = \frac{qA_s}{P_0}
-      = -\frac{h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + k_s\,xy}{1+hx} ,
+      = -\frac{h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy}{1+hx} ,
   \label{eq:as_dip}
 \end{equation}
 \en{so that the term entering the equations of motion is exactly}%
 \ja{となる。したがって運動方程式に現れる項は厳密に}
 \begin{equation}
-  -(1+hx)\,a_s = h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + k_s\,xy .
+  -(1+hx)\,a_s = h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy .
   \label{eq:as_dip_exact}
 \end{equation}
 \en{The overall sign is a convention. It is fixed by requiring the reference orbit $x = y = 0$ to be an equilibrium,
@@ -575,7 +575,7 @@ order and are not kept.}%
 \slidepoint{\en{Uniform field B0; the sign is fixed by the equilibrium of the reference orbit}%
             \ja{一様な磁場 B0。符号は基準軌道の平衡条件で決まる}}
 \slidemath{-(1+hx)\,a_s = h\big(x + \tfrac{1}{2} h x^2\big)}
-\slidemath{\qquad + \tfrac{1}{2} k\,(x^2 - y^2) + k_s\,xy}
+\slidemath{\qquad + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy}
 
 \section{\en{Linearized Euler--Lagrange equations}\ja{線形化されたオイラー・ラグランジュ方程式}}
 \label{sec:el_linear}
@@ -639,14 +639,14 @@ Section~\ref{sec:gauge}, expanded through second order in $x$ and $y$,}%
 \ja{右辺には第~\ref{sec:gauge} 節の偏向磁石と四極磁石のポテンシャル \eqref{eq:as_dip} を $x$ と $y$ の 2 次まで
 展開して用いる。}
 \begin{equation}
-  a_s = -hx + \tfrac{1}{2} h^2 x^2 - \tfrac{1}{2} k\,(x^2 - y^2) - k_s\,xy + \mathcal{O}(3) ,
+  a_s = -hx + \tfrac{1}{2} h^2 x^2 - \tfrac{1}{2} k\,(x^2 - y^2) - \grave{k}\,xy + \mathcal{O}(3) ,
   \label{eq:as_expansion}
 \end{equation}
 \en{so its first derivatives are}%
 \ja{その 1 次導関数は}
 \begin{equation}
-  \partial_x a_s = -h + h^2 x - k\,x - k_s\,y + \mathcal{O}(2) , \qquad
-  \partial_y a_s = k\,y - k_s\,x + \mathcal{O}(2) .
+  \partial_x a_s = -h + h^2 x - k\,x - \grave{k}\,y + \mathcal{O}(2) , \qquad
+  \partial_y a_s = k\,y - \grave{k}\,x + \mathcal{O}(2) .
   \label{eq:as_derivatives}
 \end{equation}
 \en{The curvature term of \eqref{eq:el_x} is
@@ -657,15 +657,15 @@ $\sqrt{E^2-1}\,h(1+hx)/\sqrt{S} = P_0\,h\,(1+\delta) + \mathcal{O}(2)$. Collecti
 \begin{equation}
   \begin{aligned}
     P_0\,x'' &= P_0\,h\,(1+\delta) + P_0\big[h\,a_s + (1+hx)\,\partial_x a_s\big] \\
-             &= P_0\big[h\,\delta - (h^2+k)\,x - k_s\,y\big] , \\
-    P_0\,y'' &= P_0\,(1+hx)\,\partial_y a_s = P_0\big[k\,y - k_s\,x\big] ,
+             &= P_0\big[h\,\delta - (h^2+k)\,x - \grave{k}\,y\big] , \\
+    P_0\,y'' &= P_0\,(1+hx)\,\partial_y a_s = P_0\big[k\,y - \grave{k}\,x\big] ,
   \end{aligned}
   \label{eq:el_linear_terms}
 \end{equation}
 \en{where the zeroth-order terms $P_0 h$ and $-P_0 h$ cancel. Dividing by $P_0$ gives}%
 \ja{0 次の項 $P_0 h$ と $-P_0 h$ は相殺する。$P_0$ で割ると}
 \begin{equation}
-  x'' + (h^2+k)\,x + k_s\,y = h\,\delta, \qquad y'' - k\,y + k_s\,x = 0 .
+  x'' + (h^2+k)\,x + \grave{k}\,y = h\,\delta, \qquad y'' - k\,y + \grave{k}\,x = 0 .
   \label{eq:el_linear}
 \end{equation}
 \en{The derivation was checked with sympy in the notebook.}%
@@ -676,8 +676,8 @@ $\sqrt{E^2-1}\,h(1+hx)/\sqrt{S} = P_0\,h\,(1+\delta) + \mathcal{O}(2)$. Collecti
 \slidepoint{\en{Natural units m = c = 1 and the gauge A_x = A_y = 0}%
             \ja{自然単位系 m = c = 1，ゲージ A_x = A_y = 0}}
 \slidemath{L_s = -\sqrt{t'^2 - (1+hx)^2 - x'^2 - y'^2} + q\,(1+hx)\,A_s}
-\slidemath{a_s = -hx + \tfrac{1}{2} h^2 x^2 - \tfrac{1}{2} k\,(x^2 - y^2) - k_s\,xy}
-\slidemath{x'' + (h^2 + k)\,x + k_s\,y = h\,\delta, \qquad y'' - k\,y + k_s\,x = 0}
+\slidemath{a_s = -hx + \tfrac{1}{2} h^2 x^2 - \tfrac{1}{2} k\,(x^2 - y^2) - \grave{k}\,xy}
+\slidemath{x'' + (h^2 + k)\,x + \grave{k}\,y = h\,\delta, \qquad y'' - k\,y + \grave{k}\,x = 0}
 \slidenote{\en{The derivation was checked with sympy in the notebook.}%
            \ja{導出はノートブックで sympy により検証済みである。}}
 
@@ -796,7 +796,7 @@ Hamilton's equations.}%
 \begin{equation}
   \begin{aligned}
     H(x,p_x,y,p_y,z,\delta;s) &= -(1+hx)\sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2} + \delta \\
-      &\quad + h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + k_s\,xy .
+      &\quad + h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy .
   \end{aligned}
   \label{eq:H_full}
 \end{equation}
@@ -818,11 +818,11 @@ $\partial H/\partial x = 0$ at $x = p = \delta = 0$. Explicitly,}%
 $\partial H/\partial x = 0$ となるため平衡点である。具体的には，}
 \begin{align}
   x' &= \frac{(1+hx)\,p_x}{R}, \\
-  p_x' &= -h(1+hx) + hR - kx - k_s\,y .
+  p_x' &= -h(1+hx) + hR - kx - \grave{k}\,y .
 \end{align}
-\en{and $y' = (1+hx)p_y/R$, $p_y' = ky - k_s\,x$. The potential terms of \eqref{eq:H_full} do not depend
+\en{and $y' = (1+hx)p_y/R$, $p_y' = ky - \grave{k}\,x$. The potential terms of \eqref{eq:H_full} do not depend
 on $\delta$, so the equation of motion of $z$ comes from the square root and the term $\delta$:}%
-\ja{であり，$y' = (1+hx)p_y/R$，$p_y' = ky - k_s\,x$ である。\eqref{eq:H_full} のポテンシャル項は
+\ja{であり，$y' = (1+hx)p_y/R$，$p_y' = ky - \grave{k}\,x$ である。\eqref{eq:H_full} のポテンシャル項は
 $\delta$ に依らないため，$z$ の運動方程式は平方根の項と $\delta$ の項から決まり，}
 \begin{equation}
   z' = \frac{\partial H}{\partial\delta}
@@ -846,7 +846,7 @@ $z$ が得られる。}
 \slidepoint{\en{Gauge A_x = A_y = 0: the potential terms are exact}%
             \ja{ゲージ A_x = A_y = 0 ではポテンシャル項は厳密}}
 \slidemath{H = -(1+hx)\sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2} + \delta}
-\slidemath{\qquad + h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + k_s\,xy}
+\slidemath{\qquad + h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy}
 
 \slidetitle{\en{Equations of motion}\ja{運動方程式}}
 \slidemath{x' = \frac{(1+hx)\,p_x}{R}, \qquad R = \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2}}
@@ -864,9 +864,9 @@ $z$ が得られる。}
   \mathbf{u}' = \mathbf{A}\,\mathbf{u}, \qquad
   \mathbf{A} = \begin{pmatrix}
     0 & 1 & 0 & 0 & 0 & 0 \\
-    -(h^2+k) & 0 & -k_s & 0 & 0 & h \\
+    -(h^2+k) & 0 & -\grave{k} & 0 & 0 & h \\
     0 & 0 & 0 & 1 & 0 & 0 \\
-    -k_s & 0 & k & 0 & 0 & 0 \\
+    -\grave{k} & 0 & k & 0 & 0 & 0 \\
     -h & 0 & 0 & 0 & 0 & 1/\gamma_0^2 \\
     0 & 0 & 0 & 0 & 0 & 0
   \end{pmatrix}.
@@ -874,7 +874,7 @@ $z$ が得られる。}
 \en{The corresponding equations are}\ja{対応する方程式は次のとおりである。}
 \begin{equation}
   \begin{aligned}
-    x'' + (h^2 + k)\,x + k_s\,y &= h\,\delta, & \qquad y'' - k\,y + k_s\,x &= 0, \\
+    x'' + (h^2 + k)\,x + \grave{k}\,y &= h\,\delta, & \qquad y'' - k\,y + \grave{k}\,x &= 0, \\
     z' &= -h\,x + \frac{\delta}{\gamma_0^2}, & \qquad \delta' &= 0 .
   \end{aligned}
   \label{eq:linear}
@@ -915,9 +915,9 @@ $h^2$ term, as expected for a horizontal bend.}%
     \end{equation*}
     である。純粋な偏向（$k = 0$，$K = h$）では $\rho = 1/h$ として $D = \rho\,(1 - \cos hs)$，$D' = \sin hs$ となる。
     $Ks$ が小さいうちは $D \approx hs^2/2$，$D' \approx hs$ と増加し，その後 $D_0$ のまわりを振動する。}
-  \item \en{The skew quadrupole term $k_s\,xy$ couples $x$ and $y$ linearly. Setting $k_s = 0$ removes the
+  \item \en{The skew quadrupole term $\grave{k}\,xy$ couples $x$ and $y$ linearly. Setting $\grave{k} = 0$ removes the
     coupling.}%
-    \ja{スキュー四極項 $k_s\,xy$ は $x$ と $y$ を線形に結合する。$k_s = 0$ とすると結合は消える。}
+    \ja{スキュー四極項 $\grave{k}\,xy$ は $x$ と $y$ を線形に結合する。$\grave{k} = 0$ とすると結合は消える。}
 \end{itemize}
 
 % Slides for this section.
@@ -936,6 +936,93 @@ $h^2$ term, as expected for a horizontal bend.}%
 \slidemath{D(s) = \frac{h}{K^2}\big(1 - \cos Ks\big), \qquad K^2 = h^2 + k}
 \slidepoint{\en{For D(0) = D'(0) = 0, D oscillates around h/K^2 instead of growing linearly}%
             \ja{D(0) = D'(0) = 0 では D は h/K^2 のまわりで振動}}
+
+\section{\en{Sextupole and octupole potentials}\ja{六極磁石と八極磁石のポテンシャル}}
+\label{sec:multipole}
+
+\en{Sextupoles and octupoles are purely transverse like dipoles and quadrupoles, so $B_s = 0$ and the gauge
+$A_x = A_y = 0$ of Section~\ref{sec:gauge} is available. The convention $A_s = 0$ on the reference orbit and the
+treatment of the quadrupole terms carry over unchanged: the multipole fields are taken as the two-dimensional
+multipole fields of the $(x, y)$ plane, and curvature corrections to them are not kept.}%
+\ja{六極磁石と八極磁石も偏向磁石や四極磁石と同様に純粋に横方向の磁場であるから $B_s = 0$ であり，
+第~\ref{sec:gauge} 節のゲージ $A_x = A_y = 0$ を取ることができる。基準軌道上で $A_s = 0$ とする規約と四極磁石の
+項の扱いはそのまま引き継ぐ。多磁極磁場は $(x, y)$ 平面の 2 次元多磁極磁場とし，その曲率補正は含めない。}
+
+\en{Let $k_n$ and $\grave{k}_n$ be the normalized strengths of the normal and the skew $2(n{+}1)$-pole component,
+defined in the same way as $k$ and $\grave{k}$ and with the same sign convention. The quadrupole is $n = 1$, so
+$k_1 = k$ and $\grave{k}_1 = \grave{k}$; the sextupole is $n = 2$ with $k_2$ and $\grave{k}_2$, and the octupole is
+$n = 3$ with $k_3$ and $\grave{k}_3$. The term that enters the Hamiltonian is the real part of an analytic function
+of $x + iy$,}%
+\ja{$k_n$ と $\grave{k}_n$ を，ノーマルとスキューの $2(n{+}1)$ 極成分の規格化された強さとし，$k$ と $\grave{k}$ と同じ
+ように，同じ符号の規約で定める。四極磁石は $n = 1$ であり $k_1 = k$，$\grave{k}_1 = \grave{k}$ である。
+六極磁石は $n = 2$ で $k_2$ と $\grave{k}_2$，八極磁石は $n = 3$ で $k_3$ と $\grave{k}_3$ とする。ハミルトニアンに
+現れる項は $x + iy$ の解析関数の実部であり，}
+\begin{equation}
+  -(1+hx)\,a_s = h\big(x + \tfrac{1}{2} h x^2\big)
+                 + \sum_{n=1}^{3} \frac{1}{(n+1)!}\,\mathrm{Re}\Big[\big(k_n - i\,\grave{k}_n\big)\,(x + iy)^{n+1}\Big] .
+  \label{eq:as_multipole_sum}
+\end{equation}
+\en{The $n = 1$ term is $\tfrac{1}{2}k\,(x^2 - y^2) + \grave{k}\,xy$ and reproduces \eqref{eq:as_dip_exact}. Written
+out, the sextupole and octupole parts are}%
+\ja{$n = 1$ の項は $\tfrac{1}{2}k\,(x^2 - y^2) + \grave{k}\,xy$ であり，\eqref{eq:as_dip_exact} を再現する。
+六極磁石と八極磁石の部分を書き下すと，}
+\begin{equation}
+  \begin{aligned}
+    -(1+hx)\,a_s &= h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy \\
+      &\quad + \tfrac{1}{6}\Big[k_2\,(x^3 - 3xy^2) + \grave{k}_2\,(3x^2 y - y^3)\Big] \\
+      &\quad + \tfrac{1}{24}\Big[k_3\,(x^4 - 6x^2 y^2 + y^4) + \grave{k}_3\,(4x^3 y - 4xy^3)\Big] .
+  \end{aligned}
+  \label{eq:as_multipole}
+\end{equation}
+\en{Each multipole term is a harmonic polynomial, as it must be for a field that is free of sources in the
+$(x, y)$ plane. The vector potential itself follows by dividing by $-(1+hx)$,}%
+\ja{各多磁極の項は調和多項式であり，$(x, y)$ 平面内に磁場の源がないことと整合している。ベクトルポテンシャル自体は
+$-(1+hx)$ で割って，}
+\begin{equation}
+  a_s = -\frac{h\big(x + \tfrac{1}{2} h x^2\big) + V_\mathrm{mp}(x, y)}{1 + hx} ,
+  \label{eq:as_multipole_div}
+\end{equation}
+\en{where $V_\mathrm{mp}$ is the sum of the quadrupole, sextupole, and octupole terms of \eqref{eq:as_multipole}.
+The Hamiltonian \eqref{eq:H_full} with these elements is}%
+\ja{と得られる。ここで $V_\mathrm{mp}$ は \eqref{eq:as_multipole} の四極，六極，八極の項の和である。
+これらの要素を含めたハミルトニアン \eqref{eq:H_full} は}
+\begin{equation}
+  H = -(1+hx)\sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2} + \delta
+      + h\big(x + \tfrac{1}{2} h x^2\big) + V_\mathrm{mp}(x, y) .
+  \label{eq:H_multipole}
+\end{equation}
+\en{The multipole terms change only the transverse forces. With $R$ as in the previous section,
+$p_x' = -h(1+hx) + hR - \partial_x V_\mathrm{mp}$ and $p_y' = -\partial_y V_\mathrm{mp}$, and the contributions of the
+sextupole and octupole are}%
+\ja{多磁極の項が変えるのは横方向の力だけである。$R$ を前節のとおりとすると，
+$p_x' = -h(1+hx) + hR - \partial_x V_\mathrm{mp}$，$p_y' = -\partial_y V_\mathrm{mp}$ であり，六極磁石と八極磁石の寄与は}
+\begin{equation}
+  \begin{aligned}
+    \Delta p_x' &= -\tfrac{1}{2}\big[k_2\,(x^2 - y^2) + 2\grave{k}_2\,xy\big]
+                   - \tfrac{1}{6}\big[k_3\,(x^3 - 3xy^2) + \grave{k}_3\,(3x^2 y - y^3)\big] , \\
+    \Delta p_y' &= \tfrac{1}{2}\big[2 k_2\,xy - \grave{k}_2\,(x^2 - y^2)\big]
+                   + \tfrac{1}{6}\big[k_3\,(3x^2 y - y^3) - \grave{k}_3\,(x^3 - 3xy^2)\big] .
+  \end{aligned}
+  \label{eq:multipole_kicks}
+\end{equation}
+\en{The sextupole terms are quadratic and the octupole terms cubic in $x$ and $y$, so the linearized equations of
+Section~\ref{sec:linear_eom} do not change. The sextupole first enters at second order in the equations of motion and
+the octupole at third order.}%
+\ja{六極磁石の項は $x$ と $y$ の 2 次，八極磁石の項は 3 次であるから，第~\ref{sec:linear_eom} 節の線形化された
+運動方程式は変わらない。六極磁石は運動方程式の 2 次から，八極磁石は 3 次から効く。}
+
+% Slides for this section.
+\slidetitle{\en{Multipole potentials}\ja{多磁極のポテンシャル}}
+\slidemath{-(1+hx)\,a_s = h\big(x + \tfrac{1}{2} h x^2\big) + \sum_{n=1}^{3} \frac{1}{(n+1)!}\,\mathrm{Re}\big[(k_n - i\,\grave{k}_n)(x + iy)^{n+1}\big]}
+\slidepoint{\en{n = 1, 2, 3: quadrupole (k, k-grave), sextupole (k_2), octupole (k_3); skew terms carry a grave}%
+            \ja{n = 1, 2, 3: 四極 (k, k̀)，六極 (k_2)，八極 (k_3)。スキューの係数には grave を付ける}}
+\slidepoint{\en{No curvature corrections to the multipole terms}\ja{多磁極の項の曲率補正は含めない}}
+
+\slidetitle{\en{Sextupole and octupole terms}\ja{六極磁石と八極磁石の項}}
+\slidemath{\tfrac{1}{6}\big[k_2\,(x^3 - 3xy^2) + \grave{k}_2\,(3x^2 y - y^3)\big]}
+\slidemath{\tfrac{1}{24}\big[k_3\,(x^4 - 6x^2 y^2 + y^4) + \grave{k}_3\,(4x^3 y - 4xy^3)\big]}
+\slidepoint{\en{Linear EOM unchanged; sextupole acts from second order, octupole from third}%
+            \ja{線形運動方程式は不変。六極は 2 次から，八極は 3 次から効く}}
 
 \section{\en{Summary and open points}\ja{まとめと未解決の点}}
 
@@ -960,10 +1047,16 @@ $h^2$ term, as expected for a horizontal bend.}%
   \item \en{The Euler--Lagrange equations for $L_s$ reduce to the Lorentz force equation \eqref{eq:lorentz} for
     $B_s = 0$.}%
     \ja{$L_s$ に対するオイラー・ラグランジュ方程式は，$B_s = 0$ のときローレンツ力の方程式 \eqref{eq:lorentz} に帰着する。}
-  \item \en{Gauge: $A_x = A_y = 0$ is available whenever $B_s = 0$, which holds for dipoles and quadrupoles. The
-    residual freedom $\chi = \chi(s)$ only shifts $A_s$ and is fixed by convention.}%
-    \ja{ゲージ: $B_s = 0$ であれば $A_x = A_y = 0$ を取ることができ，偏向磁石と四極磁石ではこれが成り立つ。
-    残る自由度 $\chi = \chi(s)$ は $A_s$ をずらすだけで，規約で固定される。}
+  \item \en{Gauge: $A_x = A_y = 0$ is available whenever $B_s = 0$, which holds for dipoles, quadrupoles,
+    sextupoles, and octupoles. The residual freedom $\chi = \chi(s)$ only shifts $A_s$ and is fixed by convention.}%
+    \ja{ゲージ: $B_s = 0$ であれば $A_x = A_y = 0$ を取ることができ，偏向磁石，四極磁石，六極磁石，八極磁石では
+    これが成り立つ。残る自由度 $\chi = \chi(s)$ は $A_s$ をずらすだけで，規約で固定される。}
+  \item \en{Multipole potentials: the normal and skew coefficients are $k_n$ and $\grave{k}_n$ ($k_1 = k$,
+    $\grave{k}_1 = \grave{k}$, sextupole $n = 2$, octupole $n = 3$). They enter the Hamiltonian through
+    \eqref{eq:as_multipole} and leave the linear EOM unchanged.}%
+    \ja{多磁極のポテンシャル: ノーマルとスキューの係数は $k_n$ と $\grave{k}_n$ である（$k_1 = k$，
+    $\grave{k}_1 = \grave{k}$，六極磁石は $n = 2$，八極磁石は $n = 3$）。これらは \eqref{eq:as_multipole} を通じて
+    ハミルトニアンに入り，線形運動方程式は変えない。}
   \item \en{Linear EOM: $x'' + (h^2+k)x = h\delta$, $y'' - ky = 0$, and $z' = -hx + \delta/\gamma_0^2$, with
     $\delta' = 0$ in the absence of RF.}%
     \ja{線形方程式: $x'' + (h^2+k)x = h\delta$，$y'' - ky = 0$，$z' = -hx + \delta/\gamma_0^2$。RF がない場合 $\delta' = 0$。}
@@ -971,8 +1064,8 @@ $h^2$ term, as expected for a horizontal bend.}%
     because $z$ and $\delta$ are canonical, but the RF term is not covered here.}%
     \ja{RF 空洞は電位を加えるため，$\delta$ は定数ではなくなる。$z$ と $\delta$ は正準変数なので
     ハミルトニアンは RF を加える形になっているが，RF の項は本メモでは扱わない。}
-  \item \en{Quadrupole curvature corrections and sextupole and octupole terms are not included.}%
-    \ja{四極磁石の曲率補正，六極・八極の項は含めていない。}
+  \item \en{Curvature corrections to the quadrupole, sextupole, and octupole terms are not included.}%
+    \ja{四極磁石，六極磁石，八極磁石の項の曲率補正は含めていない。}
   \item \en{Longitudinal conventions of this memo: $z = s - \beta_0 c\,t$, so $z > 0$ means ahead of the reference
     particle, and $\delta = (E-E_0)/(\beta_0 cP_0)$. The canonical transformation $(t, p_t/P_0) \to (z, \delta)$ is
     exact.}%
@@ -991,7 +1084,7 @@ $h^2$ term, as expected for a horizontal bend.}%
 
 \slidetitle{\en{Checks and open points}\ja{確認事項と未解決の点}}
 \slidepoint{\en{Derivations checked with sympy in the notebook}\ja{導出はノートブックで sympy により検証済み}}
-\slidepoint{\en{RF and quadrupole curvature corrections are not included}\ja{RF と四極磁石の曲率補正は含まない}}
+\slidepoint{\en{RF and curvature corrections to the multipole terms are not included}\ja{RF と多磁極の項の曲率補正は含まない}}
 \slidepoint{\en{Conventions: z > 0 is ahead of the reference particle; delta is the energy deviation}%
             \ja{規約: z > 0 は基準粒子より前，δ はエネルギー偏差}}
 \slidemath{z = s - \beta_0 c\,t, \qquad \delta = \frac{E - E_0}{\beta_0 c P_0}}

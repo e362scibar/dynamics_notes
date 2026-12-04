@@ -51,6 +51,7 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `reference_orbit` | reference orbit | 基準軌道 | — | — |
 | `sector_dipole_magnet` | sector dipole magnet | 扇型偏向磁石 | セクター偏向磁石, セクター型偏向磁石 | A dipole magnet whose end faces are perpendicular to the reference orbit, so there is no edge focusing. |
 | `sextupole_magnet` | sextupole magnet | 六極磁石 | — | — |
+| `skew_quadrupole_magnet` | skew quadrupole magnet | スキュー四極磁石 | — | — |
 | `solenoid` | solenoid | ソレノイド | — | — |
 | `symplectic` | symplectic | シンプレクティック | — | — |
 | `thin_lens_approximation` | thin-lens approximation | 薄肉レンズ近似 | 薄いレンズ近似, 薄レンズ近似 | — |

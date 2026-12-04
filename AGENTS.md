@@ -216,6 +216,22 @@ Cite another document by its number: `\cite{2026-001}` in LaTeX, `[2026-001]` or
 
 `python common/python/dynamics_common/documents.py` checks that every topic has an active entry, that `main.tex` and the notebook carry the registered number, that every cited number is registered and active, and that `documents.bib` is up to date. `common/python/tests/test_topics_documents.py` runs the same check under `pytest`.
 
+## Notation of multipole coefficients
+
+Use the same symbols for the multipole strengths in every topic (LaTeX, notebooks, and slides).
+
+| Component | Normal | Skew |
+|---|---|---|
+| Quadrupole | `k` (`k_1`) | `\grave{k}` (`\grave{k}_1`) |
+| Sextupole | `k_2` | `\grave{k}_2` |
+| Octupole | `k_3` | `\grave{k}_3` |
+
+- The skew coefficient carries a grave accent: `\grave{k}`, not `k_s`. In plain text (slide points, code comments), write
+  "k" with a combining grave accent (k̀) or spell out "skew quadrupole coefficient".
+- The quadrupole stays `k`. Higher multipoles use `k_n` and `\grave{k}_n` with `n = 2` (sextupole) and `n = 3` (octupole).
+- In sympy, name the skew symbol with `sp.Symbol(r"\grave{k}", real=True)` and a Python variable such as `k_skew`.
+- The skew gradient is written `\grave{g}`.
+
 ## Verification after changes
 
 After every source edit, run the build and the tests before reporting the work as done. Do not skip this for small changes.

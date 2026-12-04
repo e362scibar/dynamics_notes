@@ -28,14 +28,14 @@
 \en{This memo derives the dispersion function $D(s)$ and its slope $D'(s) = dD/ds$ through a drift space, a sector
 dipole magnet, and a quadrupole magnet, starting from the linear equations of motion (EOM) of
 \cite[Sec.~11]{2026-001}. The dispersion is the response of the transverse position to the momentum deviation, so it
-describes an off-momentum particle. The assumptions are those of \cite{2026-002}: static field, $k_s = 0$, constant
+describes an off-momentum particle. The assumptions are those of \cite{2026-002}: static field, $\grave{k} = 0$, constant
 $h$ and $k$ in each element, hard-edge model, and a sector dipole magnet with perpendicular end faces. The last
 section extends the result to a particle with a finite betatron amplitude, where the second-order terms of the
 transfer map of \cite{2026-004} add an amplitude-dependent dispersion. Every result is verified with sympy in the
 companion notebook \texttt{linear\_dispersion.py}, and numerically against the exact EOM.}%
 \ja{本メモでは，\cite[第 11 節]{2026-001} の線形運動方程式から，ドリフトスペース，扇型偏向磁石，四極磁石における
 分散関数 $D(s)$ とその傾き $D'(s) = dD/ds$ を導く。分散は横方向の位置の運動量偏差に対する応答であるから，
-運動量の異なる粒子を記述する。仮定は \cite{2026-002} と同じで，静磁場，$k_s = 0$，各要素の中で $h$ と $k$ が一定，
+運動量の異なる粒子を記述する。仮定は \cite{2026-002} と同じで，静磁場，$\grave{k} = 0$，各要素の中で $h$ と $k$ が一定，
 ハードエッジモデル，端面が垂直な扇型偏向磁石である。最後の節では，有限のベータトロン振幅を持つ粒子に結果を
 拡張する。そこでは \cite{2026-004} の転送写像の 2 次の項が振幅に依存する分散を加える。すべての結果は，
 付随するノートブック \texttt{linear\_dispersion.py} で sympy により検証し，さらに厳密な運動方程式に対して
@@ -56,14 +56,14 @@ $x$ 方向に集束するとき正である。}
             \ja{3 つの要素について分散 D(s) と傾き D'(s) = dD/ds}}
 \slidepoint{\en{Starting point: the linear EOM of Memo 2026-001, Sec. 11}%
             \ja{出発点: メモ 2026-001 第 11 節の線形運動方程式}}
-\slidepoint{\en{Assumptions of Memo 2026-002: static field, k_s = 0, hard edge, perpendicular end faces}%
-            \ja{メモ 2026-002 の仮定: 静磁場，k_s = 0，ハードエッジ，垂直端面}}
+\slidepoint{\en{Assumptions of Memo 2026-002: static field, k̀ = 0, hard edge, perpendicular end faces}%
+            \ja{メモ 2026-002 の仮定: 静磁場，k̀ = 0，ハードエッジ，垂直端面}}
 
 \section{\en{Dispersion equation}\ja{分散の方程式}}
 \label{sec:dispersion_eq}
 
-\en{The linear horizontal EOM of \cite[Sec.~11]{2026-001} with $k_s = 0$ is}%
-\ja{\cite[第 11 節]{2026-001} の線形水平運動方程式は，$k_s = 0$ として}
+\en{The linear horizontal EOM of \cite[Sec.~11]{2026-001} with $\grave{k} = 0$ is}%
+\ja{\cite[第 11 節]{2026-001} の線形水平運動方程式は，$\grave{k} = 0$ として}
 \begin{equation}
   x'' + (h^2 + k)\,x = h\,\delta .
   \label{eq:el_x}

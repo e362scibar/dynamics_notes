@@ -656,19 +656,19 @@ print("the tangential component is q (v x B)_s: the B_s terms cancel")
 #
 # The convention $A_s = 0$ at $x = 0$ sets $C(s) = 0$. A normal quadrupole with normalized gradient
 # $k(s) = qg/P_0$ (focusing in $x$ for $k > 0$) and a skew quadrupole with normalized skew gradient
-# $k_s(s) = qg_s/P_0$ add the transverse fields $B_x \propto ky + k_s x$ and $B_y \propto kx - k_s y$, that is, the
-# potential terms $\tfrac{1}{2}k\,(x^2 - y^2)$ and $k_s\,xy$. With the sign convention of this memo, the potential of
+# $\grave{k}(s) = q\grave{g}/P_0$ add the transverse fields $B_x \propto ky + \grave{k} x$ and $B_y \propto kx - \grave{k} y$, that is, the
+# potential terms $\tfrac{1}{2}k\,(x^2 - y^2)$ and $\grave{k}\,xy$. With the sign convention of this memo, the potential of
 # a dipole, a normal quadrupole, and a skew quadrupole is
 #
 # $$
 # a_s = \frac{qA_s}{P_0}
-#     = -\frac{h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + k_s\,xy}{1+hx} ,
+#     = -\frac{h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy}{1+hx} ,
 # $$
 #
 # so that the term entering the equations of motion is exactly
 #
 # $$
-# -(1+hx)\,a_s = h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + k_s\,xy .
+# -(1+hx)\,a_s = h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy .
 # $$
 #
 # The overall sign is a convention. It is fixed by requiring the reference orbit $x = y = 0$ to be an equilibrium,
@@ -780,20 +780,21 @@ print("residual gauge: A_s -> A_s + chi'(s)/(1+hx), and L_s shifts by q chi'(s)"
 # dipole and quadrupole potential gives
 #
 # $$
-# a_s = -hx + \tfrac{1}{2} h^2 x^2 - \tfrac{1}{2} k\,(x^2 - y^2) - k_s\,xy + \mathcal{O}(3) ,
+# a_s = -hx + \tfrac{1}{2} h^2 x^2 - \tfrac{1}{2} k\,(x^2 - y^2) - \grave{k}\,xy + \mathcal{O}(3) ,
 # $$
 #
-# with $\partial_x a_s = -h + h^2 x - kx - k_s y + \mathcal{O}(2)$ and
-# $\partial_y a_s = ky - k_s x + \mathcal{O}(2)$. Collecting the first-order terms must reproduce
-# $x'' + (h^2+k)x + k_s y = h\delta$ and $y'' - ky + k_s x = 0$.
+# with $\partial_x a_s = -h + h^2 x - kx - \grave{k} y + \mathcal{O}(2)$ and
+# $\partial_y a_s = ky - \grave{k} x + \mathcal{O}(2)$. Collecting the first-order terms must reproduce
+# $x'' + (h^2+k)x + \grave{k} y = h\delta$ and $y'' - ky + \grave{k} x = 0$.
 
 # %%
-h, k, k_s = sp.symbols('h k k_s', real=True)
+h, k = sp.symbols('h k', real=True)
+k_skew = sp.Symbol(r'\grave{k}', real=True)
 tp, xp, yp, xv, yv = sp.symbols(r"t' x' y' x y", real=True)
 E_sym, delta_sym = sp.symbols('E delta', real=True)
 P0_sym = sp.Symbol('P0', positive=True)
 S_expr = (1 + h * xv) ** 2 + xp**2 + yp**2
-F_expr = P0_sym * (-h * (xv + h * xv**2 / 2) / (1 + h * xv) - k * (xv**2 - yv**2) / 2 - k_s * xv * yv)
+F_expr = P0_sym * (-h * (xv + h * xv**2 / 2) / (1 + h * xv) - k * (xv**2 - yv**2) / 2 - k_skew * xv * yv)
 L_fn = -sp.sqrt(tp**2 - S_expr) + (1 + h * xv) * F_expr
 
 # Partial derivatives of L_s for general potentials A_x, A_y, A_s (m, c, q kept symbolic; t not explicit).
@@ -857,8 +858,8 @@ display(order1_x)
 print("first order of y equation:")
 display(order1_y)
 assert order0_x == 0
-assert sp.simplify(order1_x - P0_sym * (X.diff(s, 2) + (h**2 + k) * X + k_s * Y - h * delta_sym)) == 0
-assert sp.simplify(order1_y - P0_sym * (Y.diff(s, 2) - k * Y + k_s * X)) == 0
+assert sp.simplify(order1_x - P0_sym * (X.diff(s, 2) + (h**2 + k) * X + k_skew * Y - h * delta_sym)) == 0
+assert sp.simplify(order1_y - P0_sym * (Y.diff(s, 2) - k * Y + k_skew * X)) == 0
 
 # %%
 # Eq. (14) in natural units m = c = 1: t' = (1 + hx) E / P_T with P_T = sqrt(E^2 - 1 - P_x^2 - P_y^2),
@@ -1049,7 +1050,7 @@ print("K / P_0 + delta reproduces the normalized Hamiltonian")
 #
 # $$
 # H(x, p_x, y, p_y, z, \delta; s) = -(1+hx)\sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2} + \delta
-#   + h\big(x + \tfrac12 h x^2\big) + \tfrac12 k\,(x^2 - y^2) + k_s\,xy .
+#   + h\big(x + \tfrac12 h x^2\big) + \tfrac12 k\,(x^2 - y^2) + \grave{k}\,xy .
 # $$
 #
 # Hamilton's equations with $s$ as the independent variable are
@@ -1074,10 +1075,11 @@ print("K / P_0 + delta reproduces the normalized Hamiltonian")
 # The next cell checks this and prints the exact EOM.
 
 # %%
-x_, y_, px, py, d, h, k, k_s = sp.symbols('x y p_x p_y delta h k k_s', real=True)
+x_, y_, px, py, d, h, k = sp.symbols('x y p_x p_y delta h k', real=True)
+k_skew = sp.Symbol(r'\grave{k}', real=True)
 z_s = sp.Symbol('z', real=True)
 H_full = (-(1 + h * x_) * sp.sqrt(1 + 2 * d + beta0**2 * d**2 - px**2 - py**2) + d
-          + h * (x_ + h * x_**2 / 2) + k * (x_**2 - y_**2) / 2 + k_s * x_ * y_)
+          + h * (x_ + h * x_**2 / 2) + k * (x_**2 - y_**2) / 2 + k_skew * x_ * y_)
 state = [x_, px, y_, py, z_s, d]
 
 # Reference orbit is an equilibrium: dH/dx vanishes at the origin.
@@ -1136,9 +1138,9 @@ display(sp.Eq(sp.Symbol(r"\delta'"), 0))
 # $$
 # \mathbf{A} = \begin{pmatrix}
 # 0 & 1 & 0 & 0 & 0 & 0 \\
-# -(h^2 + k) & 0 & -k_s & 0 & 0 & h \\
+# -(h^2 + k) & 0 & -\grave{k} & 0 & 0 & h \\
 # 0 & 0 & 0 & 1 & 0 & 0 \\
-# -k_s & 0 & k & 0 & 0 & 0 \\
+# -\grave{k} & 0 & k & 0 & 0 & 0 \\
 # -h & 0 & 0 & 0 & 0 & 1/\gamma_0^2 \\
 # 0 & 0 & 0 & 0 & 0 & 0
 # \end{pmatrix}.
@@ -1147,7 +1149,7 @@ display(sp.Eq(sp.Symbol(r"\delta'"), 0))
 # This gives the Hill equations, the inhomogeneous term $h\delta$ from the bend, and the equation of $z$:
 #
 # $$
-# x'' + (h^2 + k)\,x + k_s\,y = h\,\delta, \qquad y'' - k\,y + k_s\,x = 0, \qquad
+# x'' + (h^2 + k)\,x + \grave{k}\,y = h\,\delta, \qquad y'' - k\,y + \grave{k}\,x = 0, \qquad
 # z' = -h\,x + \frac{\delta}{\gamma_0^2}, \qquad \delta' = 0 .
 # $$
 #
@@ -1163,9 +1165,9 @@ display(A_mat)
 inv_gamma0_sq = 1 - beta0**2
 A_expected = sp.Matrix([
     [0, 1, 0, 0, 0, 0],
-    [-(h**2 + k), 0, -k_s, 0, 0, h],
+    [-(h**2 + k), 0, -k_skew, 0, 0, h],
     [0, 0, 0, 1, 0, 0],
-    [-k_s, 0, k, 0, 0, 0],
+    [-k_skew, 0, k, 0, 0, 0],
     [-h, 0, 0, 0, 0, inv_gamma0_sq],
     [0, 0, 0, 0, 0, 0],
 ])
@@ -1176,8 +1178,8 @@ assert sp.simplify(A_mat - A_expected) == sp.zeros(6, 6)
 print("A =")
 display(A_expected)
 Xf, Yf = sp.Function('x')(s), sp.Function('y')(s)
-display(sp.Eq(Xf.diff(s, 2) + (h**2 + k) * Xf + k_s * Yf, h * d))
-display(sp.Eq(Yf.diff(s, 2) - k * Yf + k_s * Xf, 0))
+display(sp.Eq(Xf.diff(s, 2) + (h**2 + k) * Xf + k_skew * Yf, h * d))
+display(sp.Eq(Yf.diff(s, 2) - k * Yf + k_skew * Xf, 0))
 display(sp.Eq(sp.Symbol("z'"), -h * x_ + inv_gamma0_sq * d))
 
 # %% [markdown]
@@ -1192,7 +1194,7 @@ display(sp.Eq(sp.Symbol("z'"), -h * x_ + inv_gamma0_sq * d))
 #   For a pure bend ($k = 0$, $K = h$) it is $D = \rho\,(1 - \cos hs)$ and $D' = \sin hs$ with $\rho = 1/h$.
 #   For small $Ks$ it grows as $D \approx hs^2/2$ and $D' \approx hs$, and then oscillates around $D_0$.
 # - Vertical plane: no $h^2$ term, as expected for a bend in the horizontal plane.
-# - Linear coupling: the skew quadrupole term $k_s\,xy$ couples $x$ and $y$ linearly; setting $k_s = 0$ removes it.
+# - Linear coupling: the skew quadrupole term $\grave{k}\,xy$ couples $x$ and $y$ linearly; setting $\grave{k} = 0$ removes it.
 
 # %%
 D_0 = h / (h**2 + k)
@@ -1221,7 +1223,112 @@ assert sp.simplify(sp.series(D_ent, s, 0, 3).removeO() - h_pos * s**2 / 2) == 0
 assert sp.simplify(sp.series(sp.diff(D_ent, s), s, 0, 2).removeO() - h_pos * s) == 0
 
 # %% [markdown]
-# ## 12. Summary
+# ## 12. Sextupole and octupole potentials
+#
+# Sextupoles and octupoles are purely transverse, so $B_s = 0$ and the gauge $A_x = A_y = 0$ of Section 7 is available.
+# The convention $A_s = 0$ on the reference orbit and the treatment of the quadrupole terms carry over: the multipole
+# fields are the two-dimensional multipole fields of the $(x, y)$ plane, and curvature corrections to them are not
+# kept.
+#
+# Let $k_n$ and $\grave{k}_n$ be the normalized strengths of the normal and the skew $2(n+1)$-pole component, defined
+# in the same way as $k$ and $\grave{k}$ and with the same sign convention. The quadrupole is $n = 1$
+# ($k_1 = k$, $\grave{k}_1 = \grave{k}$), the sextupole is $n = 2$ ($k_2$, $\grave{k}_2$), and the octupole is $n = 3$
+# ($k_3$, $\grave{k}_3$). The term that enters the Hamiltonian is the real part of an analytic function of $x + iy$:
+#
+# $$
+# -(1+hx)\,a_s = h\Big(x + \tfrac{1}{2} h x^2\Big)
+#                + \sum_{n=1}^{3} \frac{1}{(n+1)!}\,\mathrm{Re}\Big[\big(k_n - i\,\grave{k}_n\big)\,(x + iy)^{n+1}\Big].
+# $$
+#
+# The $n = 1$ term is $\tfrac{1}{2}k\,(x^2 - y^2) + \grave{k}\,xy$. Written out,
+#
+# $$
+# \begin{aligned}
+# -(1+hx)\,a_s &= h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy \\
+#   &\quad + \tfrac{1}{6}\Big[k_2\,(x^3 - 3xy^2) + \grave{k}_2\,(3x^2 y - y^3)\Big] \\
+#   &\quad + \tfrac{1}{24}\Big[k_3\,(x^4 - 6x^2 y^2 + y^4) + \grave{k}_3\,(4x^3 y - 4xy^3)\Big].
+# \end{aligned}
+# $$
+#
+# The vector potential follows by dividing by $-(1+hx)$:
+# $a_s = -\big[h(x + \tfrac12 h x^2) + V_\mathrm{mp}\big]/(1+hx)$, where $V_\mathrm{mp}$ is the sum of the quadrupole,
+# sextupole, and octupole terms. The Hamiltonian is
+#
+# $$
+# H = -(1+hx)\sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2} + \delta
+#     + h\Big(x + \tfrac{1}{2} h x^2\Big) + V_\mathrm{mp}(x, y).
+# $$
+#
+# The multipole terms change only the transverse forces, $p_x' = -h(1+hx) + hR - \partial_x V_\mathrm{mp}$ and
+# $p_y' = -\partial_y V_\mathrm{mp}$. The contributions of the sextupole and the octupole are
+#
+# $$
+# \begin{aligned}
+# \Delta p_x' &= -\tfrac{1}{2}\big[k_2\,(x^2 - y^2) + 2\grave{k}_2\,xy\big]
+#                - \tfrac{1}{6}\big[k_3\,(x^3 - 3xy^2) + \grave{k}_3\,(3x^2 y - y^3)\big], \\
+# \Delta p_y' &= \tfrac{1}{2}\big[2 k_2\,xy - \grave{k}_2\,(x^2 - y^2)\big]
+#                + \tfrac{1}{6}\big[k_3\,(3x^2 y - y^3) - \grave{k}_3\,(x^3 - 3xy^2)\big].
+# \end{aligned}
+# $$
+#
+# The sextupole terms are quadratic and the octupole terms cubic in $x$ and $y$, so the linearized equations of
+# Section 11 do not change. The sextupole first enters at second order in the equations of motion and the octupole at
+# third order.
+
+# %%
+k2, k3 = sp.symbols('k_2 k_3', real=True)
+k2_skew = sp.Symbol(r'\grave{k}_2', real=True)
+k3_skew = sp.Symbol(r'\grave{k}_3', real=True)
+strengths = {1: (k, k_skew), 2: (k2, k2_skew), 3: (k3, k3_skew)}
+
+z_c = x_ + sp.I * y_
+V_mp_terms = {
+    n: sp.expand(sp.re(sp.expand((kn - sp.I * kn_skew) * z_c**(n + 1))) / sp.factorial(n + 1))
+    for n, (kn, kn_skew) in strengths.items()
+}
+V_mp = sum(V_mp_terms.values())
+as_multipole = h * (x_ + h * x_**2 / 2) + V_mp
+display(sp.Eq(sp.Symbol(r"-(1+hx)a_s"), as_multipole))
+
+# Explicit forms.
+V_quad_text = k * (x_**2 - y_**2) / 2 + k_skew * x_ * y_
+V_sext_text = (k2 * (x_**3 - 3 * x_ * y_**2) + k2_skew * (3 * x_**2 * y_ - y_**3)) / 6
+V_oct_text = (k3 * (x_**4 - 6 * x_**2 * y_**2 + y_**4) + k3_skew * (4 * x_**3 * y_ - 4 * x_ * y_**3)) / 24
+assert sp.simplify(V_mp_terms[1] - V_quad_text) == 0  # reproduces the quadrupole term of Section 7
+assert sp.simplify(V_mp_terms[2] - V_sext_text) == 0
+assert sp.simplify(V_mp_terms[3] - V_oct_text) == 0
+
+# Each multipole term is a harmonic polynomial (no source in the (x, y) plane).
+for n, term in V_mp_terms.items():
+    assert sp.simplify(sp.diff(term, x_, 2) + sp.diff(term, y_, 2)) == 0, n
+
+# The vector potential and the product (1 + hx) a_s.
+a_s_multipole = -as_multipole / (1 + h * x_)
+assert sp.simplify(-(1 + h * x_) * a_s_multipole - as_multipole) == 0
+
+# Hamiltonian with all multipoles, and the forces of the sextupole and the octupole.
+H_multipole = H_full - V_quad_text + V_mp
+dpx_text = (-(k2 * (x_**2 - y_**2) + 2 * k2_skew * x_ * y_) / 2
+            - (k3 * (x_**3 - 3 * x_ * y_**2) + k3_skew * (3 * x_**2 * y_ - y_**3)) / 6)
+dpy_text = ((2 * k2 * x_ * y_ - k2_skew * (x_**2 - y_**2)) / 2
+            + (k3 * (3 * x_**2 * y_ - y_**3) - k3_skew * (x_**3 - 3 * x_ * y_**2)) / 6)
+display(sp.Eq(sp.Symbol(r"\Delta p_x'"), dpx_text))
+display(sp.Eq(sp.Symbol(r"\Delta p_y'"), dpy_text))
+assert sp.simplify(-sp.diff(H_multipole, x_) - (-sp.diff(H_full, x_)) - dpx_text) == 0
+assert sp.simplify(-sp.diff(H_multipole, y_) - (-sp.diff(H_full, y_)) - dpy_text) == 0
+assert sp.simplify(sp.diff(H_multipole, px) - sp.diff(H_full, px)) == 0  # x', y', z' are unchanged
+assert sp.simplify(sp.diff(H_multipole, d) - sp.diff(H_full, d)) == 0
+
+# The linearized equations do not change: the Jacobian of the right-hand sides at the origin is the same.
+origin = {x_: 0, y_: 0, px: 0, py: 0, d: 0}
+rhs_mp = [sp.diff(H_multipole, px), -sp.diff(H_multipole, x_), sp.diff(H_multipole, py), -sp.diff(H_multipole, y_)]
+rhs_q = [sp.diff(H_full, px), -sp.diff(H_full, x_), sp.diff(H_full, py), -sp.diff(H_full, y_)]
+jac_mp = sp.Matrix(rhs_mp).jacobian([x_, px, y_, py]).subs(origin)
+jac_q = sp.Matrix(rhs_q).jacobian([x_, px, y_, py]).subs(origin)
+assert sp.simplify(jac_mp - jac_q) == sp.zeros(4, 4)
+
+# %% [markdown]
+# ## 13. Summary
 #
 # 1. Metric in Frenet-Serret coordinates: $d\ell^2 = (1+hx)^2 ds^2 + dx^2 + dy^2$.
 # 2. Hamiltonian with $s$ as the independent variable and the longitudinal pair $z = s - \beta_0 c\,t$,
@@ -1230,17 +1337,19 @@ assert sp.simplify(sp.series(sp.diff(D_ent, s), s, 0, 2).removeO() - h_pos * s) 
 # 3. Ideal dipole: $-(1+hx)\,a_s = h(x + \tfrac12 h x^2)$, so the bend adds the term $h x$ (cancelled by the
 #    $-(1+hx)$ term at equilibrium) and the $\tfrac12 h^2 x^2$ term, which produces the $h^2$ focusing.
 # 4. The Euler-Lagrange equations for $L_s$ reduce to the Lorentz force equation for $B_s = 0$.
-# 5. Gauge: $A_x = A_y = 0$ is available whenever $B_s = 0$, which holds for dipoles and quadrupoles. The residual
-#    freedom $\chi = \chi(s)$ only shifts $A_s$ and is fixed by convention.
-# 6. Linear EOM: $x'' + (h^2+k)x = h\delta$, $y'' - ky = 0$ and $z' = -hx + \delta/\gamma_0^2$ (no RF, so
+# 5. Gauge: $A_x = A_y = 0$ is available whenever $B_s = 0$, which holds for dipoles, quadrupoles, sextupoles, and
+#    octupoles. The residual freedom $\chi = \chi(s)$ only shifts $A_s$ and is fixed by convention.
+# 6. Multipole potentials: the normal and skew coefficients are $k_n$ and $\grave{k}_n$ ($k_1 = k$,
+#    $\grave{k}_1 = \grave{k}$, sextupole $n = 2$, octupole $n = 3$). They enter the Hamiltonian through
+#    Section 12 and leave the linear EOM unchanged.
+# 7. Linear EOM: $x'' + (h^2+k)x = h\delta$, $y'' - ky = 0$ and $z' = -hx + \delta/\gamma_0^2$ (no RF, so
 #    $\delta' = 0$).
 #
 # ## Open points
 #
 # - The RF cavity adds an electric potential, so $\delta$ is no longer constant. The Hamiltonian is ready for it,
 #   because $z$ and $\delta$ are canonical, but the RF term is not covered here.
-# - Quadrupole curvature corrections and sextupole/octupole terms are not included. They are needed for
-#   nonlinear dynamics (see the notebook on dynamic aperture).
+# - Curvature corrections to the quadrupole, sextupole, and octupole terms are not included.
 # - Nonplanar reference orbits (non-zero torsion) add a term to the frame. Not needed for SPring-8-II dipoles.
 # - Longitudinal conventions of this memo: $z = s - \beta_0 c\,t$, so $z > 0$ means ahead of the reference particle,
 #   and $\delta = (E - E_0)/(\beta_0 cP_0)$. The canonical transformation $(t, p_t/P_0) \to (z, \delta)$ is exact.

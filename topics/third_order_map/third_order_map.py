@@ -30,7 +30,7 @@
 # [2026-004, Sec. 7]: does the third-order part cancel the symplectic defect of the map truncated at second order?
 #
 # Scope:
-# - Same assumptions and conventions as [2026-004]: static magnetic fields only, $k_s = 0$, constant $h$ and $k$ in
+# - Same assumptions and conventions as [2026-004]: static magnetic fields only, $\grave{k} = 0$, constant $h$ and $k$ in
 #   each element, hard-edge model, sector dipole magnet with perpendicular end faces, canonical momenta normalized by
 #   $P_0$, and no quadrupole curvature corrections.
 # - Phase-space vector $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$.
@@ -503,7 +503,7 @@ for name in ("bend", "quad k>0", "quad k<0"):
     assert third_a < second_a
 
 # %%
-# Check 7: comparison with the exact EOM. The exact Hamiltonian of [2026-001, Sec. 10] with k_s = 0.
+# Check 7: comparison with the exact EOM. The exact Hamiltonian of [2026-001, Sec. 10] with the skew quadrupole coefficient set to zero.
 R_exact = sp.sqrt(1 + 2 * d + (1 - 1 / gamma0**2) * d**2 - px**2 - py**2)
 H_exact = -(1 + h * x_) * R_exact + d + h * (x_ + h * x_**2 / 2) + k_sym * (x_**2 - y_**2) / 2
 rhs_exact = hamilton_rhs(H_exact)

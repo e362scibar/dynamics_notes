@@ -51,8 +51,8 @@ focusing in $x$. The following assumptions hold throughout.}%
         \ja{各要素の中で $h$ と $k$ は一定とし，端部の漏れ磁場は無視する（ハードエッジモデル）。}
   \item \en{The sector dipole magnet has end faces perpendicular to the reference orbit, so it has no edge focusing.}%
         \ja{扇型偏向磁石の端面は基準軌道に垂直であり，エッジ集束はない。}
-  \item \en{There is no skew quadrupole component: $k_s = 0$.}%
-        \ja{スキュー四極成分はない（$k_s = 0$）。}
+  \item \en{There is no skew quadrupole component: $\grave{k} = 0$.}%
+        \ja{スキュー四極成分はない（$\grave{k} = 0$）。}
 \end{itemize}
 
 % Slides for this section.
@@ -60,16 +60,16 @@ focusing in $x$. The following assumptions hold throughout.}%
 \slidepoint{\en{Elements: drift space, sector dipole magnet, quadrupole magnet}%
             \ja{対象: ドリフトスペース，扇型偏向磁石，四極磁石}}
 \slidemath{\mathbf{u} = (x,\, p_x,\, y,\, p_y,\, z,\, \delta)^\mathsf{T}}
-\slidepoint{\en{Static field, constant h and k per element, hard edge, k_s = 0}%
-            \ja{静磁場，要素内で h，k 一定，ハードエッジ，k_s = 0}}
+\slidepoint{\en{Static field, constant h and k per element, hard edge, k̀ = 0}%
+            \ja{静磁場，要素内で h，k 一定，ハードエッジ，k̀ = 0}}
 \slidepoint{\en{Conventions of Memo 2026-001: z = s - beta0 c t, delta = (E-E0)/(beta0 c P0)}%
             \ja{メモ 2026-001 の規約: z = s - β0 c t，δ = (E-E0)/(β0 c P0)}}
 
 \section{\en{Transfer matrix}\ja{転送行列}}
 \label{sec:properties}
 
-\en{With $k_s = 0$ the linearized EOM of \cite[Sec.~11]{2026-001} are}%
-\ja{$k_s = 0$ のとき，\cite[第 11 節]{2026-001} の線形化された運動方程式は}
+\en{With $\grave{k} = 0$ the linearized EOM of \cite[Sec.~11]{2026-001} are}%
+\ja{$\grave{k} = 0$ のとき，\cite[第 11 節]{2026-001} の線形化された運動方程式は}
 \begin{equation}
   x'' + (h^2 + k)\,x = h\,\delta, \qquad y'' - k\,y = 0, \qquad
   z' = -h\,x + \frac{\delta}{\gamma_0^2}, \qquad \delta' = 0 .
@@ -161,10 +161,10 @@ $z$ は $x$ が求まった後に $-h\,x + \delta/\gamma_0^2$ を積分して得
 \section{\en{Symplectic property}\ja{シンプレクティック性}}
 \label{sec:symplectic}
 
-\en{Expand the exact Hamiltonian of \cite[Sec.~10]{2026-001} with $k_s = 0$ in the deviations
+\en{Expand the exact Hamiltonian of \cite[Sec.~10]{2026-001} with $\grave{k} = 0$ in the deviations
 $(x, p_x, y, p_y, \delta)$: $H = H_0 + H_1 + H_2 + \cdots$, where $H_n$ is homogeneous of degree $n$ in the deviations
 (the expansion is carried to third order in \cite[Sec.~2]{2026-003}). The first terms are}%
-\ja{\cite[第 10 節]{2026-001} の厳密なハミルトニアンで $k_s = 0$ とし，偏差 $(x, p_x, y, p_y, \delta)$ について展開する。
+\ja{\cite[第 10 節]{2026-001} の厳密なハミルトニアンで $\grave{k} = 0$ とし，偏差 $(x, p_x, y, p_y, \delta)$ について展開する。
 $H = H_0 + H_1 + H_2 + \cdots$ であり，$H_n$ は偏差について $n$ 次の斉次式である（3 次までの展開は
 \cite[第 2 節]{2026-003} で行っている）。最初の項は}
 \begin{equation}
