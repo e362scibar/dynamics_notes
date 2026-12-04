@@ -28,29 +28,32 @@
 \section{\en{Scope and conventions}\ja{対象と記号の規約}}
 
 \en{Memo~\cite{2026-003} expanded the canonical equations of motion (EOM) to second order. This memo goes one order
-further. The exact Hamiltonian of \cite[Sec.~10]{2026-001} is expanded to fourth order in the deviations
+further. The exact Hamiltonian of \cite[Sec.~12]{2026-001} is expanded to fourth order in the deviations
 $(x, p_x, y, p_y, \delta)$, so that the EOM derived from it are exact through third order. The question is whether
 the truncated EOM are still symplectic, that is, whether the flow they generate preserves the symplectic form.
 Third-order transfer maps are not covered here. Every result is verified with sympy in the companion notebook
 \texttt{third\_order\_eom.py}, and numerically against the exact EOM.}%
 \ja{メモ \cite{2026-003} では正準運動方程式を 2 次まで展開した。本メモでは 1 次先へ進む。
-\cite[第 10 節]{2026-001} の厳密なハミルトニアンを偏差 $(x, p_x, y, p_y, \delta)$ の 4 次まで展開すると，そこから得られる
+\cite[第 12 節]{2026-001} の厳密なハミルトニアンを偏差 $(x, p_x, y, p_y, \delta)$ の 4 次まで展開すると，そこから得られる
 運動方程式は 3 次まで厳密になる。問題は，打ち切った運動方程式がなおシンプレクティックか，すなわちそれが生成する
 流れがシンプレクティック形式を保つかどうかである。3 次の転送写像は本メモでは扱わない。すべての結果は，付随する
 ノートブック \texttt{third\_order\_eom.py} で sympy により検証し，さらに厳密な運動方程式に対して数値的にも
 確認している。}
 
-\en{The assumptions and conventions are those of \cite{2026-003}: static magnetic field only ($\delta' = 0$); dipole
-and quadrupole fields with $\grave{k} = 0$ and the gauge $A_x = A_y = 0$, without the sextupole and octupole of
-\cite{2026-003} ($k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$); $z = s - \beta_0 c\,t$ and
-$\delta = (E - E_0)/(\beta_0 cP_0)$; $h > 0$ when the center of curvature lies inside; $k > 0$ focuses in $x$.
-The potential terms of the dipole and quadrupole are exactly quadratic in $x$ and $y$
-\cite[Sec.~10]{2026-001}, so they give no fourth-order terms either.}%
-\ja{仮定と記号の規約は \cite{2026-003} と同じである。静磁場のみ（$\delta' = 0$），$\grave{k} = 0$ の偏向磁場と四極磁場
-（\cite{2026-003} の六極磁石と八極磁石は含めない: $k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$），
+\en{The assumptions and conventions are those of \cite{2026-003}: static magnetic field only ($\delta' = 0$); dipole,
+quadrupole (normal $k$ and skew $\grave{k}$), sextupole ($k_2$, $\grave{k}_2$), and octupole ($k_3$, $\grave{k}_3$)
+fields in the gauge $A_x = A_y = 0$; $z = s - \beta_0 c\,t$ and $\delta = (E - E_0)/(\beta_0 cP_0)$; $h > 0$ when the
+center of curvature lies inside; $k > 0$ focuses in $x$. The potential terms of the dipole and quadrupole are exactly
+quadratic in $x$ and $y$ \cite[Sec.~10]{2026-001}, so they give no fourth-order terms. The sextupole potential is cubic
+and belongs to $H_3$ \cite{2026-003}, and the octupole potential \cite[Sec.~12]{2026-001} is quartic and gives the
+fourth-order term $V_\mathrm{oct}$ of $H_4$.}%
+\ja{仮定と記号の規約は \cite{2026-003} と同じである。静磁場のみ（$\delta' = 0$），偏向磁場，四極磁場
+（ノーマル $k$ とスキュー $\grave{k}$），六極磁場（$k_2$，$\grave{k}_2$），八極磁場（$k_3$，$\grave{k}_3$），
 ゲージは $A_x = A_y = 0$，$z = s - \beta_0 c\,t$，$\delta = (E - E_0)/(\beta_0 cP_0)$，曲率中心が内側のとき $h > 0$，
 $k > 0$ は $x$ 方向に集束する。偏向磁場と四極磁場のポテンシャル項は $x$ と $y$ について厳密に 2 次式である
-\cite[第 10 節]{2026-001} ので，4 次の項も与えない。}
+\cite[第 10 節]{2026-001} ので，4 次の項を与えない。六極磁場のポテンシャルは 3 次式で $H_3$ に属し
+\cite{2026-003}，八極磁場のポテンシャル \cite[第 12 節]{2026-001} は 4 次式で，$H_4$ の 4 次の項
+$V_\mathrm{oct}$ を与える。}
 
 % Slides for this section.
 \slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
@@ -58,20 +61,30 @@ $k > 0$ は $x$ 方向に集束する。偏向磁場と四極磁場のポテン�
             \ja{4 次まで展開した H から 3 次まで厳密な運動方程式を得る}}
 \slidepoint{\en{Same assumptions and conventions as Memo 2026-003}%
             \ja{仮定と記号の規約はメモ 2026-003 と同じ}}
-\slidepoint{\en{Potential terms are quadratic: no fourth-order term}%
-            \ja{ポテンシャル項は 2 次式: 4 次の項はない}}
+\slidepoint{\en{Skew quadrupole in H_2, sextupole in H_3, octupole in H_4}%
+            \ja{スキュー四極は H_2，六極は H_3，八極は H_4 に入る}}
 
 \section{\en{Expansion of the Hamiltonian to fourth order}\ja{ハミルトニアンの 4 次までの展開}}
 \label{sec:expansion}
 
-\en{The exact Hamiltonian of \cite[Sec.~10]{2026-001} with $\grave{k} = 0$ is}%
-\ja{$\grave{k} = 0$ のときの \cite[第 10 節]{2026-001} の厳密なハミルトニアンは}
+\en{The exact Hamiltonian of \cite[Sec.~12]{2026-001} is}%
+\ja{\cite[第 12 節]{2026-001} の厳密なハミルトニアンは}
 \begin{equation}
   \begin{aligned}
-    H &= -(1+hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2), \\
-    R &= \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2} .
+    H &= -(1+hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy
+         + V_\mathrm{sext} + V_\mathrm{oct}, \\
+    R &= \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2} ,
   \end{aligned}
   \label{eq:H_exact}
+\end{equation}
+\en{with the sextupole and octupole potentials}%
+\ja{であり，六極磁場と八極磁場のポテンシャルは}
+\begin{equation}
+  \begin{aligned}
+    V_\mathrm{sext} &= \tfrac{1}{6}\Big[k_2\,(x^3 - 3xy^2) + \grave{k}_2\,(3x^2 y - y^3)\Big] , \\
+    V_\mathrm{oct} &= \tfrac{1}{24}\Big[k_3\,(x^4 - 6x^2 y^2 + y^4) + \grave{k}_3\,(4x^3 y - 4xy^3)\Big] .
+  \end{aligned}
+  \label{eq:V_multipole}
 \end{equation}
 \en{Scale every deviation by the bookkeeping parameter $\epsilon$ and expand. With $p_\perp^2 = p_x^2 + p_y^2$ and
 $1 - \beta_0^2 = 1/\gamma_0^2$, the square root through fourth order is}%
@@ -88,20 +101,23 @@ $1 - \beta_0^2 = 1/\gamma_0^2$, the square root through fourth order is}%
 \end{equation}
 \en{Substituting this into \eqref{eq:H_exact} gives $H = H_0 + H_1 + H_2 + H_3 + H_4 + \cdots$, where $H_n$ is
 homogeneous of degree $n$ in the deviations. $H_0 = -1$ is a constant and $H_1 = 0$. The quadratic and cubic parts
-$H_2$ and $H_3$ are those of \cite[Sec.~2]{2026-003}. The new quartic part is}%
+$H_2$ and $H_3$ are those of \cite[Sec.~2]{2026-003}, including the skew quadrupole and the sextupole. The new
+quartic part is}%
 \ja{となる。これを \eqref{eq:H_exact} に代入すると $H = H_0 + H_1 + H_2 + H_3 + H_4 + \cdots$ が得られる。ここで $H_n$ は
 偏差について $n$ 次の斉次式である。$H_0 = -1$ は定数，$H_1 = 0$ であり，2 次と 3 次の部分 $H_2$，$H_3$ は
-\cite[第 2 節]{2026-003} のものと同じである。新たに加わる 4 次の部分は}
+スキュー四極磁場と六極磁場を含めて \cite[第 2 節]{2026-003} のものと同じである。新たに加わる 4 次の部分は}
 \begin{equation}
   H_4 = \frac{1}{8}\Big(p_\perp^2 + \frac{\delta^2}{\gamma_0^2}\Big)
-        \Big(p_\perp^2 + \Big(4 + \frac{1}{\gamma_0^2}\Big)\delta^2 - 4\,hx\,\delta\Big) .
+        \Big(p_\perp^2 + \Big(4 + \frac{1}{\gamma_0^2}\Big)\delta^2 - 4\,hx\,\delta\Big) + V_\mathrm{oct} .
   \label{eq:H4}
 \end{equation}
 \en{The curvature $h$ enters only through $-4hx\delta$, which comes from the product of $hx$ in the factor $1 + hx$
-with the third-order part of $R$. There is no quartic term in $x$ and $y$ alone, because the potential terms in
-\eqref{eq:H_exact} are exactly quadratic.}%
+with the third-order part of $R$. The only quartic term in $x$ and $y$ alone is the octupole potential, because the
+other potential terms in \eqref{eq:H_exact} are at most cubic. The skew quadrupole term $\grave{k}\,xy$ is part of
+$H_2$ and the sextupole potential is part of $H_3$.}%
 \ja{曲率 $h$ は $-4hx\delta$ を通してのみ現れる。これは，因子 $1 + hx$ の $hx$ と $R$ の 3 次の部分との積から生じる。
-\eqref{eq:H_exact} のポテンシャル項は厳密に 2 次式なので，$x$ と $y$ だけの 4 次の項はない。}
+$x$ と $y$ だけの 4 次の項は八極磁場のポテンシャルだけである。\eqref{eq:H_exact} のほかのポテンシャル項は高々 3 次式だからである。
+スキュー四極項 $\grave{k}\,xy$ は $H_2$ に，六極磁場のポテンシャルは $H_3$ に含まれる。}
 
 % Slides for this section.
 \slidetitle{\en{Expansion of the square root to fourth order}\ja{平方根の 4 次までの展開}}
@@ -114,7 +130,8 @@ with the third-order part of $R$. There is no quartic term in $x$ and $y$ alone,
 \slidepoint{\en{H_2 and H_3 are the same as in Memo 2026-003}\ja{H_2 と H_3 はメモ 2026-003 と同じ}}
 \slidemath{H_4 = \frac{1}{8}\Big(p_\perp^2 + \frac{\delta^2}{\gamma_0^2}\Big)
            \Big(p_\perp^2 + \Big(4 + \frac{1}{\gamma_0^2}\Big)\delta^2 - 4\,hx\,\delta\Big)}
-\slidepoint{\en{No quartic term in x and y alone}\ja{x と y だけの 4 次の項はない}}
+\slidemath{\qquad + \tfrac{1}{24}\big[k_3\,(x^4 - 6x^2 y^2 + y^4) + \grave{k}_3\,(4x^3 y - 4xy^3)\big]}
+\slidepoint{\en{Only the octupole is quartic in x and y alone}\ja{x と y だけの 4 次の項は八極だけ}}
 
 \section{\en{Equations of motion through third order}\ja{3 次までの運動方程式}}
 \label{sec:eom3}
@@ -122,17 +139,18 @@ with the third-order part of $R$. There is no quartic term in $x$ and $y$ alone,
 \en{Hamilton's equations with $H_2 + H_3 + H_4$ give the EOM through third order. Write
 $\mathbf{u}' = \mathbf{f}_1 + \mathbf{f}_2 + \mathbf{f}_3$, where $\mathbf{f}_n$ comes from $H_{n+1}$ and is homogeneous
 of degree $n$. The parts $\mathbf{f}_1$ and $\mathbf{f}_2$ are the linear and second-order EOM of
-\cite[Sec.~3]{2026-003}. The third-order part is}%
+\cite[Sec.~3]{2026-003}, including the skew quadrupole and the sextupole. The third-order part is}%
 \ja{$H_2 + H_3 + H_4$ に対する正準方程式が，3 次までの運動方程式を与える。
 $\mathbf{u}' = \mathbf{f}_1 + \mathbf{f}_2 + \mathbf{f}_3$ と書く。ここで $\mathbf{f}_n$ は $H_{n+1}$ から得られる
-$n$ 次の斉次式である。$\mathbf{f}_1$ と $\mathbf{f}_2$ は \cite[第 3 節]{2026-003} の線形および 2 次の運動方程式であり，
+$n$ 次の斉次式である。$\mathbf{f}_1$ と $\mathbf{f}_2$ は \cite[第 3 節]{2026-003} の線形および 2 次の運動方程式で，スキュー四極磁場と六極磁場を含む。
 3 次の部分は}
 \begin{equation}
   \begin{aligned}
     x'_{(3)} &= p_x\Big[\frac{p_\perp^2}{2} + \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta^2 - hx\,\delta\Big] , \\
-    p'_{x(3)} &= \frac{h\,\delta}{2}\Big(p_\perp^2 + \frac{\delta^2}{\gamma_0^2}\Big) , \\
+    p'_{x(3)} &= \frac{h\,\delta}{2}\Big(p_\perp^2 + \frac{\delta^2}{\gamma_0^2}\Big)
+                 - \tfrac{1}{6}\big[k_3\,(x^3 - 3xy^2) + \grave{k}_3\,(3x^2 y - y^3)\big] , \\
     y'_{(3)} &= p_y\Big[\frac{p_\perp^2}{2} + \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta^2 - hx\,\delta\Big] , \\
-    p'_{y(3)} &= 0 , \\
+    p'_{y(3)} &= \tfrac{1}{6}\big[k_3\,(3x^2 y - y^3) - \grave{k}_3\,(x^3 - 3xy^2)\big] , \\
     z'_{(3)} &= \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta\,p_\perp^2
                + \Big(\frac{2}{\gamma_0^2} + \frac{1}{2\gamma_0^4}\Big)\delta^3
                - \frac{h\,x}{2}\Big(p_\perp^2 + \frac{3\delta^2}{\gamma_0^2}\Big) , \\
@@ -149,8 +167,10 @@ $n$ 次の斉次式である。$\mathbf{f}_1$ と $\mathbf{f}_2$ は \cite[第 3
         \ja{$x' = (1 + hx)\,p_x/R$，$y' = (1 + hx)\,p_y/R$ は厳密であり，$x'$ と $y'$ は $p_x$，$p_y$ に共通のスカラーを掛けた
         ものである。そのスカラーの 2 次の部分が 3 次の項を与え，$p_\perp^2/2$（$1/R$ の傾きによる展開），
         $(1 + 1/(2\gamma_0^2))\,\delta^2$，および $(1 + hx)(-\delta)$ からの交差項 $-hx\,\delta$ を含む。}
-  \item \en{$p_y' = k\,y$ is still exact: no third-order term appears in the vertical momentum or in $\delta$.}%
-        \ja{$p_y' = k\,y$ は依然として厳密であり，垂直方向の運動量と $\delta$ に 3 次の項はない。}
+  \item \en{$p_y'$ gets no third-order term from $R$, and $\delta' = 0$. The only third-order forces from the
+    potentials are those of the octupole, which are cubic in $x$ and $y$ and enter $p_x'$ and $p_y'$.}%
+        \ja{$p_y'$ には $R$ から 3 次の項は生じず，$\delta' = 0$ である。ポテンシャルから生じる 3 次の力は八極磁石のものだけで，
+        $x$ と $y$ の 3 次式として $p_x'$ と $p_y'$ に入る。}
   \item \en{$p_x'$ gains $h\,\delta\,(p_\perp^2 + \delta^2/\gamma_0^2)/2$, which couples the sagitta term of
     \cite[Sec.~3]{2026-003} to the energy deviation.}%
         \ja{$p_x'$ には $h\,\delta\,(p_\perp^2 + \delta^2/\gamma_0^2)/2$ が加わる。これは \cite[第 3 節]{2026-003} の矢高による項と
@@ -161,10 +181,12 @@ $n$ 次の斉次式である。$\mathbf{f}_1$ と $\mathbf{f}_2$ は \cite[第 3
 \slidetitle{\en{Third-order terms: x plane}\ja{3 次の項: x 面}}
 \slidemath{x'_{(3)} = p_x\Big[\frac{p_\perp^2}{2} + \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta^2 - hx\,\delta\Big]}
 \slidemath{p'_{x(3)} = \frac{h\,\delta}{2}\Big(p_\perp^2 + \frac{\delta^2}{\gamma_0^2}\Big)}
-\slidepoint{\en{y' has the same factor as x'; p_y' = k y stays exact}%
-            \ja{y' は x' と同じ因子をもつ。p_y' = k y は厳密のまま}}
+\slidemath{\qquad - \tfrac{1}{6}\big[k_3\,(x^3 - 3xy^2) + \grave{k}_3\,(3x^2 y - y^3)\big]}
+\slidepoint{\en{y' has the same factor as x'; p_y' gets only the octupole force}%
+            \ja{y' は x' と同じ因子をもつ。p_y' には八極の力だけが加わる}}
 
-\slidetitle{\en{Third-order terms: z}\ja{3 次の項: z}}
+\slidetitle{\en{Third-order terms: p_y and z}\ja{3 次の項: p_y と z}}
+\slidemath{p'_{y(3)} = \tfrac{1}{6}\big[k_3\,(3x^2 y - y^3) - \grave{k}_3\,(x^3 - 3xy^2)\big]}
 \slidemath{z'_{(3)} = \Big(1 + \frac{1}{2\gamma_0^2}\Big)\delta\,p_\perp^2
            + \Big(\frac{2}{\gamma_0^2} + \frac{1}{2\gamma_0^4}\Big)\delta^3}
 \slidemath{\qquad - \frac{h\,x}{2}\Big(p_\perp^2 + \frac{3\delta^2}{\gamma_0^2}\Big)}
@@ -251,41 +273,47 @@ is homogeneous of degree two.}%
         $\epsilon\,\mathbf{f}_1 + \epsilon^2\mathbf{f}_2 + \epsilon^3\mathbf{f}_3$ と一致し，\eqref{eq:hamiltonian_matrix} は
         $\mathbf{f}_1$，$\mathbf{f}_2$，$\mathbf{f}_3$ とその和について恒等的に成り立つ。}
   \item \en{Error scaling: the exact EOM and the EOM truncated at each order are integrated over a magnet with
-    $h = 0.2~\mathrm{m^{-1}}$, $k = 0.5~\mathrm{m^{-2}}$, $L = 1~\mathrm{m}$, and $\beta_0 = 0.9$ for the amplitude $a$ and
+    $h = 0.2~\mathrm{m^{-1}}$, $k = 0.5~\mathrm{m^{-2}}$, $\grave{k} = 0.3~\mathrm{m^{-2}}$,
+    $k_2 = 3~\mathrm{m^{-3}}$, $\grave{k}_2 = -2~\mathrm{m^{-3}}$, $k_3 = 40~\mathrm{m^{-4}}$,
+    $\grave{k}_3 = 25~\mathrm{m^{-4}}$, $L = 1~\mathrm{m}$, and $\beta_0 = 0.9$ for the amplitude $a$ and
     for $a/2$. The errors of the linear, second-order, and third-order EOM scale as $a^2$, $a^3$, and $a^4$; the
-    measured ratios between $a$ and $a/2$ are 3.99, 7.99, and 15.98, against the expected 4, 8, and 16.}%
+    measured ratios between $a$ and $a/2$ are 4.02, 8.00, and 15.97, against the expected 4, 8, and 16.}%
         \ja{誤差の振幅依存性: 厳密な運動方程式と，各次数で打ち切った運動方程式を，$h = 0.2~\mathrm{m^{-1}}$，
-        $k = 0.5~\mathrm{m^{-2}}$，$L = 1~\mathrm{m}$，$\beta_0 = 0.9$ の磁石について，振幅 $a$ と $a/2$ で積分する。
+        $k = 0.5~\mathrm{m^{-2}}$，$\grave{k} = 0.3~\mathrm{m^{-2}}$，$k_2 = 3~\mathrm{m^{-3}}$，
+        $\grave{k}_2 = -2~\mathrm{m^{-3}}$，$k_3 = 40~\mathrm{m^{-4}}$，$\grave{k}_3 = 25~\mathrm{m^{-4}}$，
+        $L = 1~\mathrm{m}$，$\beta_0 = 0.9$ の磁石について，振幅 $a$ と $a/2$ で積分する。
         線形，2 次，3 次の運動方程式の誤差はそれぞれ $a^2$，$a^3$，$a^4$ に比例する。$a$ と $a/2$ の誤差の比は
-        3.99，7.99，15.98 であり，期待値 4，8，16 に一致する。}
+        4.02，8.00，15.97 であり，期待値 4，8，16 に一致する。}
   \item \en{Numerical symplecticity: the variational equation $\mathbf{J}' = D\mathbf{f}\,\mathbf{J}$ is integrated together
     with the state, and the defect $\max\lvert\mathbf{J}^{\mathsf T}\mathbf{S}\mathbf{J} - \mathbf{S}\rvert$ is measured. It is
-    $4\times10^{-16}$ for both the third-order EOM and the exact EOM, at the level of the machine precision. For the
-    negative control it is $5\times10^{-7}$ at the amplitude $a$ and a quarter of that at $a/2$, a scaling of $a^2$.}%
+    $2\times10^{-14}$ for both the third-order EOM and the exact EOM, at the level of the integration error. For the
+    negative control it is $6\times10^{-5}$ at the amplitude $a$ and a quarter of that at $a/2$, a scaling of $a^2$.}%
         \ja{数値的なシンプレクティック性の確認: 変分方程式 $\mathbf{J}' = D\mathbf{f}\,\mathbf{J}$ を状態とともに積分し，
         欠陥 $\max\lvert\mathbf{J}^{\mathsf T}\mathbf{S}\mathbf{J} - \mathbf{S}\rvert$ を測る。3 次までの運動方程式でも
-        厳密な運動方程式でも $4\times10^{-16}$ であり，機械精度の水準である。否定的な対照では，振幅 $a$ で
-        $5\times10^{-7}$，$a/2$ ではその 4 分の 1 であり，$a^2$ に比例する。}
+        厳密な運動方程式でも $2\times10^{-14}$ であり，積分誤差の水準である。否定的な対照では，振幅 $a$ で
+        $6\times10^{-5}$，$a/2$ ではその 4 分の 1 であり，$a^2$ に比例する。}
 \end{enumerate}
 
 % Slides for this section.
 \slidetitle{\en{Checks}\ja{確認}}
 \slidepoint{\en{Series of the exact EOM agrees through epsilon^3}\ja{厳密な運動方程式の展開は ε^3 まで一致}}
-\slidepoint{\en{Error scaling a^2, a^3, a^4: ratios 3.99, 7.99, 15.98}%
-            \ja{誤差は a^2，a^3，a^4: 比は 3.99，7.99，15.98}}
-\slidepoint{\en{Symplectic defect 4e-16; the negative control gives 5e-7}%
-            \ja{シンプレクティック欠陥は 4e-16，対照は 5e-7}}
+\slidepoint{\en{Error scaling a^2, a^3, a^4: ratios 4.02, 8.00, 15.97}%
+            \ja{誤差は a^2，a^3，a^4: 比は 4.02，8.00，15.97}}
+\slidepoint{\en{Symplectic defect 2e-14; the negative control gives 6e-5}%
+            \ja{シンプレクティック欠陥は 2e-14，対照は 6e-5}}
 
 \section{\en{Summary and open points}\ja{まとめと未解決の点}}
 
 \begin{enumerate}
-  \item \en{$H = H_2 + H_3 + H_4 + \cdots$ with the new quartic part \eqref{eq:H4}.}%
-        \ja{$H = H_2 + H_3 + H_4 + \cdots$ であり，新たに加わる 4 次の部分は \eqref{eq:H4} である。}
+  \item \en{$H = H_2 + H_3 + H_4 + \cdots$ with the new quartic part \eqref{eq:H4}, which includes the octupole
+    potential $V_\mathrm{oct}$.}%
+        \ja{$H = H_2 + H_3 + H_4 + \cdots$ であり，新たに加わる 4 次の部分は \eqref{eq:H4} で，八極磁場のポテンシャル
+        $V_\mathrm{oct}$ を含む。}
   \item \en{The EOM through third order are \eqref{eq:eom3} together with the linear and second-order parts of
-    \cite{2026-003}. The third-order terms come only from the square root $R$ and the curvature factor $1 + hx$; the
-    dipole and quadrupole potentials add none.}%
+    \cite{2026-003}. The third-order terms come from the square root $R$, the curvature factor $1 + hx$, and the
+    octupole; the dipole, quadrupole, and sextupole potentials add none to $H_4$.}%
         \ja{3 次までの運動方程式は，\cite{2026-003} の線形部分と 2 次の部分に \eqref{eq:eom3} を加えたものである。
-        3 次の項は平方根 $R$ と曲率因子 $1 + hx$ だけから生じ，偏向磁場と四極磁場のポテンシャルは寄与しない。}
+        3 次の項は平方根 $R$，曲率因子 $1 + hx$，八極磁石から生じ，偏向磁場，四極磁場，六極磁場のポテンシャルは $H_4$ に寄与しない。}
   \item \en{The truncated EOM are symplectic exactly, order by order, because they are Hamilton's equations of the
     truncated polynomial $H_2 + H_3 + H_4$. This is confirmed symbolically and numerically, and the test fails for
     a right-hand side with one term dropped.}%
@@ -294,21 +322,22 @@ is homogeneous of degree two.}%
   \item \en{Open points, not covered here: the third-order transfer maps. The flow of the truncated EOM is
     symplectic, but a map truncated at third order in the Taylor sense is symplectic only up to higher-order terms;
     making it exactly symplectic needs a Lie-algebraic or generating-function representation. Also not covered:
-    quadrupole curvature corrections, sextupole and octupole terms, the skew quadrupole, and RF.}%
+    curvature corrections to the quadrupole, sextupole, and octupole terms, which are neglected in
+    \cite{2026-001}, and RF.}%
         \ja{本メモで扱わない点: 3 次の転送写像。打ち切った運動方程式の流れはシンプレクティックだが，テイラー展開の意味で
         3 次に打ち切った写像は高次の項を除いてしかシンプレクティックでない。厳密にシンプレクティックにするには，
-        リー代数的な表現か母関数による表現が必要である。また，四極磁石の曲率補正，六極磁石と八極磁石の項，
-        スキュー四極磁石と RF も扱わない。}
+        リー代数的な表現か母関数による表現が必要である。また，\cite{2026-001} で無視した四極磁石，六極磁石，八極磁石の項の曲率補正と
+        RF も扱わない。}
 \end{enumerate}
 
 % Slides for this section.
 \slidetitle{\en{Summary}\ja{まとめ}}
-\slidepoint{\en{New quartic Hamiltonian H_4; third-order terms come from R and 1 + hx only}%
-            \ja{新たな 4 次の H_4。3 次の項は R と 1 + hx だけから生じる}}
+\slidepoint{\en{New quartic Hamiltonian H_4; third-order terms come from R, 1 + hx, and the octupole}%
+            \ja{新たな 4 次の H_4。3 次の項は R，1 + hx，八極から生じる}}
 \slidepoint{\en{Truncated equations are exactly symplectic, order by order}%
             \ja{打ち切った運動方程式は次数ごとに厳密にシンプレクティック}}
-\slidepoint{\en{Not covered: third-order maps, sextupoles, RF}%
-            \ja{未対応: 3 次の写像，六極磁石，RF}}
+\slidepoint{\en{Not covered: third-order maps, RF}%
+            \ja{未対応: 3 次の写像，RF}}
 
 \printbibliography[title={\en{References}\ja{参考文献}}]
 

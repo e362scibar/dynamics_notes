@@ -30,7 +30,7 @@
 equations of motion (EOM) expanded to third order in \cite{2026-006}. The linear part is the transfer matrix of
 \cite{2026-002} and the second-order part is the map of \cite{2026-004}. The main question is the one left open in
 \cite[Sec.~7]{2026-004}: does the third-order part cancel the symplectic defect of the map truncated at second order?
-The assumptions and conventions are those of \cite{2026-004}: static magnetic field only, $\grave{k} = 0$, constant $h$ and
+The assumptions and conventions are those of \cite{2026-004}: static magnetic field only, $\grave{k} = 0$, no sextupole or octupole, constant $h$ and
 $k$ in each element, hard-edge model, a sector dipole magnet with perpendicular end faces, canonical momenta
 normalized by $P_0$, and no quadrupole curvature corrections. The phase-space vector is
 $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^{\mathsf T}$. Every result is verified with sympy in the companion notebook
@@ -38,7 +38,7 @@ $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^{\mathsf T}$. Every result is verified
 \ja{本メモでは，\cite{2026-006} で 3 次まで展開した運動方程式（EOM）から，\cite{2026-002} の三つの基本要素の
 3 次の転送写像（$U_{ijkl}$）を求める。線形部分は \cite{2026-002} の転送行列，2 次の部分は \cite{2026-004} の写像である。
 主な問いは \cite[第 7 節]{2026-004} に残された問い，すなわち 3 次の部分が 2 次で打ち切った写像のシンプレクティック
-欠陥を打ち消すかどうかである。仮定と記号の規約は \cite{2026-004} と同じである。静磁場のみ，$\grave{k} = 0$，各要素で
+欠陥を打ち消すかどうかである。仮定と記号の規約は \cite{2026-004} と同じである。静磁場のみ，$\grave{k} = 0$，六極磁石と八極磁石なし，各要素で
 $h$ と $k$ は一定，ハードエッジ模型，端面が垂直な扇型偏向磁石，$P_0$ で規格化した正準運動量，四極磁石の
 曲率補正なし。位相空間ベクトルは $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^{\mathsf T}$ である。すべての結果は，
 付随するノートブック \texttt{third\_order\_map.py} で sympy により検証し，さらに厳密な運動方程式に対して数値的にも

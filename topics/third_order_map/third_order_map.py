@@ -30,7 +30,7 @@
 # [2026-004, Sec. 7]: does the third-order part cancel the symplectic defect of the map truncated at second order?
 #
 # Scope:
-# - Same assumptions and conventions as [2026-004]: static magnetic fields only, $\grave{k} = 0$, constant $h$ and $k$ in
+# - Same assumptions and conventions as [2026-004]: static magnetic fields only, $\grave{k} = 0$, no sextupole or octupole, constant $h$ and $k$ in
 #   each element, hard-edge model, sector dipole magnet with perpendicular end faces, canonical momenta normalized by
 #   $P_0$, and no quadrupole curvature corrections.
 # - Phase-space vector $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$.

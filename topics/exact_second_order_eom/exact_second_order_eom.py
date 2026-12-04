@@ -33,7 +33,7 @@
 # solved by Jacobi elliptic functions.
 #
 # Scope: the assumptions and conventions of [2026-004], $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$, static
-# fields, $\grave{k} = 0$, hard-edge model. A bend has $h \ne 0$ and $k = 0$; a quadrupole has $h = 0$ and $k \ne 0$.
+# fields, $\grave{k} = 0$, no sextupole or octupole, hard-edge model. A bend has $h \ne 0$ and $k = 0$; a quadrupole has $h = 0$ and $k \ne 0$.
 # The combined-function magnet ($h \ne 0$ and $k \ne 0$) is not solved.
 
 # %%

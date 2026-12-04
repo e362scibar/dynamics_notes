@@ -26,7 +26,7 @@
 #
 # This memo derives the linear transfer matrix of three basic elements (drift space, sector dipole magnet, and
 # quadrupole magnet) from the linearized equations of motion (EOM) of the curvilinear-coordinate memo
-# [2026-001, Sec. 11]. The reference orbit is planar and there is no x-y coupling ($\grave{k} = 0$).
+# [2026-001, Sec. 11]. The reference orbit is planar and there is no x-y coupling ($\grave{k} = 0$), no sextupole, and no octupole.
 #
 # Scope:
 # - Static magnetic fields only (no RF), so $\delta' = 0$.
