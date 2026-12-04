@@ -60,13 +60,45 @@ the center of curvature lies inside; $k > 0$ focuses in $x$. The assumptions are
 \section{\en{Expansion of the Hamiltonian}\ja{ハミルトニアンの展開}}
 \label{sec:expansion}
 
-\en{The exact Hamiltonian of \cite[Sec.~10]{2026-001} with $k_s = 0$ is}%
-\ja{$k_s = 0$ のときの \cite[第 10 節]{2026-001} の厳密なハミルトニアンは}
+\en{The Hamiltonian of \cite[Sec.~10]{2026-001} contains the normalized vector potential $a_s = qA_s/P_0$.
+With $a_x = a_y = 0$ it is}%
+\ja{\cite[第 10 節]{2026-001} のハミルトニアンは，規格化したベクトルポテンシャル $a_s = qA_s/P_0$ を含む。
+$a_x = a_y = 0$ とすると}
 \begin{equation}
   \begin{aligned}
-    H &= -(1+hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2), \\
+    H &= -(1+hx)\,R - (1+hx)\,a_s + \delta , \\
     R &= \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2} .
   \end{aligned}
+  \label{eq:H_as}
+\end{equation}
+\en{For the dipole and quadrupole fields with $k_s = 0$ and $A_s = 0$ on the reference orbit, the potential is
+\cite[Sec.~7]{2026-001}}%
+\ja{$k_s = 0$ の偏向磁場と四極磁場で，基準軌道上で $A_s = 0$ とすると，ポテンシャルは \cite[第 7 節]{2026-001}}
+\begin{equation}
+  a_s = -\frac{h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2)}{1 + hx} .
+  \label{eq:as_exact}
+\end{equation}
+\en{Expanding $a_s$ in series in $x$ and $y$ gives, through third order,}%
+\ja{と書ける。$a_s$ を $x$ と $y$ について級数展開すると，3 次までで}
+\begin{equation}
+  a_s = -hx + \tfrac{1}{2}\big[h^2 x^2 - k\,(x^2 - y^2)\big]
+        - \tfrac{1}{2}\,h\big[h^2 x^3 - k\,x\,(x^2 - y^2)\big] + O(4) .
+  \label{eq:as_series}
+\end{equation}
+\en{The cubic term of $a_s$ is nonzero, but it is cancelled by the product with the factor $1 + hx$: the combination
+$(1+hx)\,a_s$ in \eqref{eq:H_as} is exactly quadratic in $x$ and $y$,}%
+\ja{$a_s$ には 0 でない 3 次の項があるが，因子 $1 + hx$ との積で打ち消される。\eqref{eq:H_as} の
+$(1+hx)\,a_s$ は $x$ と $y$ について厳密に 2 次式であり，}
+\begin{equation}
+  -(1+hx)\,a_s = h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) .
+  \label{eq:as_product}
+\end{equation}
+\en{Substituting \eqref{eq:as_product} into \eqref{eq:H_as} gives the exact Hamiltonian of
+\cite[Sec.~10]{2026-001} with $k_s = 0$,}%
+\ja{\eqref{eq:as_product} を \eqref{eq:H_as} に代入すると，$k_s = 0$ のときの \cite[第 10 節]{2026-001} の
+厳密なハミルトニアンが得られる。}
+\begin{equation}
+  H = -(1+hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) .
   \label{eq:H_exact}
 \end{equation}
 \en{Scale every deviation, $(x, p_x, y, p_y, \delta) \to \epsilon\,(x, p_x, y, p_y, \delta)$, and expand in the
@@ -100,6 +132,13 @@ $1 + hx$ with the second-order part of $R$, and from the third-order part of $R$
 3 次の項は，曲率因子 $1 + hx$ と $R$ の 2 次の部分との積，および $R$ の 3 次の部分だけから生じる。}
 
 % Slides for this section.
+\slidetitle{\en{Vector potential in the Hamiltonian}\ja{ハミルトニアンのベクトルポテンシャル}}
+\slidemath{H = -(1+hx)\,R - (1+hx)\,a_s + \delta}
+\slidemath{a_s = -hx + \tfrac{1}{2}\big[h^2 x^2 - k\,(x^2 - y^2)\big]}
+\slidemath{\qquad - \tfrac{1}{2}\,h\big[h^2 x^3 - k\,x\,(x^2 - y^2)\big] + O(4)}
+\slidepoint{\en{(1+hx) a_s is exactly quadratic: the cubic term of a_s cancels}%
+            \ja{(1+hx) a_s は厳密に 2 次式: a_s の 3 次の項は打ち消される}}
+
 \slidetitle{\en{Expansion of the square root}\ja{平方根の展開}}
 \slidemath{R = \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2}}
 \slidemath{R = 1 + \delta - \frac{p_x^2 + p_y^2}{2} - \frac{\delta^2}{2\gamma_0^2}}

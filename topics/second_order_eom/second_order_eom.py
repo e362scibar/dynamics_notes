@@ -6,7 +6,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.3
+#       jupytext_version: 1.19.6
 #   kernelspec:
 #     display_name: dynamics_notes
 #     language: python
@@ -65,13 +65,65 @@ RATIO_TOLERANCE = 0.15  # relative tolerance on the expected error ratios 4 and 
 # %% [markdown]
 # ## 2. Expansion of the Hamiltonian
 #
-# The exact Hamiltonian of [2026-001, Sec. 10] with $k_s = 0$ is
+# The Hamiltonian of [2026-001, Sec. 10] contains the normalized vector potential $a_s = qA_s/P_0$. With
+# $a_x = a_y = 0$ it is
+#
+# $$
+# H = -(1 + hx)\,R - (1 + hx)\,a_s + \delta, \qquad R = \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2}.
+# $$
+#
+# For the dipole and quadrupole fields with $k_s = 0$ and $A_s = 0$ on the reference orbit, the potential is
+# [2026-001, Sec. 7]
+#
+# $$
+# a_s = -\frac{h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2)}{1 + hx}.
+# $$
+#
+# Expanding $a_s$ in series in $x$ and $y$ gives, through third order,
+#
+# $$
+# a_s = -hx + \tfrac{1}{2}\big[h^2 x^2 - k\,(x^2 - y^2)\big]
+#       - \tfrac{1}{2}\,h\big[h^2 x^3 - k\,x\,(x^2 - y^2)\big] + O(4).
+# $$
+#
+# The cubic term of $a_s$ is nonzero, but it is cancelled by the product with the factor $1 + hx$:
+#
+# $$
+# -(1 + hx)\,a_s = h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2).
+# $$
+#
+# Substituting this into the Hamiltonian gives the exact Hamiltonian of [2026-001, Sec. 10] with $k_s = 0$,
 #
 # $$
 # H = -(1 + hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2),
 # \qquad R = \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2}.
 # $$
 #
+
+# %%
+R_exact = sp.sqrt(1 + 2 * d + (1 - 1 / gamma0**2) * d**2 - px**2 - py**2)
+a_s_exact = -(h * (x_ + h * x_**2 / 2) + k * (x_**2 - y_**2) / 2) / (1 + h * x_)
+H_as = -(1 + h * x_) * R_exact - (1 + h * x_) * a_s_exact + d
+display(sp.Eq(sp.Symbol("a_s"), a_s_exact))
+
+scale = {x_: eps * x_, px: eps * px, y_: eps * y_, py: eps * py, d: eps * d}
+ORDER = 4  # keep terms up to epsilon^3
+a_s_series = sp.expand(sp.series(a_s_exact.subs(scale), eps, 0, ORDER).removeO())
+a_s_text = (-h * x_ + (h**2 * x_**2 - k * (x_**2 - y_**2)) / 2
+            - h * (h**2 * x_**3 - k * x_ * (x_**2 - y_**2)) / 2)
+display(sp.Eq(sp.Symbol("a_s"), a_s_text + sp.Symbol("O(4)")))
+assert sp.simplify(a_s_series - sp.expand(a_s_text.subs(scale))) == 0
+
+# The product (1 + hx) a_s is exactly quadratic, so the cubic term of a_s cancels.
+as_product = sp.simplify(-(1 + h * x_) * a_s_exact)
+as_product_text = h * (x_ + h * x_**2 / 2) + k * (x_**2 - y_**2) / 2
+display(sp.Eq(-(1 + h * sp.Symbol("x")) * sp.Symbol("a_s"), as_product_text))
+assert sp.simplify(as_product - as_product_text) == 0
+
+H_full = -(1 + h * x_) * R_exact + d + as_product_text
+assert sp.simplify(H_as - H_full) == 0
+
+# %% [markdown]
 # Scale every deviation $(x, p_x, y, p_y, \delta) \to \epsilon\,(x, p_x, y, p_y, \delta)$ and expand in $\epsilon$.
 # With $1 - \beta_0^2 = 1/\gamma_0^2$ the square root is, through third order,
 #
@@ -81,11 +133,6 @@ RATIO_TOLERANCE = 0.15  # relative tolerance on the expected error ratios 4 and 
 # $$
 
 # %%
-R_exact = sp.sqrt(1 + 2 * d + (1 - 1 / gamma0**2) * d**2 - px**2 - py**2)
-H_full = (-(1 + h * x_) * R_exact + d + h * (x_ + h * x_**2 / 2) + k * (x_**2 - y_**2) / 2)
-
-scale = {x_: eps * x_, px: eps * px, y_: eps * y_, py: eps * py, d: eps * d}
-ORDER = 4  # keep terms up to epsilon^3
 R_series = sp.expand(sp.series(R_exact.subs(scale), eps, 0, ORDER).removeO())
 
 p_sq = px**2 + py**2
