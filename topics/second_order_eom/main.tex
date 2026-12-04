@@ -71,6 +71,21 @@ $a_x = a_y = 0$ とすると}
   \end{aligned}
   \label{eq:H_as}
 \end{equation}
+\en{For a general $a_s(x, y; s)$, the Taylor expansion about the reference orbit $x = y = 0$ through third order is,
+with all derivatives evaluated at $x = y = 0$,}%
+\ja{一般の $a_s(x, y; s)$ については，基準軌道 $x = y = 0$ のまわりの 3 次までのテイラー展開は，すべての偏微分を
+$x = y = 0$ で評価して}
+\begin{equation}
+  \begin{aligned}
+    a_s &= \sum_{m + n \le 3} \frac{1}{m!\,n!}\,\big(\partial_x^m \partial_y^n a_s\big)_0\,x^m y^n + O(4) \\
+        &= (a_s)_0 + (\partial_x a_s)_0\,x + (\partial_y a_s)_0\,y \\
+        &\quad + \tfrac{1}{2}\Big[(\partial_x^2 a_s)_0\,x^2 + 2\,(\partial_x\partial_y a_s)_0\,xy
+                 + (\partial_y^2 a_s)_0\,y^2\Big] \\
+        &\quad + \tfrac{1}{6}\Big[(\partial_x^3 a_s)_0\,x^3 + 3\,(\partial_x^2\partial_y a_s)_0\,x^2 y \\
+        &\qquad\quad + 3\,(\partial_x\partial_y^2 a_s)_0\,x y^2 + (\partial_y^3 a_s)_0\,y^3\Big] + O(4) .
+  \end{aligned}
+  \label{eq:as_taylor}
+\end{equation}
 \en{For the dipole and quadrupole fields with $k_s = 0$ and $A_s = 0$ on the reference orbit, the potential is
 \cite[Sec.~7]{2026-001}}%
 \ja{$k_s = 0$ の偏向磁場と四極磁場で，基準軌道上で $A_s = 0$ とすると，ポテンシャルは \cite[第 7 節]{2026-001}}
@@ -78,8 +93,16 @@ $a_x = a_y = 0$ とすると}
   a_s = -\frac{h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2)}{1 + hx} .
   \label{eq:as_exact}
 \end{equation}
-\en{Expanding $a_s$ in series in $x$ and $y$ gives, through third order,}%
-\ja{と書ける。$a_s$ を $x$ と $y$ について級数展開すると，3 次までで}
+\en{Its derivatives at $x = y = 0$ are $(a_s)_0 = 0$, $(\partial_x a_s)_0 = -h$, $(\partial_y a_s)_0 = 0$,
+$(\partial_x^2 a_s)_0 = h^2 - k$, $(\partial_x\partial_y a_s)_0 = 0$, $(\partial_y^2 a_s)_0 = k$,
+$(\partial_x^3 a_s)_0 = -3h\,(h^2 - k)$, $(\partial_x\partial_y^2 a_s)_0 = -hk$, and
+$(\partial_x^2\partial_y a_s)_0 = (\partial_y^3 a_s)_0 = 0$. Substituting them into \eqref{eq:as_taylor} gives,
+through third order,}%
+\ja{と書ける。$x = y = 0$ での偏微分は $(a_s)_0 = 0$，$(\partial_x a_s)_0 = -h$，$(\partial_y a_s)_0 = 0$，
+$(\partial_x^2 a_s)_0 = h^2 - k$，$(\partial_x\partial_y a_s)_0 = 0$，$(\partial_y^2 a_s)_0 = k$，
+$(\partial_x^3 a_s)_0 = -3h\,(h^2 - k)$，$(\partial_x\partial_y^2 a_s)_0 = -hk$，
+$(\partial_x^2\partial_y a_s)_0 = (\partial_y^3 a_s)_0 = 0$ である。これらを \eqref{eq:as_taylor} に代入すると，
+3 次までで}
 \begin{equation}
   a_s = -hx + \tfrac{1}{2}\big[h^2 x^2 - k\,(x^2 - y^2)\big]
         - \tfrac{1}{2}\,h\big[h^2 x^3 - k\,x\,(x^2 - y^2)\big] + O(4) .
@@ -132,6 +155,11 @@ $1 + hx$ with the second-order part of $R$, and from the third-order part of $R$
 3 次の項は，曲率因子 $1 + hx$ と $R$ の 2 次の部分との積，および $R$ の 3 次の部分だけから生じる。}
 
 % Slides for this section.
+\slidetitle{\en{Taylor expansion of the vector potential}\ja{ベクトルポテンシャルのテイラー展開}}
+\slidemath{a_s = \sum_{m + n \le 3} \frac{1}{m!\,n!}\,\big(\partial_x^m \partial_y^n a_s\big)_0\,x^m y^n + O(4)}
+\slidepoint{\en{Derivatives at x = y = 0; for the dipole and quadrupole: -h, h^2 - k, k, ...}%
+            \ja{x = y = 0 での偏微分。偏向磁石と四極磁石では -h, h^2 - k, k, ...}}
+
 \slidetitle{\en{Vector potential in the Hamiltonian}\ja{ハミルトニアンのベクトルポテンシャル}}
 \slidemath{H = -(1+hx)\,R - (1+hx)\,a_s + \delta}
 \slidemath{a_s = -hx + \tfrac{1}{2}\big[h^2 x^2 - k\,(x^2 - y^2)\big]}
