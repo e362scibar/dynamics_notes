@@ -29,8 +29,8 @@
 # transfer matrix of [2026-002].
 #
 # Scope:
-# - Static magnetic fields only, $\grave{k} = 0$, constant $h$ and $k$ in each element, hard-edge model, and a sector dipole
-#   magnet with perpendicular end faces (no edge focusing).
+# - Static magnetic fields only, $\grave{k} = 0$, no sextupole or octupole ($k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$), constant $h$ and $k$ in each
+#   element, hard-edge model, and a sector dipole magnet with perpendicular end faces (no edge focusing).
 # - Phase-space vector $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$ with the conventions of [2026-001]. The
 #   momenta are the canonical ones, normalized by $P_0$. They are not the slopes $x'$ and $y'$.
 # - The quadrupole curvature corrections neglected in [2026-001] are not included.

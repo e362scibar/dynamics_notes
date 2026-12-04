@@ -31,10 +31,15 @@
 #
 # Scope:
 # - Static magnetic fields only (no RF), so $\delta' = 0$.
-# - Dipole and quadrupole fields with $\grave{k} = 0$ and gauge $A_x = A_y = 0$. Their potential terms are exactly
-#   quadratic in $x$ and $y$ [2026-001, Sec. 10], so they give no third-order terms.
+# - Dipole, quadrupole ($\grave{k} = 0$), sextupole, and octupole fields in the gauge $A_x = A_y = 0$, with the
+#   multipole potentials of [2026-001, Sec. 12]. The dipole and quadrupole potential terms are exactly quadratic in
+#   $x$ and $y$ [2026-001, Sec. 10], so they give no third-order terms. The sextupole potential is cubic and gives the
+#   third-order term of the Hamiltonian. The octupole potential is quartic, so it belongs to the fourth-order
+#   Hamiltonian and does not change the EOM through second order.
 # - Conventions of [2026-001]: $z = s - \beta_0 c\,t$, $\delta = (E - E_0)/(\beta_0 c P_0)$, $h > 0$ when the
 #   center of curvature lies inside, $k > 0$ focuses in $x$.
+#
+# The sextupole coefficients are $k_2$ and $\grave{k}_2$, and the octupole coefficients are $k_3$ and $\grave{k}_3$.
 #
 # Every result is verified with sympy and numerically against the exact EOM.
 
@@ -46,6 +51,9 @@ from scipy.integrate import solve_ivp
 
 h = sp.Symbol("h", real=True)
 k = sp.Symbol("k", real=True)
+k2, k3 = sp.symbols("k_2 k_3", real=True)
+k2_skew = sp.Symbol(r"\grave{k}_2", real=True)
+k3_skew = sp.Symbol(r"\grave{k}_3", real=True)
 gamma0 = sp.Symbol("gamma_0", positive=True)
 eps = sp.Symbol("epsilon", positive=True)  # bookkeeping parameter: the order of a term is its power of epsilon
 x_, px, y_, py, z_s, d = sp.symbols("x p_x y p_y z delta", real=True)
@@ -56,6 +64,8 @@ state_names = ["x", "p_x", "y", "p_y", "z", r"\delta"]
 BETA0_NUM = 0.9
 GAMMA0_NUM = float(1.0 / np.sqrt(1.0 - BETA0_NUM**2))
 H_NUM, K_NUM, LENGTH_NUM = 0.2, 0.5, 1.0
+K2_NUM, K2_SKEW_NUM = 3.0, -2.0  # sextupole strengths [m^-3]
+K3_NUM, K3_SKEW_NUM = 40.0, 25.0  # octupole strengths [m^-4]
 AMPLITUDE = 2.0e-3
 ENTRANCE_DIRECTION = np.array([1.0, -0.7, 0.5, 0.3, 0.2, 0.8])  # generic direction of the entrance vector
 ODE_RTOL = 1.0e-12
@@ -107,10 +117,19 @@ RATIO_TOLERANCE = 0.15  # relative tolerance on the expected error ratios 4 and 
 # -(1 + hx)\,a_s = h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2).
 # $$
 #
-# Substituting this into the Hamiltonian gives the exact Hamiltonian of [2026-001, Sec. 10] with $\grave{k} = 0$,
+# The sextupole and the octupole add the polynomial terms of [2026-001, Sec. 12], of degree 3 and 4 in $x$ and $y$:
 #
 # $$
-# H = -(1 + hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2),
+# V_\mathrm{sext} = \tfrac{1}{6}\Big[k_2\,(x^3 - 3xy^2) + \grave{k}_2\,(3x^2 y - y^3)\Big], \qquad
+# V_\mathrm{oct} = \tfrac{1}{24}\Big[k_3\,(x^4 - 6x^2 y^2 + y^4) + \grave{k}_3\,(4x^3 y - 4xy^3)\Big].
+# $$
+#
+# Substituting the potentials into the Hamiltonian gives the exact Hamiltonian of [2026-001, Sec. 12] with
+# $\grave{k} = 0$,
+#
+# $$
+# H = -(1 + hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2)
+#     + V_\mathrm{sext} + V_\mathrm{oct},
 # \qquad R = \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2}.
 # $$
 #
@@ -152,7 +171,18 @@ as_product_text = h * (x_ + h * x_**2 / 2) + k * (x_**2 - y_**2) / 2
 display(sp.Eq(-(1 + h * sp.Symbol("x")) * sp.Symbol("a_s"), as_product_text))
 assert sp.simplify(as_product - as_product_text) == 0
 
-H_full = -(1 + h * x_) * R_exact + d + as_product_text
+# Sextupole and octupole potentials of [2026-001, Sec. 12].
+V_sext = (k2 * (x_**3 - 3 * x_ * y_**2) + k2_skew * (3 * x_**2 * y_ - y_**3)) / 6
+V_oct = (k3 * (x_**4 - 6 * x_**2 * y_**2 + y_**4) + k3_skew * (4 * x_**3 * y_ - 4 * x_ * y_**3)) / 24
+display(sp.Eq(sp.Symbol(r"V_{sext}"), V_sext))
+display(sp.Eq(sp.Symbol(r"V_{oct}"), V_oct))
+assert sp.Poly(V_sext, x_, y_).total_degree() == 3
+assert sp.Poly(V_oct, x_, y_).total_degree() == 4
+
+as_multipole = as_product_text + V_sext + V_oct
+a_s_multipole = -as_multipole / (1 + h * x_)
+H_as = -(1 + h * x_) * R_exact - (1 + h * x_) * a_s_multipole + d
+H_full = -(1 + h * x_) * R_exact + d + as_multipole
 assert sp.simplify(H_as - H_full) == 0
 
 # %% [markdown]
@@ -184,11 +214,12 @@ assert sp.simplify(R_series - sp.expand(R_text)) == 0
 # $$
 #
 # $$
-# H_3 = (hx - \delta)\,\frac{p_x^2 + p_y^2}{2} + (hx - \delta)\,\frac{\delta^2}{2\gamma_0^2}.
+# H_3 = (hx - \delta)\,\frac{p_x^2 + p_y^2}{2} + (hx - \delta)\,\frac{\delta^2}{2\gamma_0^2}
+#       + V_\mathrm{sext}.
 # $$
 #
-# There is no cubic term in $x$ and $y$ alone, because the dipole and quadrupole potential terms are exactly
-# quadratic.
+# The only cubic term in $x$ and $y$ alone is the sextupole potential, because the dipole and quadrupole potential
+# terms are exactly quadratic. The octupole potential is quartic, so it belongs to $H_4$ and does not enter $H_3$.
 
 # %%
 H_series = sp.expand(sp.series(H_full.subs(scale), eps, 0, ORDER).removeO())
@@ -197,27 +228,30 @@ assert H0 == -1
 assert H1 == 0
 
 H2_text = (p_sq / 2 + (h**2 + k) * x_**2 / 2 - k * y_**2 / 2 - h * x_ * d + d**2 / (2 * gamma0**2))
-H3_text = (h * x_ - d) * p_sq / 2 + (h * x_ - d) * d**2 / (2 * gamma0**2)
+H3_text = (h * x_ - d) * p_sq / 2 + (h * x_ - d) * d**2 / (2 * gamma0**2) + V_sext
 display(sp.Eq(sp.Symbol("H_2"), H2_text))
 display(sp.Eq(sp.Symbol("H_3"), H3_text))
 assert sp.simplify(H2 - H2_text) == 0
 assert sp.simplify(H3 - H3_text) == 0
 
-# No cubic term in x and y alone.
-assert sp.simplify(H3_text.subs({px: 0, py: 0, d: 0})) == 0
+# The only cubic term in x and y alone is the sextupole potential. The octupole potential is of fourth order.
+assert sp.simplify(H3_text.subs({px: 0, py: 0, d: 0}) - V_sext) == 0
+assert sp.simplify(H_series.coeff(eps, 3).subs({px: 0, py: 0, d: 0}) - V_sext) == 0
 
 # %% [markdown]
 # ## 3. Equations of motion through second order
 #
 # Hamilton's equations with $H_2 + H_3$ give the EOM through second order. The $H_2$ part is the linear EOM of
-# [2026-001, Sec. 11] with $\grave{k} = 0$, and the $H_3$ part is the second-order correction:
+# [2026-001, Sec. 11] with $\grave{k} = 0$, and the $H_3$ part is the second-order correction, which now includes the
+# sextupole kicks:
 #
 # $$
 # \begin{aligned}
 # x' &= p_x + (hx - \delta)\,p_x, \\
-# p_x' &= -(h^2 + k)\,x + h\,\delta - \frac{h\,(p_x^2 + p_y^2)}{2} - \frac{h\,\delta^2}{2\gamma_0^2}, \\
+# p_x' &= -(h^2 + k)\,x + h\,\delta - \frac{h\,(p_x^2 + p_y^2)}{2} - \frac{h\,\delta^2}{2\gamma_0^2}
+#         - \tfrac{1}{2}\big[k_2\,(x^2 - y^2) + 2\grave{k}_2\,xy\big], \\
 # y' &= p_y + (hx - \delta)\,p_y, \\
-# p_y' &= k\,y, \\
+# p_y' &= k\,y + \tfrac{1}{2}\big[2k_2\,xy - \grave{k}_2\,(x^2 - y^2)\big], \\
 # z' &= -h\,x + \frac{\delta}{\gamma_0^2} - \frac{p_x^2 + p_y^2}{2} + \frac{2hx\,\delta - 3\delta^2}{2\gamma_0^2}, \\
 # \delta' &= 0 .
 # \end{aligned}
@@ -234,9 +268,10 @@ eom_lin = hamilton_rhs(H2)
 eom_quad = hamilton_rhs(H3)
 eom_text = [
     px + (h * x_ - d) * px,
-    -(h**2 + k) * x_ + h * d - h * p_sq / 2 - h * d**2 / (2 * gamma0**2),
+    -(h**2 + k) * x_ + h * d - h * p_sq / 2 - h * d**2 / (2 * gamma0**2)
+    - (k2 * (x_**2 - y_**2) + 2 * k2_skew * x_ * y_) / 2,
     py + (h * x_ - d) * py,
-    k * y_,
+    k * y_ + (2 * k2 * x_ * y_ - k2_skew * (x_**2 - y_**2)) / 2,
     -h * x_ + d / gamma0**2 - p_sq / 2 + (2 * h * x_ * d - 3 * d**2) / (2 * gamma0**2),
     sp.Integer(0),
 ]
@@ -265,7 +300,10 @@ assert sp.simplify(A_lin - A_expected) == sp.zeros(6, 6)
 #   orbit: a particle with a transverse slope covers a longer arc in the bend.
 # - $z'$ contains $-p_\perp^2/2$, the path-length increase caused by the betatron slope, and the terms with
 #   $1/\gamma_0^2$ that describe the speed difference.
-# - $p_y' = ky$ has no second-order term, and $\delta' = 0$.
+# - The sextupole adds the second-order terms $-\tfrac12[k_2(x^2 - y^2) + 2\grave{k}_2 xy]$ to $p_x'$ and
+#   $\tfrac12[2k_2 xy - \grave{k}_2(x^2 - y^2)]$ to $p_y'$. Otherwise $p_y' = ky$ has no second-order term, and
+#   $\delta' = 0$.
+# - The octupole forces are cubic in $x$ and $y$, so they do not appear through second order.
 
 # %% [markdown]
 # ## 4. Checks
@@ -273,7 +311,8 @@ assert sp.simplify(A_lin - A_expected) == sp.zeros(6, 6)
 # 1. Exact EOM versus expansion: the series of the exact right-hand sides in $\epsilon$ agrees with
 #    $\epsilon\,(\text{linear}) + \epsilon^2\,(\text{second order})$ through $\epsilon^2$.
 # 2. Numerical scaling. Integrate the exact EOM and the truncated EOM for the amplitude $a$ and for $a/2$ over a
-#    magnet with $h = 0.2$, $k = 0.5$, $L = 1$. The error of the linear EOM must scale as $a^2$ (ratio 4 between
+#    magnet with $h = 0.2$, $k = 0.5$, $k_2 = 3$, $\grave{k}_2 = -2$, $k_3 = 40$, $\grave{k}_3 = 25$, $L = 1$. The exact
+#    EOM include the octupole. The error of the linear EOM must scale as $a^2$ (ratio 4 between
 #    $a$ and $a/2$), and the error of the second-order EOM as $a^3$ (ratio 8).
 
 # %%
@@ -284,7 +323,7 @@ for name, exact, lin, quad in zip(state_names, rhs_exact, eom_lin, eom_quad):
 display(sp.Eq(sp.Symbol(r"u'_{exact}"), sp.Symbol(r"\epsilon\,u'_{(1)} + \epsilon^2 u'_{(2)} + O(\epsilon^3)")))
 
 # %%
-args = [*state, h, k, gamma0]
+args = [*state, h, k, gamma0, k2, k2_skew, k3, k3_skew]
 rhs_exact_func = sp.lambdify(args, rhs_exact, "numpy")
 rhs_lin_func = sp.lambdify(args, [e for e in eom_lin], "numpy")
 rhs_second_func = sp.lambdify(args, [lin + quad for lin, quad in zip(eom_lin, eom_quad)], "numpy")
@@ -295,7 +334,7 @@ def integrate(rhs_func, amplitude: float) -> np.ndarray:
     u_start = amplitude * ENTRANCE_DIRECTION
 
     def rhs(_s: float, u: np.ndarray) -> list:
-        return rhs_func(*u, H_NUM, K_NUM, GAMMA0_NUM)
+        return rhs_func(*u, H_NUM, K_NUM, GAMMA0_NUM, K2_NUM, K2_SKEW_NUM, K3_NUM, K3_SKEW_NUM)
 
     sol = solve_ivp(rhs, (0.0, LENGTH_NUM), u_start, rtol=ODE_RTOL, atol=ODE_ATOL, method="DOP853")
     return sol.y[:, -1]
@@ -323,16 +362,17 @@ assert second_a < lin_a
 # ## 5. Summary and open points
 #
 # 1. $H = H_2 + H_3 + \dots$ with $H_2$ the quadratic Hamiltonian of the linear EOM and
-#    $H_3 = (hx - \delta)\,\big[(p_x^2 + p_y^2)/2 + \delta^2/(2\gamma_0^2)\big]$.
-# 2. The EOM through second order are listed in Section 3. The second-order terms come only from the square root
-#    $R$ and the curvature factor $1 + hx$. The dipole and quadrupole potentials add none.
+#    $H_3 = (hx - \delta)\,\big[(p_x^2 + p_y^2)/2 + \delta^2/(2\gamma_0^2)\big] + V_\mathrm{sext}$.
+# 2. The EOM through second order are listed in Section 3. The second-order terms come from the square root $R$, the
+#    curvature factor $1 + hx$, and the sextupole. The dipole and quadrupole potentials add none, and the octupole
+#    enters only from third order.
 # 3. The checks confirm the expansion symbolically and by the error scaling $a^2 \to a^3$.
 #
 # Open points (not covered here):
 #
 # - Second-order transfer maps (the tensor $T_{ijk}$) of the drift space, the sector dipole magnet, and the
 #   quadrupole magnet from these EOM, and the chromaticity that follows.
-# - Quadrupole curvature corrections, which are neglected in [2026-001], and sextupole and octupole terms.
+# - Curvature corrections to the quadrupole, sextupole, and octupole terms, which are neglected in [2026-001].
 # - Skew quadrupole ($\grave{k} \neq 0$) and RF.
 
 # %% [markdown]

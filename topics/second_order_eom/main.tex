@@ -43,10 +43,18 @@ the center of curvature lies inside; $k > 0$ focuses in $x$. The assumptions are
 \begin{itemize}
   \item \en{Static magnetic field only (no RF), so $\delta' = 0$.}%
         \ja{静磁場のみ（RF なし）であり，$\delta' = 0$ である。}
-  \item \en{Dipole and quadrupole fields with $\grave{k} = 0$ and the gauge $A_x = A_y = 0$. Their potential terms are
-    exactly quadratic in $x$ and $y$ \cite[Sec.~10]{2026-001}, so they give no third-order terms.}%
-        \ja{$\grave{k} = 0$ の偏向磁場と四極磁場で，ゲージは $A_x = A_y = 0$ とする。これらのポテンシャル項は
-        $x$ と $y$ について厳密に 2 次式である \cite[第 10 節]{2026-001} ので，3 次の項を与えない。}
+  \item \en{Dipole, quadrupole ($\grave{k} = 0$), sextupole, and octupole fields in the gauge $A_x = A_y = 0$, with
+    the multipole potentials of \cite[Sec.~12]{2026-001}. The sextupole has the coefficients $k_2$ and $\grave{k}_2$,
+    and the octupole $k_3$ and $\grave{k}_3$. The dipole and quadrupole potential terms are exactly quadratic in $x$
+    and $y$ \cite[Sec.~10]{2026-001}, so they give no third-order terms. The sextupole potential is cubic and gives
+    the third-order term of the Hamiltonian. The octupole potential is quartic, so it belongs to the fourth-order
+    Hamiltonian and does not change the EOM through second order.}%
+        \ja{偏向磁場，四極磁場（$\grave{k} = 0$），六極磁場，八極磁場で，ゲージは $A_x = A_y = 0$ とし，
+        多磁極のポテンシャルは \cite[第 12 節]{2026-001} による。六極磁石の係数は $k_2$ と $\grave{k}_2$，
+        八極磁石の係数は $k_3$ と $\grave{k}_3$ である。偏向磁場と四極磁場のポテンシャル項は $x$ と $y$ について
+        厳密に 2 次式である \cite[第 10 節]{2026-001} ので，3 次の項を与えない。六極磁場のポテンシャルは 3 次式で，
+        ハミルトニアンの 3 次の項を与える。八極磁場のポテンシャルは 4 次式であるから 4 次のハミルトニアンに属し，
+        2 次までの運動方程式を変えない。}
 \end{itemize}
 
 % Slides for this section.
@@ -55,6 +63,8 @@ the center of curvature lies inside; $k > 0$ focuses in $x$. The assumptions are
             \ja{3 次まで展開した H から得る運動方程式は 2 次まで厳密}}
 \slidepoint{\en{Static field, k̀ = 0, gauge A_x = A_y = 0, no RF}%
             \ja{静磁場，k̀ = 0，ゲージ A_x = A_y = 0，RF なし}}
+\slidepoint{\en{Sextupole (k_2, k̀_2) enters H_3; octupole (k_3, k̀_3) enters H_4 only}%
+            \ja{六極 (k_2, k̀_2) は H_3 に入り，八極 (k_3, k̀_3) は H_4 だけに入る}}
 \slidepoint{\en{Conventions of Memo 2026-001}\ja{記号の規約はメモ 2026-001 に従う}}
 
 \section{\en{Expansion of the Hamiltonian}\ja{ハミルトニアンの展開}}
@@ -116,12 +126,23 @@ $(1+hx)\,a_s$ は $x$ と $y$ について厳密に 2 次式であり，}
   -(1+hx)\,a_s = h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) .
   \label{eq:as_product}
 \end{equation}
-\en{Substituting \eqref{eq:as_product} into \eqref{eq:H_as} gives the exact Hamiltonian of
-\cite[Sec.~10]{2026-001} with $\grave{k} = 0$,}%
-\ja{\eqref{eq:as_product} を \eqref{eq:H_as} に代入すると，$\grave{k} = 0$ のときの \cite[第 10 節]{2026-001} の
+\en{The sextupole and the octupole add the polynomial terms of \cite[Sec.~12]{2026-001}, of degree 3 and 4 in $x$ and
+$y$,}%
+\ja{六極磁石と八極磁石は，\cite[第 12 節]{2026-001} の $x$ と $y$ の 3 次と 4 次の多項式の項を加える。}
+\begin{equation}
+  \begin{aligned}
+    V_\mathrm{sext} &= \tfrac{1}{6}\Big[k_2\,(x^3 - 3xy^2) + \grave{k}_2\,(3x^2 y - y^3)\Big] , \\
+    V_\mathrm{oct} &= \tfrac{1}{24}\Big[k_3\,(x^4 - 6x^2 y^2 + y^4) + \grave{k}_3\,(4x^3 y - 4xy^3)\Big] .
+  \end{aligned}
+  \label{eq:V_multipole}
+\end{equation}
+\en{Substituting the potentials into \eqref{eq:H_as} gives the exact Hamiltonian of \cite[Sec.~12]{2026-001} with
+$\grave{k} = 0$,}%
+\ja{ポテンシャルを \eqref{eq:H_as} に代入すると，$\grave{k} = 0$ のときの \cite[第 12 節]{2026-001} の
 厳密なハミルトニアンが得られる。}
 \begin{equation}
-  H = -(1+hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) .
+  H = -(1+hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2)
+      + V_\mathrm{sext} + V_\mathrm{oct} .
   \label{eq:H_exact}
 \end{equation}
 \en{Scale every deviation, $(x, p_x, y, p_y, \delta) \to \epsilon\,(x, p_x, y, p_y, \delta)$, and expand in the
@@ -145,14 +166,17 @@ vanishes, $H_1 = 0$, because the reference orbit is an equilibrium. The quadrati
   H_2 &= \frac{p_x^2 + p_y^2}{2} + \frac{(h^2 + k)\,x^2}{2} - \frac{k\,y^2}{2} - h\,x\,\delta
          + \frac{\delta^2}{2\gamma_0^2} ,
   \label{eq:H2} \\
-  H_3 &= (hx - \delta)\,\frac{p_x^2 + p_y^2}{2} + (hx - \delta)\,\frac{\delta^2}{2\gamma_0^2} .
+  H_3 &= (hx - \delta)\,\frac{p_x^2 + p_y^2}{2} + (hx - \delta)\,\frac{\delta^2}{2\gamma_0^2}
+         + V_\mathrm{sext} .
   \label{eq:H3}
 \end{align}
-\en{There is no cubic term in $x$ and $y$ alone, because the dipole and quadrupole potential terms in
-\eqref{eq:H_exact} are exactly quadratic. The third-order terms come only from the product of the curvature factor
-$1 + hx$ with the second-order part of $R$, and from the third-order part of $R$.}%
-\ja{$x$ と $y$ だけの 3 次の項はない。\eqref{eq:H_exact} の偏向磁場と四極磁場のポテンシャル項が厳密に 2 次式だからである。
-3 次の項は，曲率因子 $1 + hx$ と $R$ の 2 次の部分との積，および $R$ の 3 次の部分だけから生じる。}
+\en{The only cubic term in $x$ and $y$ alone is the sextupole potential, because the dipole and quadrupole potential
+terms in \eqref{eq:H_exact} are exactly quadratic. The other third-order terms come from the product of the curvature
+factor $1 + hx$ with the second-order part of $R$, and from the third-order part of $R$. The octupole potential is
+quartic, so it belongs to $H_4$ and does not enter $H_3$.}%
+\ja{$x$ と $y$ だけの 3 次の項は六極磁場のポテンシャルだけである。\eqref{eq:H_exact} の偏向磁場と四極磁場のポテンシャル項が
+厳密に 2 次式だからである。ほかの 3 次の項は，曲率因子 $1 + hx$ と $R$ の 2 次の部分との積，および $R$ の 3 次の部分から
+生じる。八極磁場のポテンシャルは 4 次式であるから $H_4$ に属し，$H_3$ には入らない。}
 
 % Slides for this section.
 \slidetitle{\en{Taylor expansion of the vector potential}\ja{ベクトルポテンシャルのテイラー展開}}
@@ -178,7 +202,9 @@ $1 + hx$ with the second-order part of $R$, and from the third-order part of $R$
 \slidemath{H_2 = \frac{p_x^2 + p_y^2}{2} + \frac{(h^2 + k)\,x^2}{2} - \frac{k\,y^2}{2}}
 \slidemath{\qquad - h\,x\,\delta + \frac{\delta^2}{2\gamma_0^2}}
 \slidemath{H_3 = (hx - \delta)\,\frac{p_x^2 + p_y^2}{2} + (hx - \delta)\,\frac{\delta^2}{2\gamma_0^2}}
-\slidepoint{\en{No cubic term in x and y alone}\ja{x と y だけの 3 次の項はない}}
+\slidemath{\qquad + \tfrac{1}{6}\big[k_2\,(x^3 - 3xy^2) + \grave{k}_2\,(3x^2 y - y^3)\big]}
+\slidepoint{\en{Only the sextupole is cubic in x and y alone; the octupole is in H_4}%
+            \ja{x と y だけの 3 次の項は六極だけ。八極は H_4 に入る}}
 
 \section{\en{Equations of motion through second order}\ja{2 次までの運動方程式}}
 \label{sec:eom2}
@@ -186,13 +212,15 @@ $1 + hx$ with the second-order part of $R$, and from the third-order part of $R$
 \en{Hamilton's equations with $H_2 + H_3$ give the EOM through second order. The $H_2$ part is the linear EOM of
 \cite[Sec.~11]{2026-001} with $\grave{k} = 0$, and the $H_3$ part is the second-order correction:}%
 \ja{$H_2 + H_3$ に対する正準方程式が，2 次までの運動方程式を与える。$H_2$ から得られるのは $\grave{k} = 0$ とした
-\cite[第 11 節]{2026-001} の線形運動方程式であり，$H_3$ から得られるのが 2 次の補正である。}
+\cite[第 11 節]{2026-001} の線形運動方程式であり，$H_3$ から得られるのが 2 次の補正で，六極磁石の
+キックを含む。}
 \begin{equation}
   \begin{aligned}
     x' &= p_x + (hx - \delta)\,p_x , \\
-    p_x' &= -(h^2 + k)\,x + h\,\delta - \frac{h\,(p_x^2 + p_y^2)}{2} - \frac{h\,\delta^2}{2\gamma_0^2} , \\
+    p_x' &= -(h^2 + k)\,x + h\,\delta - \frac{h\,(p_x^2 + p_y^2)}{2} - \frac{h\,\delta^2}{2\gamma_0^2}
+            - \tfrac{1}{2}\big[k_2\,(x^2 - y^2) + 2\grave{k}_2\,xy\big] , \\
     y' &= p_y + (hx - \delta)\,p_y , \\
-    p_y' &= k\,y , \\
+    p_y' &= k\,y + \tfrac{1}{2}\big[2k_2\,xy - \grave{k}_2\,(x^2 - y^2)\big] , \\
     z' &= -h\,x + \frac{\delta}{\gamma_0^2} - \frac{p_x^2 + p_y^2}{2}
           + \frac{2hx\,\delta - 3\delta^2}{2\gamma_0^2} , \\
     \delta' &= 0 .
@@ -212,20 +240,27 @@ $1 + hx$ with the second-order part of $R$, and from the third-order part of $R$
   \item \en{$z'$ contains $-p_\perp^2/2$, the increase of the path length caused by the betatron slope, and terms
     with $1/\gamma_0^2$ that describe the speed difference.}%
         \ja{$z'$ は，ベータトロン傾きによる経路長の増加 $-p_\perp^2/2$ と，速さの差を表す $1/\gamma_0^2$ の項を含む。}
-  \item \en{$p_y' = ky$ has no second-order term, and $\delta' = 0$.}%
-        \ja{$p_y' = ky$ に 2 次の項はなく，$\delta' = 0$ である。}
+  \item \en{The sextupole adds $-\tfrac{1}{2}[k_2(x^2 - y^2) + 2\grave{k}_2 xy]$ to $p_x'$ and
+    $\tfrac{1}{2}[2k_2 xy - \grave{k}_2(x^2 - y^2)]$ to $p_y'$. Otherwise $p_y' = ky$ has no second-order term, and
+    $\delta' = 0$.}%
+        \ja{六極磁石は $p_x'$ に $-\tfrac{1}{2}[k_2(x^2 - y^2) + 2\grave{k}_2 xy]$ を，$p_y'$ に
+        $\tfrac{1}{2}[2k_2 xy - \grave{k}_2(x^2 - y^2)]$ を加える。それ以外では $p_y' = ky$ に 2 次の項はなく，
+        $\delta' = 0$ である。}
+  \item \en{The octupole forces are cubic in $x$ and $y$, so they do not appear through second order.}%
+        \ja{八極磁石の力は $x$ と $y$ の 3 次であるから，2 次までには現れない。}
 \end{itemize}
 
 % Slides for this section.
 \slidetitle{\en{Equations of motion through second order: x plane}\ja{2 次までの運動方程式: x 面}}
 \slidemath{x' = p_x + (hx - \delta)\,p_x}
-\slidemath{p_x' = -(h^2 + k)\,x + h\,\delta}
-\slidemath{\qquad - \frac{h\,(p_x^2 + p_y^2)}{2} - \frac{h\,\delta^2}{2\gamma_0^2}}
+\slidemath{p_x' = -(h^2 + k)\,x + h\,\delta - \frac{h\,(p_x^2 + p_y^2)}{2} - \frac{h\,\delta^2}{2\gamma_0^2}}
+\slidemath{\qquad - \tfrac{1}{2}\big[k_2\,(x^2 - y^2) + 2\grave{k}_2\,xy\big]}
 \slidepoint{\en{Sagitta term -h p_perp^2 / 2 of the curved reference orbit}%
             \ja{曲線の基準軌道の矢高による項 -h p_⊥^2 / 2}}
 
 \slidetitle{\en{Equations of motion through second order: y plane and z}\ja{2 次までの運動方程式: y 面と z}}
-\slidemath{y' = p_y + (hx - \delta)\,p_y, \qquad p_y' = k\,y}
+\slidemath{y' = p_y + (hx - \delta)\,p_y}
+\slidemath{p_y' = k\,y + \tfrac{1}{2}\big[2k_2\,xy - \grave{k}_2\,(x^2 - y^2)\big]}
 \slidemath{z' = -h\,x + \frac{\delta}{\gamma_0^2} - \frac{p_x^2 + p_y^2}{2}}
 \slidemath{\qquad + \frac{2hx\,\delta - 3\delta^2}{2\gamma_0^2}}
 \slidepoint{\en{z' gets the path-length term -p_perp^2 / 2; delta' = 0}%
@@ -242,13 +277,17 @@ $1 + hx$ with the second-order part of $R$, and from the third-order part of $R$
         $\epsilon\,(\text{線形部分}) + \epsilon^2\,(\text{2 次の部分})$ と一致する。線形部分は
         \cite[第 2 節]{2026-002} の行列 $\mathbf{A}$ である。}
   \item \en{Numerical: the exact EOM, the linear EOM, and the second-order EOM are integrated over a magnet with
-    $h = 0.2~\mathrm{m^{-1}}$, $k = 0.5~\mathrm{m^{-2}}$, and $L = 1~\mathrm{m}$ for the amplitude $a$ and for $a/2$.
+    $h = 0.2~\mathrm{m^{-1}}$, $k = 0.5~\mathrm{m^{-2}}$, $k_2 = 3~\mathrm{m^{-3}}$,
+    $\grave{k}_2 = -2~\mathrm{m^{-3}}$, $k_3 = 40~\mathrm{m^{-4}}$, $\grave{k}_3 = 25~\mathrm{m^{-4}}$, and
+    $L = 1~\mathrm{m}$ for the amplitude $a$ and for $a/2$. The exact EOM include the octupole.
     The error of the linear EOM scales as $a^2$ and that of the second-order EOM as $a^3$; the measured ratios
-    between $a$ and $a/2$ are 3.99 and 7.99, against the expected 4 and 8.}%
+    between $a$ and $a/2$ are 4.02 and 8.00, against the expected 4 and 8.}%
         \ja{数値的な確認: 厳密な運動方程式，線形運動方程式，2 次の運動方程式を，$h = 0.2~\mathrm{m^{-1}}$，
-        $k = 0.5~\mathrm{m^{-2}}$，$L = 1~\mathrm{m}$ の磁石について，振幅 $a$ と $a/2$ で積分する。
+        $k = 0.5~\mathrm{m^{-2}}$，$k_2 = 3~\mathrm{m^{-3}}$，$\grave{k}_2 = -2~\mathrm{m^{-3}}$，
+        $k_3 = 40~\mathrm{m^{-4}}$，$\grave{k}_3 = 25~\mathrm{m^{-4}}$，$L = 1~\mathrm{m}$ の磁石について，
+        振幅 $a$ と $a/2$ で積分する。厳密な運動方程式には八極磁石を含める。
         線形運動方程式の誤差は $a^2$，2 次の運動方程式の誤差は $a^3$ に比例する。$a$ と $a/2$ の誤差の比は
-        3.99 と 7.99 であり，期待値 4 と 8 に一致する。}
+        4.02 と 8.00 であり，期待値 4 と 8 に一致する。}
 \end{enumerate}
 
 % Slides for this section.
@@ -257,36 +296,39 @@ $1 + hx$ with the second-order part of $R$, and from the third-order part of $R$
             \ja{厳密な運動方程式の ε 展開が ε^2 まで一致}}
 \slidepoint{\en{Linear part is the matrix A of Memo 2026-002}%
             \ja{線形部分はメモ 2026-002 の行列 A}}
-\slidepoint{\en{Error scaling a^2 (linear) and a^3 (second order): ratios 3.99 and 7.99}%
-            \ja{誤差は線形で a^2，2 次で a^3: 比は 3.99 と 7.99}}
+\slidepoint{\en{Error scaling a^2 (linear) and a^3 (second order): ratios 4.02 and 8.00}%
+            \ja{誤差は線形で a^2，2 次で a^3: 比は 4.02 と 8.00}}
+\slidepoint{\en{The exact EOM include the sextupole and the octupole}%
+            \ja{厳密な運動方程式には六極と八極を含める}}
 
 \section{\en{Summary and open points}\ja{まとめと未解決の点}}
 
 \begin{enumerate}
   \item \en{$H = H_2 + H_3 + \cdots$, where $H_2$ gives the linear EOM and
-    $H_3 = (hx - \delta)\,\big[(p_x^2 + p_y^2)/2 + \delta^2/(2\gamma_0^2)\big]$.}%
+    $H_3 = (hx - \delta)\,\big[(p_x^2 + p_y^2)/2 + \delta^2/(2\gamma_0^2)\big] + V_\mathrm{sext}$.}%
         \ja{$H = H_2 + H_3 + \cdots$ であり，$H_2$ が線形運動方程式を与え，
-        $H_3 = (hx - \delta)\,\big[(p_x^2 + p_y^2)/2 + \delta^2/(2\gamma_0^2)\big]$ である。}
-  \item \en{The EOM through second order are \eqref{eq:eom2}. The second-order terms come only from the square root
-    $R$ and the curvature factor $1 + hx$; the dipole and quadrupole potentials add none.}%
-        \ja{2 次までの運動方程式は \eqref{eq:eom2} である。2 次の項は平方根 $R$ と曲率因子 $1 + hx$ だけから生じ，
-        偏向磁場と四極磁場のポテンシャルは寄与しない。}
+        $H_3 = (hx - \delta)\,\big[(p_x^2 + p_y^2)/2 + \delta^2/(2\gamma_0^2)\big] + V_\mathrm{sext}$ である。}
+  \item \en{The EOM through second order are \eqref{eq:eom2}. The second-order terms come from the square root
+    $R$, the curvature factor $1 + hx$, and the sextupole; the dipole and quadrupole potentials add none, and the
+    octupole enters only from third order.}%
+        \ja{2 次までの運動方程式は \eqref{eq:eom2} である。2 次の項は平方根 $R$，曲率因子 $1 + hx$，六極磁石から生じ，
+        偏向磁場と四極磁場のポテンシャルは寄与せず，八極磁石は 3 次から現れる。}
   \item \en{Open points, not covered here: the second-order transfer maps (the tensor $T_{ijk}$) of the drift
-    space, the sector dipole magnet, and the quadrupole magnet and the chromaticity that follows; quadrupole
-    curvature corrections, which are neglected in \cite{2026-001}, and sextupole and octupole terms; the skew
-    quadrupole and RF.}%
-        \ja{本メモで扱わない点: ドリフトスペース，扇型偏向磁石，四極磁石の 2 次の転送写像（テンソル $T_{ijk}$）と
-        それから得られるクロマティシティ，\cite{2026-001} で無視した四極磁石の曲率補正，六極磁石と八極磁石の項，
-        スキュー四極磁石と RF。}
+    space, the sector dipole magnet, the quadrupole magnet, and the sextupole magnet and the chromaticity that
+    follows; curvature corrections to the quadrupole, sextupole, and octupole terms, which are neglected in
+    \cite{2026-001}; the skew quadrupole ($\grave{k} \neq 0$) and RF.}%
+        \ja{本メモで扱わない点: ドリフトスペース，扇型偏向磁石，四極磁石，六極磁石の 2 次の転送写像（テンソル
+        $T_{ijk}$）とそれから得られるクロマティシティ，\cite{2026-001} で無視した四極磁石，六極磁石，八極磁石の項の
+        曲率補正，スキュー四極磁石（$\grave{k} \neq 0$）と RF。}
 \end{enumerate}
 
 % Slides for this section.
 \slidetitle{\en{Summary}\ja{まとめ}}
-\slidemath{H_3 = (hx - \delta)\,\Big[\frac{p_x^2 + p_y^2}{2} + \frac{\delta^2}{2\gamma_0^2}\Big]}
-\slidepoint{\en{Second-order terms come from R and the factor 1 + hx only}%
-            \ja{2 次の項は R と因子 1 + hx だけから生じる}}
-\slidepoint{\en{Not covered: second-order maps T_ijk, chromaticity, sextupoles, RF}%
-            \ja{未対応: 2 次の写像 T_ijk，クロマティシティ，六極磁石，RF}}
+\slidemath{H_3 = (hx - \delta)\,\Big[\frac{p_x^2 + p_y^2}{2} + \frac{\delta^2}{2\gamma_0^2}\Big] + V_\mathrm{sext}}
+\slidepoint{\en{Second-order terms come from R, the factor 1 + hx, and the sextupole}%
+            \ja{2 次の項は R，因子 1 + hx，六極磁石から生じる}}
+\slidepoint{\en{Not covered: second-order maps T_ijk, chromaticity, skew quadrupole, RF}%
+            \ja{未対応: 2 次の写像 T_ijk，クロマティシティ，スキュー四極，RF}}
 
 \printbibliography[title={\en{References}\ja{参考文献}}]
 

@@ -28,13 +28,14 @@
 \en{This memo derives the second-order transfer map of a drift space, a sector dipole magnet, and a quadrupole
 magnet. The starting points are the linear transfer matrices of \cite{2026-002} and the equations of motion (EOM)
 through second order of \cite[Sec.~3]{2026-003}. The assumptions are those of \cite{2026-002}: static field,
-$\grave{k} = 0$, constant $h$ and $k$ in each element, hard-edge model, and a sector dipole magnet with perpendicular end
-faces. Quadrupole curvature corrections, which are neglected in \cite{2026-001}, are not included. Every result is
+$\grave{k} = 0$, no sextupole or octupole ($k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$), constant $h$ and $k$ in each element,
+hard-edge model, and a sector dipole magnet with perpendicular end faces. Quadrupole curvature corrections, which are neglected in \cite{2026-001}, are not included. Every result is
 verified with sympy in the companion notebook \texttt{second\_order\_map.py}, and numerically against the exact
 EOM.}%
 \ja{本メモでは，ドリフトスペース，扇型偏向磁石，四極磁石の 2 次の転送写像を導く。出発点は，\cite{2026-002} の
 線形転送行列と，\cite[第 3 節]{2026-003} の 2 次までの運動方程式である。仮定は \cite{2026-002} と同じで，
-静磁場，$\grave{k} = 0$，各要素の中で $h$ と $k$ が一定，ハードエッジモデル，端面が垂直な扇型偏向磁石である。
+静磁場，$\grave{k} = 0$，六極磁石と八極磁石なし（$k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$），各要素の中で $h$ と $k$ が一定，
+ハードエッジモデル，端面が垂直な扇型偏向磁石である。
 \cite{2026-001} で無視した四極磁石の曲率補正は含めない。すべての結果は，付随するノートブック
 \texttt{second\_order\_map.py} で sympy により検証し，さらに厳密な運動方程式に対して数値的にも確認している。}
 

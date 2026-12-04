@@ -31,7 +31,8 @@
 #
 # Scope:
 # - Same assumptions and conventions as [2026-003]: static magnetic fields ($\delta' = 0$), dipole and quadrupole
-#   fields with $\grave{k} = 0$ and gauge $A_x = A_y = 0$, $z = s - \beta_0 c\,t$, $\delta = (E - E_0)/(\beta_0 c P_0)$,
+#   fields with $\grave{k} = 0$ and gauge $A_x = A_y = 0$, without the sextupole and octupole of [2026-003]
+#   ($k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$), $z = s - \beta_0 c\,t$, $\delta = (E - E_0)/(\beta_0 c P_0)$,
 #   $h > 0$ when the center of curvature lies inside, $k > 0$ focuses in $x$.
 # - The potential terms of the dipole and quadrupole are exactly quadratic in $x$ and $y$ [2026-001, Sec. 10], so
 #   they give no fourth-order terms either.
