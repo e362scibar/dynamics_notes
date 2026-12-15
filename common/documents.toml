@@ -25,7 +25,7 @@ status = "active"
 
 [documents."2026-002"]
 slug = "transfer_matrix"
-title = "Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, a skew quadrupole magnet, and a steering magnet"
+title = "Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, a skew quadrupole magnet, a steering magnet, and an offset quadrupole magnet"
 status = "active"
 
 [documents."2026-003"]

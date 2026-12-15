@@ -7,8 +7,8 @@
 \input{common/tex/preamble.tex}
 \setmemonumber{2026-002}
 
-\title{\en{Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, a skew quadrupole magnet, and a steering magnet}%
-       \ja{ドリフトスペース，扇型偏向磁石，四極磁石，スキュー四極磁石，ステアリング磁石の線形転送行列}}
+\title{\en{Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, a skew quadrupole magnet, a steering magnet, and an offset quadrupole magnet}%
+       \ja{ドリフトスペース，扇型偏向磁石，四極磁石，スキュー四極磁石，ステアリング磁石，オフセットした四極磁石の線形転送行列}}
 \author{Hirokazu Maesaka}
 \date{Memo~\memonumber, 2026}
 
@@ -16,8 +16,8 @@
 \maketitle
 
 % Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
-\slidetitle{\en{Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, a skew quadrupole magnet, and a steering magnet}%
-            \ja{ドリフトスペース，扇型偏向磁石，四極磁石，スキュー四極磁石，ステアリング磁石の線形転送行列}}
+\slidetitle{\en{Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, a skew quadrupole magnet, a steering magnet, and an offset quadrupole magnet}%
+            \ja{ドリフトスペース，扇型偏向磁石，四極磁石，スキュー四極磁石，ステアリング磁石，オフセットした四極磁石の線形転送行列}}
 \slidepoint{\en{From the linearized equations of motion in curvilinear coordinates}%
             \ja{曲線座標での線形化された運動方程式から導く}}
 \slidenote{\en{Starts from Memo 2026-001. Results are checked with sympy and against the exact equations of motion.}%
@@ -26,13 +26,13 @@
 \section{\en{Scope and conventions}\ja{対象と記号の規約}}
 
 \en{This memo derives the linear transfer matrix of a drift space, a sector dipole magnet, a quadrupole magnet, and a
-skew quadrupole magnet from the linearized equations of motion (EOM) of \cite[Sec.~11]{2026-001}, and the affine map of a steering magnet,
-which adds a kick to the linear map. The reference orbit is planar and there is
+skew quadrupole magnet from the linearized equations of motion (EOM) of \cite[Sec.~11]{2026-001}, and the affine maps of a steering magnet and
+of an offset quadrupole magnet, which add a kick to the linear map. The reference orbit is planar and there is
 no $x$--$y$ coupling. The results are standard (see \cite{lee2019,wiedemann2015}); the page-level content of those
 references has not been re-checked against this memo. Every result is verified with sympy in the companion notebook
 \texttt{transfer\_matrix.py}, and numerically against the exact (nonlinear) EOM.}%
 \ja{本メモでは，\cite[第 11 節]{2026-001} の線形化された運動方程式から，ドリフトスペース，扇型偏向磁石，四極磁石，スキュー四極磁石の
-線形転送行列と，線形写像にキックを加えるステアリング磁石のアフィン写像を導く。基準軌道は平面上にあり，$x$--$y$ 結合はない。結果は標準的なものであり（\cite{lee2019,wiedemann2015}
+線形転送行列と，線形写像にキックを加えるステアリング磁石とオフセットした四極磁石のアフィン写像を導く。基準軌道は平面上にあり，$x$--$y$ 結合はない。結果は標準的なものであり（\cite{lee2019,wiedemann2015}
 を参照），それらの文献の該当ページの内容は本メモ執筆時に再確認していない。すべての結果は，付随するノートブック
 \texttt{transfer\_matrix.py} で sympy により検証し，さらに厳密な（非線形の）運動方程式に対して数値的にも確認している。}
 
@@ -64,8 +64,10 @@ focusing in $x$. The following assumptions hold throughout.}%
 
 % Slides for this section.
 \slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
-\slidepoint{\en{Elements: drift, sector dipole, quadrupole, skew quadrupole, steering}%
-            \ja{対象: ドリフト，扇型偏向磁石，四極磁石，スキュー四極磁石，ステアリング}}
+\slidepoint{\en{Elements: drift, sector dipole, quadrupole, skew quadrupole}%
+            \ja{対象: ドリフト，扇型偏向磁石，四極磁石，スキュー四極磁石}}
+\slidepoint{\en{Affine maps (kick added): steering magnet, offset quadrupole}%
+            \ja{アフィン写像（キック付き）: ステアリング磁石，オフセットした四極磁石}}
 \slidemath{\mathbf{u} = (x,\, p_x,\, y,\, p_y,\, z,\, \delta)^\mathsf{T}}
 \slidepoint{\en{Static field, constant h and k per element, hard edge, k̀ = 0}%
             \ja{静磁場，要素内で h，k 一定，ハードエッジ，k̀ = 0}}
@@ -600,6 +602,85 @@ $\mathbf{m} \to (0,\ \theta_x,\ 0,\ \theta_y,\ 0,\ 0)^\mathsf{T}$ となる。}
 \slidepoint{\en{Equal to drift L/2, thin kick, drift L/2; thin kick for L -> 0}%
             \ja{ドリフト L/2，薄肉キック，ドリフト L/2 に等しい。L → 0 で薄肉キック}}
 
+\section{\en{Offset quadrupole magnet}\ja{オフセットした四極磁石}}
+\label{sec:offset_quad}
+
+\en{A quadrupole magnet whose center is displaced from the reference orbit by $(\Delta_x, \Delta_y)$ is a quadrupole
+magnet combined with a steering kick. Its potential is that of Sec.~\ref{sec:quad} in the shifted coordinates,
+$\tfrac{1}{2}k\,[(x - \Delta_x)^2 - (y - \Delta_y)^2]$, so the linear terms $-k\Delta_x\,x + k\Delta_y\,y$ appear in the
+Hamiltonian. With $h = 0$ the EOM are}%
+\ja{中心が基準軌道から $(\Delta_x, \Delta_y)$ だけずれた四極磁石は，四極磁石とステアリングのキックを組み合わせた
+ものである。そのポテンシャルは，第~\ref{sec:quad} 節のものをずらした座標で書いた
+$\tfrac{1}{2}k\,[(x - \Delta_x)^2 - (y - \Delta_y)^2]$ なので，ハミルトニアンに線形の項
+$-k\Delta_x\,x + k\Delta_y\,y$ が現れる。$h = 0$ のとき運動方程式は}
+\begin{equation}
+  \begin{aligned}
+    \mathbf{u}' &= \mathbf{A}_\mathrm{quad}\,(\mathbf{u} - \mathbf{d}) = \mathbf{A}_\mathrm{quad}\,\mathbf{u} + \mathbf{b}, \\
+    \mathbf{d} &= (\Delta_x,\ 0,\ \Delta_y,\ 0,\ 0,\ 0)^\mathsf{T}, \\
+    \mathbf{b} &= -\mathbf{A}_\mathrm{quad}\,\mathbf{d} = (0,\ k\Delta_x,\ 0,\ -k\Delta_y,\ 0,\ 0)^\mathsf{T} .
+  \end{aligned}
+  \label{eq:offq_eom}
+\end{equation}
+\en{Here $\mathbf{A}_\mathrm{quad}$ is the matrix \eqref{eq:A} with $h = 0$. Positive $\Delta_x$ means that the magnet
+is displaced toward $+x$; a particle on the reference orbit then receives the kick $+k\Delta_x L$ toward the magnet
+center for $k > 0$. Because $\mathbf{d}$ is constant, $\mathbf{v} = \mathbf{u} - \mathbf{d}$ obeys
+$\mathbf{v}' = \mathbf{A}_\mathrm{quad}\,\mathbf{v}$, that is, $\mathbf{v}(L) = \mathbf{M}_\mathrm{quad}(L)\,\mathbf{v}(0)$,
+and therefore}%
+\ja{ここで $\mathbf{A}_\mathrm{quad}$ は \eqref{eq:A} で $h = 0$ とした行列である。$\Delta_x > 0$ は磁石が $+x$ 側に
+ずれていることを表し，$k > 0$ のとき基準軌道上の粒子は磁石の中心の向きに $+k\Delta_x L$ のキックを受ける。
+$\mathbf{d}$ は定数なので $\mathbf{v} = \mathbf{u} - \mathbf{d}$ は $\mathbf{v}' = \mathbf{A}_\mathrm{quad}\,\mathbf{v}$
+に従い，$\mathbf{v}(L) = \mathbf{M}_\mathrm{quad}(L)\,\mathbf{v}(0)$ である。したがって}
+\begin{equation}
+  \mathbf{u}(L) = \mathbf{M}_\mathrm{quad}(L)\,\mathbf{u}(0) + \mathbf{m}, \qquad
+  \mathbf{m} = \big(\mathbf{I} - \mathbf{M}_\mathrm{quad}(L)\big)\,\mathbf{d} .
+  \label{eq:offq_m}
+\end{equation}
+\en{With the $7\times 7$ form of Sec.~\ref{sec:steering}, $\hat{\mathbf{M}}_\mathrm{offq} =
+\mathbf{T}(\mathbf{d})\,\hat{\mathbf{M}}_\mathrm{quad}\,\mathbf{T}(-\mathbf{d})$, where
+$\mathbf{T}(\mathbf{d}) = \begin{pmatrix} \mathbf{I} & \mathbf{d} \\ \mathbf{0}^\mathsf{T} & 1 \end{pmatrix}$ is the
+translation. For $k = g^2 > 0$,}%
+\ja{第~\ref{sec:steering} 節の $7\times 7$ 形式では
+$\hat{\mathbf{M}}_\mathrm{offq} = \mathbf{T}(\mathbf{d})\,\hat{\mathbf{M}}_\mathrm{quad}\,\mathbf{T}(-\mathbf{d})$ であり，
+$\mathbf{T}(\mathbf{d}) = \begin{pmatrix} \mathbf{I} & \mathbf{d} \\ \mathbf{0}^\mathsf{T} & 1 \end{pmatrix}$ は
+平行移動である。$k = g^2 > 0$ のとき，}
+\begin{equation}
+  \mathbf{m} = \begin{pmatrix}
+    \Delta_x(1 - \cos gL) \\ g\Delta_x\sin gL \\ \Delta_y(1 - \cosh gL) \\ -g\Delta_y\sinh gL \\ 0 \\ 0
+  \end{pmatrix},
+  \label{eq:offq_m_explicit}
+\end{equation}
+\en{and for $k = -g^2 < 0$ the trigonometric and hyperbolic functions are exchanged between the two planes. The
+linear part is $\mathbf{M}_\mathrm{quad}$, so the map is canonical and the offset enters only through $\mathbf{m}$.}%
+\ja{であり，$k = -g^2 < 0$ では二つの面の間で三角関数と双曲線関数が入れ替わる。線形部分は
+$\mathbf{M}_\mathrm{quad}$ なので写像は正準であり，オフセットは $\mathbf{m}$ だけに現れる。}
+
+\en{Limits. For $L \to 0$ with $q = kL$ fixed (thin lens), $\mathbf{m}$ tends to the pure kick
+$(0,\ q\Delta_x,\ 0,\ -q\Delta_y,\ 0,\ 0)^\mathsf{T}$. For $g \to 0$ at fixed $L$, $\mathbf{m}$ agrees with the steering magnet $\mathbf{m}$ of
+\eqref{eq:M_steer} with the kick angles $\theta_x = kL\Delta_x$ and $\theta_y = -kL\Delta_y$, up to terms of order
+$g^4$. So a small offset is equivalent to a steering magnet in the same position.}%
+\ja{極限。$q = kL$ を一定にして $L \to 0$（薄肉レンズ）とすると，$\mathbf{m} \to (0,\ q\Delta_x,\ 0,\ -q\Delta_y,\ 0,\ 0)^\mathsf{T}$
+となり，純粋なキックである。$L$ を固定して $g \to 0$ とすると，$\mathbf{m}$ は $g^4$ の次数の項を除いて，
+キック角 $\theta_x = kL\Delta_x$，$\theta_y = -kL\Delta_y$ のステアリング磁石の \eqref{eq:M_steer} の $\mathbf{m}$ に一致する。
+したがって小さなオフセットは，同じ位置のステアリング磁石と等価である。}
+
+% Slides for this section.
+\slidetitle{\en{Offset quadrupole magnet}\ja{オフセットした四極磁石}}
+\slidepoint{\en{Quadrupole displaced by (Delta_x, Delta_y): potential in shifted coordinates}%
+            \ja{(Δ_x, Δ_y) だけずれた四極磁石: ずらした座標でのポテンシャル}}
+\slidemath{\mathbf{u}' = \mathbf{A}_\mathrm{quad}\,(\mathbf{u} - \mathbf{d}), \qquad
+           \mathbf{d} = (\Delta_x,\ 0,\ \Delta_y,\ 0,\ 0,\ 0)^\mathsf{T}}
+\slidemath{\mathbf{u}(L) = \mathbf{M}_\mathrm{quad}(L)\,\mathbf{u}(0) + \mathbf{m}, \qquad
+           \mathbf{m} = \big(\mathbf{I} - \mathbf{M}_\mathrm{quad}\big)\,\mathbf{d}}
+
+\slidetitle{\en{Offset quadrupole magnet: kick}\ja{オフセットした四極磁石: キック}}
+\slidemath{\mathbf{m} = \begin{pmatrix}
+  \Delta_x(1 - \cos gL) \\ g\Delta_x\sin gL \\ \Delta_y(1 - \cosh gL) \\ -g\Delta_y\sinh gL \\ 0 \\ 0
+\end{pmatrix}}
+\slidepoint{\en{Thin lens: kick (q Delta_x, -q Delta_y), q = kL}%
+            \ja{薄肉レンズ: キック (qΔ_x, -qΔ_y)，q = kL}}
+\slidepoint{\en{Small g: same as a steering magnet with theta_x = kL Delta_x}%
+            \ja{g が小さいとき θ_x = kLΔ_x のステアリング磁石と等価}}
+
 \section{\en{Checks}\ja{確認}}
 
 \en{The notebook performs the following checks for every element.}%
@@ -636,6 +717,14 @@ $\mathbf{m} \to (0,\ \theta_x,\ 0,\ \theta_y,\ 0,\ 0)^\mathsf{T}$ となる。}
     \ja{ステアリング磁石: $\hat{\mathbf{M}}_\mathrm{steer} = \exp(\hat{\mathbf{A}}L)$（SymPy と SciPy），
     ドリフト $L/2$，薄肉キック，ドリフト $L/2$ への分解，キックのポテンシャル \eqref{eq:H_steer} を含む厳密な
     非線形運動方程式との小振幅での一致。}
+  \item \en{Offset quadrupole magnet: $\mathbf{b} = -\mathbf{A}_\mathrm{quad}\mathbf{d}$ from the exact Hamiltonian,
+    $\hat{\mathbf{M}}_\mathrm{offq}' = \hat{\mathbf{A}}\hat{\mathbf{M}}_\mathrm{offq}$, the translation form
+    $\mathbf{T}(\mathbf{d})\hat{\mathbf{M}}_\mathrm{quad}\mathbf{T}(-\mathbf{d})$, the exact nonlinear EOM at small
+    amplitude for both signs of $k$, the thin-lens limit, and the agreement with the steering magnet for $g \to 0$.}%
+    \ja{オフセットした四極磁石: 厳密なハミルトニアンからの $\mathbf{b} = -\mathbf{A}_\mathrm{quad}\mathbf{d}$，
+    $\hat{\mathbf{M}}_\mathrm{offq}' = \hat{\mathbf{A}}\hat{\mathbf{M}}_\mathrm{offq}$，平行移動の形
+    $\mathbf{T}(\mathbf{d})\hat{\mathbf{M}}_\mathrm{quad}\mathbf{T}(-\mathbf{d})$，$k$ の両符号での小振幅の厳密な
+    非線形運動方程式との一致，薄肉レンズの極限，$g \to 0$ でのステアリング磁石との一致。}
   \item \en{The $\delta_0$ column of $\mathbf{M}_\mathrm{bend}$ gives $D = \rho(1-\cos hs)$ and $D' = \sin hs$ of
     \cite[Sec.~11]{2026-001}.}%
     \ja{$\mathbf{M}_\mathrm{bend}$ の $\delta_0$ の列は，\cite[第 11 節]{2026-001} の $D = \rho(1-\cos hs)$，
@@ -684,6 +773,12 @@ $\mathbf{m} \to (0,\ \theta_x,\ 0,\ \theta_y,\ 0,\ 0)^\mathsf{T}$ となる。}
     $\mathbf{u}(L) = \mathbf{M}_\mathrm{drift}(L)\,\mathbf{u}(0) + \mathbf{m}$（$\mathbf{m}$ は \eqref{eq:M_steer}）であり，
     位相空間ベクトルに定数 $1$ を付け加えた $7\times 7$ 行列で表す。長さ $L/2$ の二つのドリフトスペースの間の
     薄肉キックに等しい。}
+  \item \en{Offset quadrupole magnet: $\mathbf{u}' = \mathbf{A}_\mathrm{quad}(\mathbf{u} - \mathbf{d})$ gives the affine
+    map with $\mathbf{M}_\mathrm{quad}$ and $\mathbf{m} = (\mathbf{I} - \mathbf{M}_\mathrm{quad})\mathbf{d}$. It is a
+    thin kick for a thin lens and equals a steering magnet for small $g$.}%
+    \ja{オフセットした四極磁石: $\mathbf{u}' = \mathbf{A}_\mathrm{quad}(\mathbf{u} - \mathbf{d})$ から，線形部分が
+    $\mathbf{M}_\mathrm{quad}$，$\mathbf{m} = (\mathbf{I} - \mathbf{M}_\mathrm{quad})\mathbf{d}$ のアフィン写像が得られる。
+    薄肉レンズでは薄肉キック $(q\Delta_x, -q\Delta_y)$ であり，$g$ が小さいときはステアリング磁石に等価である。}
   \item \en{Open points, not covered here: edge focusing of dipole magnets with end-face angles and fringe fields; the
     combined-function magnet ($h \neq 0$, $k \neq 0$), whose horizontal block uses $K^2 = h^2 + k$; other
     $x$--$y$ coupling elements such as a solenoid; RF cavities, which make $\delta$ non-constant; nonlinear
@@ -703,6 +798,8 @@ $\mathbf{m} \to (0,\ \theta_x,\ 0,\ \theta_y,\ 0,\ 0)^\mathsf{T}$ となる。}
 \slidepoint{\en{Skew quadrupole magnet: a quadrupole rotated by 45 degrees; couples x and y}%
             \ja{スキュー四極磁石: 45° 回転した四極磁石。x と y を結合}}
 \slidetitle{\en{Summary (continued)}\ja{まとめ（続き）}}
+\slidepoint{\en{Offset quadrupole: m = (I - M_quad) d; thin kick, or steering for small g}%
+            \ja{オフセット四極磁石: m = (I - M_quad) d。薄肉キック，g が小さければステアリング}}
 \slidepoint{\en{Steering magnet: affine map = drift L/2, thin kick, drift L/2}%
             \ja{ステアリング磁石: アフィン写像 = ドリフト L/2，薄肉キック，ドリフト L/2}}
 \slidepoint{\en{Not covered: edge focusing, combined-function magnet, coupling, RF}%

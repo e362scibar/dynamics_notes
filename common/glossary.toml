@@ -34,6 +34,10 @@ ja = "キック角"
 en = "affine map"
 ja = "アフィン写像"
 
+[terms.offset_quadrupole_magnet]
+en = "offset quadrupole magnet"
+ja = "オフセットした四極磁石"
+
 [terms.skew_quadrupole_magnet]
 en = "skew quadrupole magnet"
 ja = "スキュー四極磁石"

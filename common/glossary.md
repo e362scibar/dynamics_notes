@@ -46,6 +46,7 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `normalization` | normalization | 規格化 | 正規化 | 規格化 is the accelerator-physics usage. 正規化 is the statistics usage. |
 | `octupole_magnet` | octupole magnet | 八極磁石 | — | — |
 | `off_momentum` | off-momentum particle | 運動量の異なる粒子 | — | A particle with delta != 0. Its orbit differs from the reference orbit by the dispersion. |
+| `offset_quadrupole_magnet` | offset quadrupole magnet | オフセットした四極磁石 | — | — |
 | `particular_solution` | particular solution | 特解 | — | A solution of the inhomogeneous equation. The general solution is the sum of a particular solution and the homogeneous solution. |
 | `path_length` | path length | 経路長 | — | — |
 | `periodic_dispersion` | periodic dispersion | 周期分散 | — | The dispersion of a ring, periodic in s. |

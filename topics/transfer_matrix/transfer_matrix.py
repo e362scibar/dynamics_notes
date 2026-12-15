@@ -20,19 +20,21 @@
 # - Licensed under GPL-3.0-or-later; see LICENSE. Provided WITHOUT ANY WARRANTY.
 
 # %% [markdown]
-# # Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, a skew quadrupole magnet, and a steering magnet
+# # Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, a skew quadrupole magnet, a steering magnet, and an offset quadrupole magnet
 #
 # Memo 2026-002
 #
 # This memo derives the linear transfer matrix of four basic elements (drift space, sector dipole magnet,
 # quadrupole magnet, and skew quadrupole magnet) from the linearized equations of motion (EOM) of the curvilinear-coordinate memo
-# [2026-001, Sec. 11], and the affine map of a steering magnet, which adds a kick to the linear map. The reference orbit is planar and there is no x-y coupling ($\grave{k} = 0$) except in the skew quadrupole magnet, no sextupole, and no octupole.
+# [2026-001, Sec. 11], and the affine maps of a steering magnet and of an offset quadrupole magnet, which add a kick to the linear map. The reference orbit is planar and there is no x-y coupling ($\grave{k} = 0$) except in the skew quadrupole magnet, no sextupole, and no octupole.
 #
 # Scope:
 # - Static magnetic fields only (no RF), so $\delta' = 0$.
 # - Every element has constant $h$ and $k$ along its length. Fringe fields are ignored (hard-edge model).
 # - The sector dipole magnet has end faces perpendicular to the reference orbit, so there is no edge focusing.
 # - The skew quadrupole magnet has $h = k = 0$ and $\grave{k} \neq 0$.
+# - The offset quadrupole magnet is a quadrupole magnet ($h = 0$, $k \neq 0$) whose center is displaced by
+#   $(\Delta_x, \Delta_y)$ from the reference orbit.
 # - The steering magnet is a straight element ($h = 0$, $k = 0$) with a uniform field, and its kick is treated to
 #   first order, like the deviations.
 # - The phase-space vector is $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$ with the conventions of
@@ -650,7 +652,110 @@ display(sp.Eq(sp.Symbol(r"\lim_{L \to 0} \hat{M}_{steer}"), M_hat_thin))
 assert M_hat_thin == K_thin
 
 # %% [markdown]
-# ## 9. Checks
+# ## 9. Offset quadrupole magnet
+#
+# A quadrupole magnet whose center is displaced from the reference orbit by $(\Delta_x, \Delta_y)$ is a quadrupole
+# magnet combined with a steering kick. Its potential is that of Section 6 in the shifted coordinates,
+# $\tfrac{1}{2}k\,[(x - \Delta_x)^2 - (y - \Delta_y)^2]$, so the linear terms $-k\Delta_x\,x + k\Delta_y\,y$ appear in
+# the Hamiltonian. With $h = 0$ the EOM are
+#
+# $$
+# \mathbf{u}' = \mathbf{A}_\mathrm{quad}\,(\mathbf{u} - \mathbf{d}) = \mathbf{A}_\mathrm{quad}\,\mathbf{u} + \mathbf{b},
+# \qquad
+# \mathbf{d} = (\Delta_x,\ 0,\ \Delta_y,\ 0,\ 0,\ 0)^\mathsf{T}, \quad
+# \mathbf{b} = -\mathbf{A}_\mathrm{quad}\,\mathbf{d} = (0,\ k\Delta_x,\ 0,\ -k\Delta_y,\ 0,\ 0)^\mathsf{T}.
+# $$
+#
+# Positive $\Delta_x$ means that the magnet is displaced toward $+x$; a particle on the reference orbit then receives
+# the kick $+k\Delta_x L$ toward the magnet center for $k > 0$. Because $\mathbf{d}$ is constant,
+# $\mathbf{v} = \mathbf{u} - \mathbf{d}$ obeys $\mathbf{v}' = \mathbf{A}_\mathrm{quad}\,\mathbf{v}$, that is,
+# $\mathbf{v}(L) = \mathbf{M}_\mathrm{quad}(L)\,\mathbf{v}(0)$, and therefore
+#
+# $$
+# \mathbf{u}(L) = \mathbf{M}_\mathrm{quad}(L)\,\mathbf{u}(0) + \mathbf{m}, \qquad
+# \mathbf{m} = \big(\mathbf{I} - \mathbf{M}_\mathrm{quad}(L)\big)\,\mathbf{d}.
+# $$
+#
+# With the $7\times 7$ form of Section 8, $\hat{\mathbf{M}}_\mathrm{offq} = \mathbf{T}(\mathbf{d})\,
+# \hat{\mathbf{M}}_\mathrm{quad}\,\mathbf{T}(-\mathbf{d})$, where
+# $\mathbf{T}(\mathbf{d}) = \begin{pmatrix} \mathbf{I} & \mathbf{d} \\ \mathbf{0}^\mathsf{T} & 1 \end{pmatrix}$ is the
+# translation. For $k = g^2 > 0$,
+#
+# $$
+# \mathbf{m} = \big(\Delta_x(1 - \cos gL),\ g\Delta_x\sin gL,\ \Delta_y(1 - \cosh gL),\ -g\Delta_y\sinh gL,\ 0,\ 0\big)^\mathsf{T},
+# $$
+#
+# and for $k = -g^2 < 0$ the trigonometric and hyperbolic functions are exchanged between the two planes. The linear
+# part is $\mathbf{M}_\mathrm{quad}$, so the map is canonical.
+#
+# Limits. For $L \to 0$ with $q = kL$ fixed (thin lens), $\mathbf{m} \to (0,\ q\Delta_x,\ 0,\ -q\Delta_y,\ 0,\ 0)^\mathsf{T}$,
+# a pure kick. For $g \to 0$ at fixed $L$, $\mathbf{m}$ agrees with the steering magnet $\mathbf{m}$ of Section 8 with
+# the kick angles $\theta_x = kL\Delta_x$ and $\theta_y = -kL\Delta_y$, up to terms of order $g^4$.
+
+# %%
+dx_off, dy_off = sp.symbols("Delta_x Delta_y", real=True)
+d_vec = sp.Matrix([dx_off, 0, dy_off, 0, 0, 0])
+
+# Exact Hamiltonian with the quadrupole potential evaluated in the shifted coordinates; A and b are read off at the origin.
+H_off = (H_full.subs(h, 0) - k * (x_**2 - y_**2) / 2
+         + k * ((x_ - dx_off)**2 - (y_ - dy_off)**2) / 2)
+rhs_off = [sp.diff(H_off, px), -sp.diff(H_off, x_), sp.diff(H_off, py), -sp.diff(H_off, y_),
+           sp.diff(H_off, d), -sp.diff(H_off, z_s)]
+rhs_off_vec = sp.Matrix(rhs_off)
+A_quad_k = A_gen.subs(h, 0)  # A_quad for a general k
+A_off = sp.simplify(rhs_off_vec.jacobian(state).subs(state_zero).subs(beta0, beta0_of_gamma0))
+b_off = sp.simplify(rhs_off_vec.subs(state_zero).subs(beta0, beta0_of_gamma0))
+b_off_expected = sp.Matrix([0, k * dx_off, 0, -k * dy_off, 0, 0])
+display(sp.Eq(sp.Symbol("b"), b_off_expected))
+assert sp.simplify(A_off - A_quad_k) == sp.zeros(6, 6)
+assert sp.simplify(b_off - b_off_expected) == sp.zeros(6, 1)
+assert sp.simplify(b_off_expected + A_quad_k * d_vec) == sp.zeros(6, 1)  # b = -A d
+
+
+def offset_map(M_el: sp.Matrix, A_el: sp.Matrix) -> tuple:
+    """Return (7x7 map, m) of an element with the offset d from its 6x6 matrix: m = (I - M) d."""
+    m_vec = (sp.eye(6) - M_el) * d_vec
+    return sp.Matrix.vstack(sp.Matrix.hstack(M_el, m_vec), sp.Matrix([[0] * 6 + [1]])), sp.simplify(m_vec)
+
+
+def translation(vec: sp.Matrix) -> sp.Matrix:
+    """7x7 translation T(vec) = [[I, vec], [0, 1]]."""
+    return sp.Matrix.vstack(sp.Matrix.hstack(sp.eye(6), vec), sp.Matrix([[0] * 6 + [1]]))
+
+
+m_offq_f_expected = sp.Matrix([dx_off * (1 - sp.cos(g * L)), g * dx_off * sp.sin(g * L),
+                               dy_off * (1 - sp.cosh(g * L)), -g * dy_off * sp.sinh(g * L), 0, 0])
+m_offq_d_expected = sp.Matrix([dx_off * (1 - sp.cosh(g * L)), -g * dx_off * sp.sinh(g * L),
+                               dy_off * (1 - sp.cos(g * L)), g * dy_off * sp.sin(g * L), 0, 0])
+offq = {}
+for name, M_el, m_expected, k_val in (("k=g^2", M_quad_f, m_offq_f_expected, g**2),
+                                      ("k=-g^2", M_quad_d, m_offq_d_expected, -g**2)):
+    M_hat_off, m_vec = offset_map(M_el, A_quad_k.subs(k, k_val))
+    assert sp.simplify(m_vec - m_expected) == sp.zeros(6, 1)
+    # Translation form T(d) M_quad T(-d).
+    M_hat_quad = sp.diag(M_el, 1)
+    assert sp.simplify(translation(d_vec) * M_hat_quad * translation(-d_vec) - M_hat_off) == sp.zeros(7, 7)
+    # M' = A_hat M with b = -A d, M(0) = I, and the symplectic linear part.
+    A_hat_off = sp.Matrix.vstack(sp.Matrix.hstack(A_quad_k.subs(k, k_val), -A_quad_k.subs(k, k_val) * d_vec),
+                                 sp.zeros(1, 7))
+    assert sp.simplify(sp.diff(M_hat_off, L) - A_hat_off * M_hat_off) == sp.zeros(7, 7)
+    assert sp.simplify(M_hat_off.subs(L, 0) - sp.eye(7)) == sp.zeros(7, 7)
+    check_transfer_matrix(M_hat_off[:6, :6], A_quad_k.subs(k, k_val))
+    offq[name] = (M_hat_off, A_hat_off)
+    display(sp.Eq(sp.Symbol(rf"\hat{{M}}_{{offq}}({name})"), M_hat_off))
+
+# Thin lens: L -> 0 with q = k L fixed (k = g^2 > 0) gives the pure kick (q dx, -q dy).
+m_thin = m_offq_f_expected.subs(g, sp.sqrt(q / L)).applyfunc(lambda e: sp.limit(sp.simplify(e), L, 0, "+"))
+display(sp.Eq(sp.Symbol(r"m_{thin}"), m_thin))
+assert sp.simplify(m_thin - sp.Matrix([0, q * dx_off, 0, -q * dy_off, 0, 0])) == sp.zeros(6, 1)
+
+# Small g at fixed L: same m as the steering magnet with theta_x = k L dx, theta_y = -k L dy, up to O(g^4).
+m_as_steer = m_steer.subs({theta_x: g**2 * L * dx_off, theta_y: -g**2 * L * dy_off})
+for comp in range(6):
+    assert sp.limit((m_offq_f_expected[comp] - m_as_steer[comp]) / g**2, g, 0) == 0
+
+# %% [markdown]
+# ## 10. Checks
 #
 # 1. Each closed form satisfies $\mathbf{M}' = \mathbf{A}\mathbf{M}$, $\mathbf{M}(0) = \mathbf{I}$, is symplectic, and has
 #    $\det\mathbf{M} = 1$ (the function `check_transfer_matrix` above).
@@ -667,6 +772,9 @@ assert M_hat_thin == K_thin
 # 8. The skew quadrupole magnet: $\exp(\mathbf{A}L)$, the exact nonlinear EOM with the skew potential, composition,
 #    and the limit $\grave{k} \to 0$. The rotation of the normal quadrupole magnet and the thin-lens limit are
 #    checked in Section 7.
+# 9. The offset quadrupole magnet: $\mathbf{b} = -\mathbf{A}_\mathrm{quad}\mathbf{d}$ from the exact Hamiltonian,
+#    $\hat{\mathbf{M}}' = \hat{\mathbf{A}}\hat{\mathbf{M}}$, the translation form, the thin-lens limit, and the
+#    steering-magnet limit are checked in Section 9; the exact nonlinear EOM is compared below.
 
 # %%
 # Numeric samples: parameters, length, and the matching closed form.
@@ -793,8 +901,25 @@ assert diff_expr == sp.zeros(6, 6)
 M_skew_k0 = M_skew_f.applyfunc(lambda e: sp.limit(e, g, 0))
 assert sp.simplify(M_skew_k0 - M_drift_expected) == sp.zeros(6, 6)
 
+# %%
+# Check 9: offset quadrupole magnet against expm and the exact EOM for both signs of k.
+DX_NUM, DY_NUM = 0.8 * AMPLITUDE, -0.5 * AMPLITUDE
+off_func = sp.lambdify([*state, k, dx_off, dy_off, beta0], rhs_off, "numpy")
+for name, k_num in (("k=g^2", K_NUM), ("k=-g^2", -K_NUM)):
+    M_hat_off, A_hat_off = offq[name]
+    values = {g: G_NUM, gamma0: GAMMA0_NUM, L: LENGTH_QUAD, dx_off: DX_NUM, dy_off: DY_NUM, k: k_num}
+    M_hat_num = np.array(M_hat_off.subs(values).evalf(), dtype=float)
+    A_hat_num = np.array(A_hat_off.subs(values).evalf(), dtype=float)
+    err_expm = np.max(np.abs(M_hat_num - expm(A_hat_num * LENGTH_QUAD)))
+    sol = solve_ivp(lambda _s, u: off_func(*u, k_num, DX_NUM, DY_NUM, BETA0_NUM), (0.0, LENGTH_QUAD), u_start,
+                    rtol=ODE_RTOL, atol=ODE_ATOL, method="DOP853")
+    rel_err = np.max(np.abs(sol.y[:, -1] - (M_hat_num @ np.append(u_start, 1.0))[:6])) / AMPLITUDE
+    print(f"offset quad {name:7s} max |closed - expm| = {err_expm:.2e}  max |exact - linear| / amplitude = {rel_err:.2e}")
+    assert err_expm < 1.0e-12
+    assert rel_err < REL_TOL_EXACT
+
 # %% [markdown]
-# ## 10. Summary and open points
+# ## 11. Summary and open points
 #
 # 1. $\mathbf{M}' = \mathbf{A}\mathbf{M}$, $\mathbf{M}(0) = \mathbf{I}$; for constant $h$ and $k$,
 #    $\mathbf{M} = \exp(\mathbf{A}L)$. The matrices are symplectic and $\det\mathbf{M} = 1$.
@@ -810,7 +935,10 @@ assert sp.simplify(M_skew_k0 - M_drift_expected) == sp.zeros(6, 6)
 # 6. Steering magnet: the affine map $\mathbf{u}(L) = \mathbf{M}_\mathrm{drift}(L)\,\mathbf{u}(0) +
 #    (\theta_x L/2,\ \theta_x,\ \theta_y L/2,\ \theta_y,\ 0,\ 0)^\mathsf{T}$, written as a $7\times 7$ matrix with the
 #    constant $1$ appended to the phase-space vector. It equals a thin kick between two drift spaces of length $L/2$.
-# 7. All closed forms were checked against $\exp(\mathbf{A}L)$ and against the exact nonlinear EOM at small amplitude.
+# 7. Offset quadrupole magnet: $\mathbf{u}' = \mathbf{A}_\mathrm{quad}(\mathbf{u} - \mathbf{d})$ gives the affine map
+#    with $\mathbf{M}_\mathrm{quad}$ and $\mathbf{m} = (\mathbf{I} - \mathbf{M}_\mathrm{quad})\mathbf{d}$. It is a thin kick
+#    $(q\Delta_x, -q\Delta_y)$ for a thin lens and equals a steering magnet for small $g$.
+# 8. All closed forms were checked against $\exp(\mathbf{A}L)$ and against the exact nonlinear EOM at small amplitude.
 #
 # Open points (not covered here):
 #
