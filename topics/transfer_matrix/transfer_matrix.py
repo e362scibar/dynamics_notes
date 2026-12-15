@@ -6,7 +6,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.3
+#       jupytext_version: 1.19.6
 #   kernelspec:
 #     display_name: dynamics_notes
 #     language: python
@@ -20,18 +20,19 @@
 # - Licensed under GPL-3.0-or-later; see LICENSE. Provided WITHOUT ANY WARRANTY.
 
 # %% [markdown]
-# # Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, and a steering magnet
+# # Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, a skew quadrupole magnet, and a steering magnet
 #
 # Memo 2026-002
 #
-# This memo derives the linear transfer matrix of three basic elements (drift space, sector dipole magnet, and
-# quadrupole magnet) from the linearized equations of motion (EOM) of the curvilinear-coordinate memo
-# [2026-001, Sec. 11], and the affine map of a steering magnet, which adds a kick to the linear map. The reference orbit is planar and there is no x-y coupling ($\grave{k} = 0$), no sextupole, and no octupole.
+# This memo derives the linear transfer matrix of four basic elements (drift space, sector dipole magnet,
+# quadrupole magnet, and skew quadrupole magnet) from the linearized equations of motion (EOM) of the curvilinear-coordinate memo
+# [2026-001, Sec. 11], and the affine map of a steering magnet, which adds a kick to the linear map. The reference orbit is planar and there is no x-y coupling ($\grave{k} = 0$) except in the skew quadrupole magnet, no sextupole, and no octupole.
 #
 # Scope:
 # - Static magnetic fields only (no RF), so $\delta' = 0$.
 # - Every element has constant $h$ and $k$ along its length. Fringe fields are ignored (hard-edge model).
 # - The sector dipole magnet has end faces perpendicular to the reference orbit, so there is no edge focusing.
+# - The skew quadrupole magnet has $h = k = 0$ and $\grave{k} \neq 0$.
 # - The steering magnet is a straight element ($h = 0$, $k = 0$) with a uniform field, and its kick is treated to
 #   first order, like the deviations.
 # - The phase-space vector is $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$ with the conventions of
@@ -455,7 +456,97 @@ assert M_thin_x == sp.Matrix([[1, 0], [-q, 1]])
 assert M_thin_y == sp.Matrix([[1, 0], [q, 1]])
 
 # %% [markdown]
-# ## 7. Steering magnet
+# ## 7. Skew quadrupole magnet
+#
+# A skew quadrupole magnet has $h = 0$, $k = 0$, and $\grave{k} \neq 0$. The potential term $\grave{k}\,xy$ of
+# [2026-001, Sec. 7] couples the two planes, and the linearized EOM of [2026-001, Sec. 11] are $x'' = -\grave{k}\,y$,
+# $y'' = -\grave{k}\,x$, and $z' = \delta_0/\gamma_0^2$. The sum and the difference of the coordinates decouple,
+#
+# $$
+# (x + y)'' = -\grave{k}\,(x + y), \qquad (x - y)'' = +\grave{k}\,(x - y).
+# $$
+#
+# For $\grave{k} = g^2 > 0$ the sum $x + y$ obeys the focusing equation and the difference $x - y$ the defocusing
+# equation, so $(x \pm y,\ p_x \pm p_y)$ evolve with the $2\times 2$ blocks of the quadrupole magnet,
+#
+# $$
+# \mathbf{T}(L) = \begin{pmatrix} \cos gL & \sin(gL)/g \\ -g\sin gL & \cos gL \end{pmatrix}, \qquad
+# \mathbf{H}(L) = \begin{pmatrix} \cosh gL & \sinh(gL)/g \\ g\sinh gL & \cosh gL \end{pmatrix}
+# $$
+#
+# for the sum and the difference, respectively. Returning to $x$ and $y$ with $x = \tfrac{1}{2}[(x+y) + (x-y)]$ and
+# $y = \tfrac{1}{2}[(x+y) - (x-y)]$, the transfer matrix in the order $(x, p_x, y, p_y, z, \delta)$ is
+#
+# $$
+# \mathbf{M}_\mathrm{skew}(L) = \begin{pmatrix}
+# \tfrac{1}{2}(\mathbf{T} + \mathbf{H}) & \tfrac{1}{2}(\mathbf{T} - \mathbf{H}) & \mathbf{0} \\
+# \tfrac{1}{2}(\mathbf{T} - \mathbf{H}) & \tfrac{1}{2}(\mathbf{T} + \mathbf{H}) & \mathbf{0} \\
+# \mathbf{0} & \mathbf{0} & \begin{pmatrix} 1 & L/\gamma_0^2 \\ 0 & 1 \end{pmatrix}
+# \end{pmatrix}, \qquad g = \sqrt{\grave{k}}.
+# $$
+#
+# For $\grave{k} = -g^2 < 0$ the roles of $\mathbf{T}$ and $\mathbf{H}$ are exchanged, which changes the sign of the
+# off-diagonal blocks, and $g = \sqrt{-\grave{k}}$. The matrix is the matrix of a normal quadrupole magnet rotated by
+# $45^\circ$ about the $s$ axis, $\mathbf{M}_\mathrm{skew} = \mathbf{R}^\mathsf{T}\mathbf{M}_\mathrm{quad}\mathbf{R}$
+# with $k = \grave{k}$, where $\mathbf{R}$ rotates $(x, y)$ and $(p_x, p_y)$ by $45^\circ$. For $\grave{k} \to 0$ the
+# matrix tends to $\mathbf{M}_\mathrm{drift}$.
+#
+# Thin-lens approximation: $L \to 0$ with $\grave{q} = \grave{k}L$ fixed gives the coupled kick
+# $\Delta p_x = -\grave{q}\,y$, $\Delta p_y = -\grave{q}\,x$, with $x$ and $y$ unchanged.
+
+# %%
+k_skew = sp.Symbol(r"\grave{k}", real=True)
+
+# Exact Hamiltonian with the skew potential k_skew * x * y [2026-001, Sec. 7]; A is its Jacobian at the origin.
+H_skew = H_full.subs({h: 0, k: 0}) + k_skew * x_ * y_
+rhs_skew = [sp.diff(H_skew, px), -sp.diff(H_skew, x_), sp.diff(H_skew, py), -sp.diff(H_skew, y_),
+            sp.diff(H_skew, d), -sp.diff(H_skew, z_s)]
+A_skew = sp.simplify(sp.Matrix(rhs_skew).jacobian(state).subs(state_zero).subs(beta0, beta0_of_gamma0))
+A_skew_expected = sp.Matrix([
+    [0, 1, 0, 0, 0, 0],
+    [0, 0, -k_skew, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0],
+    [-k_skew, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 1 / gamma0**2],
+    [0, 0, 0, 0, 0, 0],
+])
+display(sp.Eq(sp.Symbol(r"A_{skew}"), A_skew_expected))
+assert sp.simplify(A_skew - A_skew_expected) == sp.zeros(6, 6)
+
+
+def skew_matrix(sum_block: sp.Matrix, diff_block: sp.Matrix, length: sp.Expr) -> sp.Matrix:
+    """Assemble M_skew from the blocks followed by x + y and x - y, and the slip of the z row."""
+    plus, minus = (sum_block + diff_block) / 2, (sum_block - diff_block) / 2
+    return sp.diag(sp.Matrix(sp.BlockMatrix([[plus, minus], [minus, plus]])),
+                   sp.Matrix([[1, length / gamma0**2], [0, 1]]))
+
+
+M_skew_f = skew_matrix(trig_block(g, L), hyp_block(g, L), L)  # k_skew = +g^2
+M_skew_d = skew_matrix(hyp_block(g, L), trig_block(g, L), L)  # k_skew = -g^2
+display(sp.Eq(sp.Symbol(r"M_{skew}(\grave{k}=g^2)"), M_skew_f))
+display(sp.Eq(sp.Symbol(r"M_{skew}(\grave{k}=-g^2)"), M_skew_d))
+check_transfer_matrix(M_skew_f, A_skew_expected.subs(k_skew, g**2))
+check_transfer_matrix(M_skew_d, A_skew_expected.subs(k_skew, -g**2))
+
+# Rotation by 45 degrees: M_skew = R^T M_quad R with k = k_skew.
+R2 = sp.Matrix([[1, 1], [-1, 1]]) / sp.sqrt(2)
+# R mixes x with y and p_x with p_y: in the order (x, p_x, y, p_y) it is kron(R2, I2).
+R4 = sp.kronecker_product(R2, sp.eye(2))
+R6 = sp.diag(R4, sp.eye(2))
+assert sp.simplify(R6.T * R6 - sp.eye(6)) == sp.zeros(6, 6)
+assert sp.simplify(R6.T * M_quad_f * R6 - M_skew_f) == sp.zeros(6, 6)
+assert sp.simplify(R6.T * M_quad_d * R6 - M_skew_d) == sp.zeros(6, 6)
+
+# Thin lens: L -> 0 with q_skew = k_skew L fixed gives the coupled kick.
+q_skew = sp.Symbol(r"\grave{q}", positive=True)
+M_skew_thin = M_skew_f.subs(g, sp.sqrt(q_skew / L)).applyfunc(lambda e: sp.limit(sp.simplify(e), L, 0, "+"))
+K_skew_thin = sp.eye(6)
+K_skew_thin[1, 2], K_skew_thin[3, 0] = -q_skew, -q_skew
+display(sp.Eq(sp.Symbol(r"M_{skew}^{thin}"), M_skew_thin))
+assert sp.simplify(M_skew_thin - K_skew_thin) == sp.zeros(6, 6)
+
+# %% [markdown]
+# ## 8. Steering magnet
 #
 # A steering magnet is a short dipole magnet that corrects the orbit by a small angular kick. Unlike the elements
 # above, it is not a purely linear map: a uniform field on a straight reference orbit adds a constant term to the EOM.
@@ -559,7 +650,7 @@ display(sp.Eq(sp.Symbol(r"\lim_{L \to 0} \hat{M}_{steer}"), M_hat_thin))
 assert M_hat_thin == K_thin
 
 # %% [markdown]
-# ## 8. Checks
+# ## 9. Checks
 #
 # 1. Each closed form satisfies $\mathbf{M}' = \mathbf{A}\mathbf{M}$, $\mathbf{M}(0) = \mathbf{I}$, is symplectic, and has
 #    $\det\mathbf{M} = 1$ (the function `check_transfer_matrix` above).
@@ -573,6 +664,9 @@ assert M_hat_thin == K_thin
 #    $D = \rho(1 - \cos hs)$ and $D' = \sin hs$ of [2026-001, Sec. 11].
 # 7. The steering magnet: $\hat{\mathbf{M}}_\mathrm{steer}$ agrees with the numerical matrix exponential
 #    $\exp(\hat{\mathbf{A}}L)$ and with the exact nonlinear EOM that include the kick potential.
+# 8. The skew quadrupole magnet: $\exp(\mathbf{A}L)$, the exact nonlinear EOM with the skew potential, composition,
+#    and the limit $\grave{k} \to 0$. The rotation of the normal quadrupole magnet and the thin-lens limit are
+#    checked in Section 7.
 
 # %%
 # Numeric samples: parameters, length, and the matching closed form.
@@ -677,8 +771,30 @@ rel_err = np.max(np.abs(sol.y[:, -1] - u_linear_steer[:6])) / AMPLITUDE
 print(f"steering  max |exact - linear| / amplitude = {rel_err:.2e}")
 assert rel_err < REL_TOL_EXACT
 
+# %%
+# Check 8: skew quadrupole magnet against expm, the exact EOM, composition, and the limit k_skew -> 0.
+skew_func = sp.lambdify([*state, k_skew, beta0], rhs_skew, "numpy")
+for sign in (1.0, -1.0):
+    k_skew_num = sign * K_NUM
+    M_skew_num = np.array((M_skew_f if sign > 0 else M_skew_d).subs({g: G_NUM, gamma0: GAMMA0_NUM, L: LENGTH_QUAD}).evalf(),
+                          dtype=float)
+    A_skew_num = np.array(A_skew_expected.subs({k_skew: k_skew_num, gamma0: GAMMA0_NUM}).evalf(), dtype=float)
+    err_expm = np.max(np.abs(M_skew_num - expm(A_skew_num * LENGTH_QUAD)))
+    sol = solve_ivp(lambda _s, u: skew_func(*u, k_skew_num, BETA0_NUM), (0.0, LENGTH_QUAD), u_start,
+                    rtol=ODE_RTOL, atol=ODE_ATOL, method="DOP853")
+    rel_err = np.max(np.abs(sol.y[:, -1] - M_skew_num @ u_start)) / AMPLITUDE
+    print(f"skew k={k_skew_num:+.1f}  max |closed - expm| = {err_expm:.2e}  max |exact - linear| / amplitude = {rel_err:.2e}")
+    assert err_expm < 1.0e-12
+    assert rel_err < REL_TOL_EXACT
+
+diff_expr = (M_skew_f.subs(L, L1 + L2) - M_skew_f.subs(L, L2) * M_skew_f.subs(L, L1)).applyfunc(
+    lambda e: sp.simplify(sp.expand_trig(sp.expand(e.rewrite(sp.exp)))))
+assert diff_expr == sp.zeros(6, 6)
+M_skew_k0 = M_skew_f.applyfunc(lambda e: sp.limit(e, g, 0))
+assert sp.simplify(M_skew_k0 - M_drift_expected) == sp.zeros(6, 6)
+
 # %% [markdown]
-# ## 9. Summary and open points
+# ## 10. Summary and open points
 #
 # 1. $\mathbf{M}' = \mathbf{A}\mathbf{M}$, $\mathbf{M}(0) = \mathbf{I}$; for constant $h$ and $k$,
 #    $\mathbf{M} = \exp(\mathbf{A}L)$. The matrices are symplectic and $\det\mathbf{M} = 1$.
@@ -688,16 +804,19 @@ assert rel_err < REL_TOL_EXACT
 #    and $M_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$.
 # 4. Quadrupole magnet: trigonometric block in the focusing plane, hyperbolic block in the defocusing plane, no
 #    dispersion, and $M_{56} = L/\gamma_0^2$. The thin-lens limit has the focal length $f = 1/(kL)$.
-# 5. Steering magnet: the affine map $\mathbf{u}(L) = \mathbf{M}_\mathrm{drift}(L)\,\mathbf{u}(0) +
+# 5. Skew quadrupole magnet: $x \pm y$ follow the trigonometric and the hyperbolic quadrupole blocks, giving
+#    $\mathbf{M}_\mathrm{skew}$, a normal quadrupole rotated by $45^\circ$. The thin-lens limit is the coupled kick
+#    $\Delta p_x = -\grave{q}\,y$, $\Delta p_y = -\grave{q}\,x$.
+# 6. Steering magnet: the affine map $\mathbf{u}(L) = \mathbf{M}_\mathrm{drift}(L)\,\mathbf{u}(0) +
 #    (\theta_x L/2,\ \theta_x,\ \theta_y L/2,\ \theta_y,\ 0,\ 0)^\mathsf{T}$, written as a $7\times 7$ matrix with the
 #    constant $1$ appended to the phase-space vector. It equals a thin kick between two drift spaces of length $L/2$.
-# 6. All closed forms were checked against $\exp(\mathbf{A}L)$ and against the exact nonlinear EOM at small amplitude.
+# 7. All closed forms were checked against $\exp(\mathbf{A}L)$ and against the exact nonlinear EOM at small amplitude.
 #
 # Open points (not covered here):
 #
 # - Edge focusing of dipole magnets with end-face angles, and fringe fields.
 # - The combined-function magnet ($h \neq 0$, $k \neq 0$), whose horizontal block uses $K^2 = h^2 + k$.
-# - The skew quadrupole ($\grave{k} \neq 0$) and other x-y coupling elements.
+# - Other x-y coupling elements such as a solenoid.
 # - RF cavities, which make $\delta$ non-constant, and nonlinear (sextupole and octupole) elements.
 
 # %% [markdown]

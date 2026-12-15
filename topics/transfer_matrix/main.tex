@@ -7,8 +7,8 @@
 \input{common/tex/preamble.tex}
 \setmemonumber{2026-002}
 
-\title{\en{Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, and a steering magnet}%
-       \ja{ドリフトスペース，扇型偏向磁石，四極磁石，ステアリング磁石の線形転送行列}}
+\title{\en{Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, a skew quadrupole magnet, and a steering magnet}%
+       \ja{ドリフトスペース，扇型偏向磁石，四極磁石，スキュー四極磁石，ステアリング磁石の線形転送行列}}
 \author{Hirokazu Maesaka}
 \date{Memo~\memonumber, 2026}
 
@@ -16,8 +16,8 @@
 \maketitle
 
 % Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
-\slidetitle{\en{Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, and a steering magnet}%
-            \ja{ドリフトスペース，扇型偏向磁石，四極磁石，ステアリング磁石の線形転送行列}}
+\slidetitle{\en{Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, a skew quadrupole magnet, and a steering magnet}%
+            \ja{ドリフトスペース，扇型偏向磁石，四極磁石，スキュー四極磁石，ステアリング磁石の線形転送行列}}
 \slidepoint{\en{From the linearized equations of motion in curvilinear coordinates}%
             \ja{曲線座標での線形化された運動方程式から導く}}
 \slidenote{\en{Starts from Memo 2026-001. Results are checked with sympy and against the exact equations of motion.}%
@@ -25,13 +25,13 @@
 
 \section{\en{Scope and conventions}\ja{対象と記号の規約}}
 
-\en{This memo derives the linear transfer matrix of a drift space, a sector dipole magnet, and a quadrupole magnet
-from the linearized equations of motion (EOM) of \cite[Sec.~11]{2026-001}, and the affine map of a steering magnet,
+\en{This memo derives the linear transfer matrix of a drift space, a sector dipole magnet, a quadrupole magnet, and a
+skew quadrupole magnet from the linearized equations of motion (EOM) of \cite[Sec.~11]{2026-001}, and the affine map of a steering magnet,
 which adds a kick to the linear map. The reference orbit is planar and there is
 no $x$--$y$ coupling. The results are standard (see \cite{lee2019,wiedemann2015}); the page-level content of those
 references has not been re-checked against this memo. Every result is verified with sympy in the companion notebook
 \texttt{transfer\_matrix.py}, and numerically against the exact (nonlinear) EOM.}%
-\ja{本メモでは，\cite[第 11 節]{2026-001} の線形化された運動方程式から，ドリフトスペース，扇型偏向磁石，四極磁石の
+\ja{本メモでは，\cite[第 11 節]{2026-001} の線形化された運動方程式から，ドリフトスペース，扇型偏向磁石，四極磁石，スキュー四極磁石の
 線形転送行列と，線形写像にキックを加えるステアリング磁石のアフィン写像を導く。基準軌道は平面上にあり，$x$--$y$ 結合はない。結果は標準的なものであり（\cite{lee2019,wiedemann2015}
 を参照），それらの文献の該当ページの内容は本メモ執筆時に再確認していない。すべての結果は，付随するノートブック
 \texttt{transfer\_matrix.py} で sympy により検証し，さらに厳密な（非線形の）運動方程式に対して数値的にも確認している。}
@@ -55,14 +55,17 @@ focusing in $x$. The following assumptions hold throughout.}%
   \item \en{The steering magnet is a straight element ($h = 0$, $k = 0$) with a uniform field, and its kick is treated
     to first order, like the deviations.}%
     \ja{ステアリング磁石は一様な磁場を持つ直線要素（$h = 0$，$k = 0$）であり，そのキックは偏差と同様に 1 次の範囲で扱う。}
-  \item \en{There is no skew quadrupole component ($\grave{k} = 0$), no sextupole, and no octupole ($k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$).}%
-        \ja{スキュー四極成分，六極磁石，八極磁石はない（$\grave{k} = 0$，$k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$）。}
+  \item \en{There is no skew quadrupole component ($\grave{k} = 0$) except in the skew quadrupole magnet of
+    Sec.~\ref{sec:skew}, where $h = k = 0$ and $\grave{k} \neq 0$. There is no sextupole and no octupole
+    ($k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$).}%
+        \ja{第~\ref{sec:skew} 節のスキュー四極磁石（$h = k = 0$，$\grave{k} \neq 0$）を除き，スキュー四極成分はない
+    （$\grave{k} = 0$）。六極磁石，八極磁石はない（$k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$）。}
 \end{itemize}
 
 % Slides for this section.
 \slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
-\slidepoint{\en{Elements: drift space, sector dipole, quadrupole, steering magnet}%
-            \ja{対象: ドリフトスペース，扇型偏向磁石，四極磁石，ステアリング磁石}}
+\slidepoint{\en{Elements: drift, sector dipole, quadrupole, skew quadrupole, steering}%
+            \ja{対象: ドリフト，扇型偏向磁石，四極磁石，スキュー四極磁石，ステアリング}}
 \slidemath{\mathbf{u} = (x,\, p_x,\, y,\, p_y,\, z,\, \delta)^\mathsf{T}}
 \slidepoint{\en{Static field, constant h and k per element, hard edge, k̀ = 0}%
             \ja{静磁場，要素内で h，k 一定，ハードエッジ，k̀ = 0}}
@@ -428,6 +431,81 @@ and the two $2\times 2$ blocks tend to the matrices below.}%
   0 & 0 & 0 & 0 & 1 & L/\gamma_0^2 \\ 0 & 0 & 0 & 0 & 0 & 1
 \end{pmatrix}, \quad g = \sqrt{k}}
 
+\section{\en{Skew quadrupole magnet}\ja{スキュー四極磁石}}
+\label{sec:skew}
+
+\en{A skew quadrupole magnet has $h = 0$, $k = 0$, and $\grave{k} \neq 0$. The potential term $\grave{k}\,xy$ of
+\cite[Sec.~7]{2026-001} couples the two planes, and the linearized EOM of \cite[Sec.~11]{2026-001} are
+$x'' = -\grave{k}\,y$, $y'' = -\grave{k}\,x$, and $z' = \delta_0/\gamma_0^2$. The sum and the difference of the
+coordinates decouple,}%
+\ja{スキュー四極磁石では $h = 0$，$k = 0$，$\grave{k} \neq 0$ である。\cite[第 7 節]{2026-001} のポテンシャルの項
+$\grave{k}\,xy$ が二つの面を結合し，\cite[第 11 節]{2026-001} の線形化された運動方程式は
+$x'' = -\grave{k}\,y$，$y'' = -\grave{k}\,x$，$z' = \delta_0/\gamma_0^2$ である。座標の和と差は分離し，}
+\begin{equation}
+  (x + y)'' = -\grave{k}\,(x + y), \qquad (x - y)'' = +\grave{k}\,(x - y) .
+  \label{eq:skew_sum_diff}
+\end{equation}
+\en{For $\grave{k} = g^2 > 0$ the sum $x + y$ obeys the focusing equation and the difference $x - y$ the defocusing
+equation, so $(x \pm y,\ p_x \pm p_y)$ evolve with the $2\times 2$ blocks of the quadrupole magnet,}%
+\ja{$\grave{k} = g^2 > 0$ では和 $x + y$ が集束の方程式，差 $x - y$ が発散の方程式に従う。したがって
+$(x \pm y,\ p_x \pm p_y)$ は，四極磁石の $2\times 2$ ブロック}
+\begin{equation}
+  \mathbf{T}(L) = \begin{pmatrix} \cos gL & \sin(gL)/g \\ -g\sin gL & \cos gL \end{pmatrix}, \qquad
+  \mathbf{H}(L) = \begin{pmatrix} \cosh gL & \sinh(gL)/g \\ g\sinh gL & \cosh gL \end{pmatrix}
+  \label{eq:TH}
+\end{equation}
+\en{for the sum and the difference, respectively. Returning to $x$ and $y$ with $x = \tfrac{1}{2}[(x+y) + (x-y)]$ and
+$y = \tfrac{1}{2}[(x+y) - (x-y)]$, the transfer matrix in the order $(x, p_x, y, p_y, z, \delta)$ is}%
+\ja{で，それぞれ和と差について発展する。$x = \tfrac{1}{2}[(x+y) + (x-y)]$，$y = \tfrac{1}{2}[(x+y) - (x-y)]$ で
+$x$，$y$ に戻すと，$(x, p_x, y, p_y, z, \delta)$ の順序での転送行列は}
+\begin{equation}
+  \mathbf{M}_\mathrm{skew}(L) = \begin{pmatrix}
+    \tfrac{1}{2}(\mathbf{T} + \mathbf{H}) & \tfrac{1}{2}(\mathbf{T} - \mathbf{H}) & \mathbf{0} \\
+    \tfrac{1}{2}(\mathbf{T} - \mathbf{H}) & \tfrac{1}{2}(\mathbf{T} + \mathbf{H}) & \mathbf{0} \\
+    \mathbf{0} & \mathbf{0} & \begin{pmatrix} 1 & L/\gamma_0^2 \\ 0 & 1 \end{pmatrix}
+  \end{pmatrix}, \qquad g = \sqrt{\grave{k}} .
+  \label{eq:M_skew}
+\end{equation}
+\en{For $\grave{k} = -g^2 < 0$ the roles of $\mathbf{T}$ and $\mathbf{H}$ are exchanged, which changes the sign of the
+off-diagonal blocks, and $g = \sqrt{-\grave{k}}$. The matrix is the matrix of a normal quadrupole magnet rotated by
+$45^\circ$ about the $s$ axis, $\mathbf{M}_\mathrm{skew} = \mathbf{R}^\mathsf{T}\mathbf{M}_\mathrm{quad}\mathbf{R}$ with
+$k = \grave{k}$, where $\mathbf{R}$ rotates $(x, y)$ and $(p_x, p_y)$ by $45^\circ$. For $\grave{k} \to 0$ the matrix
+tends to $\mathbf{M}_\mathrm{drift}$.}%
+\ja{$\grave{k} = -g^2 < 0$ では $\mathbf{T}$ と $\mathbf{H}$ の役割が入れ替わり，非対角ブロックの符号が変わる。
+$g = \sqrt{-\grave{k}}$ である。この行列は，ノーマル四極磁石を $s$ 軸まわりに $45^\circ$ 回転したものであり，
+$\mathbf{M}_\mathrm{skew} = \mathbf{R}^\mathsf{T}\mathbf{M}_\mathrm{quad}\mathbf{R}$（$k = \grave{k}$）である。
+$\mathbf{R}$ は $(x, y)$ と $(p_x, p_y)$ を $45^\circ$ 回転する。$\grave{k} \to 0$ で行列は
+$\mathbf{M}_\mathrm{drift}$ に近づく。}
+
+\en{Thin-lens approximation. Let $L \to 0$ with $\grave{q} = \grave{k}L$ fixed. Then $\mathbf{T} \to
+\begin{pmatrix} 1 & 0 \\ -\grave{q} & 1 \end{pmatrix}$ and $\mathbf{H} \to \begin{pmatrix} 1 & 0 \\ \grave{q} & 1
+\end{pmatrix}$, and the map is a coupled kick,}%
+\ja{薄肉レンズ近似。$\grave{q} = \grave{k}L$ を一定にして $L \to 0$ とすると，
+$\mathbf{T} \to \begin{pmatrix} 1 & 0 \\ -\grave{q} & 1 \end{pmatrix}$，
+$\mathbf{H} \to \begin{pmatrix} 1 & 0 \\ \grave{q} & 1 \end{pmatrix}$ であり，写像は結合したキックになる。}
+\begin{equation}
+  \Delta p_x = -\grave{q}\,y, \qquad \Delta p_y = -\grave{q}\,x, \qquad x,\ y \ \text{unchanged}.
+  \label{eq:thin_skew}
+\end{equation}
+
+% Slides for this section.
+\slidetitle{\en{Skew quadrupole magnet}\ja{スキュー四極磁石}}
+\slidepoint{\en{h = k = 0, k̀ = g^2: x'' = -k̀ y, y'' = -k̀ x couples the planes}%
+            \ja{h = k = 0，k̀ = g^2: x'' = -k̀ y，y'' = -k̀ x が面を結合}}
+\slidemath{(x + y)'' = -\grave{k}\,(x + y), \qquad (x - y)'' = +\grave{k}\,(x - y)}
+\slidepoint{\en{x + y and x - y follow the quadrupole blocks T (cos) and H (cosh)}%
+            \ja{x + y，x - y は四極磁石のブロック T（cos），H（cosh）に従う}}
+
+\slidetitle{\en{Skew quadrupole magnet: transfer matrix}\ja{スキュー四極磁石: 転送行列}}
+\slidemath{\mathbf{M}_\mathrm{skew}(L) = \begin{pmatrix}
+  \tfrac{1}{2}(\mathbf{T} + \mathbf{H}) & \tfrac{1}{2}(\mathbf{T} - \mathbf{H}) & \mathbf{0} \\
+  \tfrac{1}{2}(\mathbf{T} - \mathbf{H}) & \tfrac{1}{2}(\mathbf{T} + \mathbf{H}) & \mathbf{0} \\
+  \mathbf{0} & \mathbf{0} & \begin{pmatrix} 1 & L/\gamma_0^2 \\ 0 & 1 \end{pmatrix}
+\end{pmatrix}}
+\slidepoint{\en{Normal quadrupole rotated by 45 degrees; T, H as in the quadrupole magnet}%
+            \ja{ノーマル四極磁石を 45° 回転したもの。T，H は四極磁石と同じ}}
+\slidemath{\Delta p_x = -\grave{q}\,y, \qquad \Delta p_y = -\grave{q}\,x \quad (\text{thin lens})}
+
 \section{\en{Steering magnet}\ja{ステアリング磁石}}
 \label{sec:steering}
 
@@ -546,6 +624,12 @@ $\mathbf{m} \to (0,\ \theta_x,\ 0,\ \theta_y,\ 0,\ 0)^\mathsf{T}$ となる。}
     $\mathbf{M}_\mathrm{quad} \to \mathbf{M}_\mathrm{drift}$ for $k \to 0$.}%
     \ja{極限: $h \to 0$ で $\mathbf{M}_\mathrm{bend} \to \mathbf{M}_\mathrm{drift}$，$k \to 0$ で
     $\mathbf{M}_\mathrm{quad} \to \mathbf{M}_\mathrm{drift}$ となる。}
+  \item \en{Skew quadrupole magnet: $\mathbf{M}' = \mathbf{A}\mathbf{M}$ with the coupled $\mathbf{A}$, symplecticity,
+    $\det\mathbf{M} = 1$, $\exp(\mathbf{A}L)$, the exact nonlinear EOM at small amplitude, the rotation
+    $\mathbf{R}^\mathsf{T}\mathbf{M}_\mathrm{quad}\mathbf{R}$, and the thin-lens limit.}%
+    \ja{スキュー四極磁石: 結合した $\mathbf{A}$ に対する $\mathbf{M}' = \mathbf{A}\mathbf{M}$，シンプレクティック性，
+    $\det\mathbf{M} = 1$，$\exp(\mathbf{A}L)$，小振幅での厳密な非線形運動方程式，回転
+    $\mathbf{R}^\mathsf{T}\mathbf{M}_\mathrm{quad}\mathbf{R}$，薄肉レンズの極限。}
   \item \en{Steering magnet: $\hat{\mathbf{M}}_\mathrm{steer} = \exp(\hat{\mathbf{A}}L)$ (SymPy and SciPy), the
     decomposition drift $L/2$, thin kick, drift $L/2$, and the exact nonlinear EOM with the kick potential
     \eqref{eq:H_steer} at small amplitude.}%
@@ -587,6 +671,12 @@ $\mathbf{m} \to (0,\ \theta_x,\ 0,\ \theta_y,\ 0,\ 0)^\mathsf{T}$ となる。}
     no dispersion, and $M_{56} = L/\gamma_0^2$. The thin-lens limit has the focal length $f = 1/(kL)$.}%
     \ja{四極磁石: 集束面では三角関数，発散面では双曲線関数のブロック，分散なし，$M_{56} = L/\gamma_0^2$。
     薄肉レンズ近似の焦点距離は $f = 1/(kL)$ である。}
+  \item \en{Skew quadrupole magnet: $x \pm y$ follow the trigonometric and the hyperbolic quadrupole blocks, giving
+    $\mathbf{M}_\mathrm{skew}$ of \eqref{eq:M_skew}, a quadrupole rotated by $45^\circ$. The thin-lens limit is the
+    coupled kick \eqref{eq:thin_skew}.}%
+    \ja{スキュー四極磁石: $x \pm y$ が四極磁石の三角関数ブロックと双曲線関数ブロックに従い，\eqref{eq:M_skew} の
+    $\mathbf{M}_\mathrm{skew}$（$45^\circ$ 回転した四極磁石）が得られる。薄肉レンズの極限は結合したキック
+    \eqref{eq:thin_skew} である。}
   \item \en{Steering magnet: the affine map $\mathbf{u}(L) = \mathbf{M}_\mathrm{drift}(L)\,\mathbf{u}(0) + \mathbf{m}$
     with $\mathbf{m}$ of \eqref{eq:M_steer}, written as a $7\times 7$ matrix with the constant $1$ appended to the
     phase-space vector. It equals a thin kick between two drift spaces of length $L/2$.}%
@@ -595,11 +685,11 @@ $\mathbf{m} \to (0,\ \theta_x,\ 0,\ \theta_y,\ 0,\ 0)^\mathsf{T}$ となる。}
     位相空間ベクトルに定数 $1$ を付け加えた $7\times 7$ 行列で表す。長さ $L/2$ の二つのドリフトスペースの間の
     薄肉キックに等しい。}
   \item \en{Open points, not covered here: edge focusing of dipole magnets with end-face angles and fringe fields; the
-    combined-function magnet ($h \neq 0$, $k \neq 0$), whose horizontal block uses $K^2 = h^2 + k$; the skew
-    quadrupole and other $x$--$y$ coupling elements; RF cavities, which make $\delta$ non-constant; nonlinear
+    combined-function magnet ($h \neq 0$, $k \neq 0$), whose horizontal block uses $K^2 = h^2 + k$; other
+    $x$--$y$ coupling elements such as a solenoid; RF cavities, which make $\delta$ non-constant; nonlinear
     elements such as sextupoles and octupoles.}%
     \ja{本メモで扱わない点: 端面角を持つ偏向磁石のエッジ集束と端部の漏れ磁場，複合型磁石（$h \neq 0$，$k \neq 0$，
-    水平ブロックは $K^2 = h^2 + k$ を用いる），スキュー四極磁石などの $x$--$y$ 結合要素，$\delta$ を一定でなくする
+    水平ブロックは $K^2 = h^2 + k$ を用いる），ソレノイドなどの $x$--$y$ 結合要素，$\delta$ を一定でなくする
     RF 空洞，六極磁石や八極磁石などの非線形要素。}
 \end{enumerate}
 
@@ -610,6 +700,9 @@ $\mathbf{m} \to (0,\ \theta_x,\ 0,\ \theta_y,\ 0,\ 0)^\mathsf{T}$ となる。}
             \ja{扇型偏向磁石: θ = hL の cos，sin，分散の列，M56 に -ρ(θ - sin θ)}}
 \slidepoint{\en{Quadrupole magnet: trigonometric and hyperbolic blocks; no dispersion}%
             \ja{四極磁石: 三角関数と双曲線関数のブロック，分散なし}}
+\slidepoint{\en{Skew quadrupole magnet: a quadrupole rotated by 45 degrees; couples x and y}%
+            \ja{スキュー四極磁石: 45° 回転した四極磁石。x と y を結合}}
+\slidetitle{\en{Summary (continued)}\ja{まとめ（続き）}}
 \slidepoint{\en{Steering magnet: affine map = drift L/2, thin kick, drift L/2}%
             \ja{ステアリング磁石: アフィン写像 = ドリフト L/2，薄肉キック，ドリフト L/2}}
 \slidepoint{\en{Not covered: edge focusing, combined-function magnet, coupling, RF}%
