@@ -7,8 +7,8 @@
 \input{common/tex/preamble.tex}
 \setmemonumber{2026-002}
 
-\title{\en{Linear transfer matrices of a drift space, a sector dipole magnet, and a quadrupole magnet}%
-       \ja{ドリフトスペース，扇型偏向磁石，四極磁石の線形転送行列}}
+\title{\en{Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, and a steering magnet}%
+       \ja{ドリフトスペース，扇型偏向磁石，四極磁石，ステアリング磁石の線形転送行列}}
 \author{Hirokazu Maesaka}
 \date{Memo~\memonumber, 2026}
 
@@ -16,8 +16,8 @@
 \maketitle
 
 % Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
-\slidetitle{\en{Linear transfer matrices of a drift space, a sector dipole magnet, and a quadrupole magnet}%
-            \ja{ドリフトスペース，扇型偏向磁石，四極磁石の線形転送行列}}
+\slidetitle{\en{Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, and a steering magnet}%
+            \ja{ドリフトスペース，扇型偏向磁石，四極磁石，ステアリング磁石の線形転送行列}}
 \slidepoint{\en{From the linearized equations of motion in curvilinear coordinates}%
             \ja{曲線座標での線形化された運動方程式から導く}}
 \slidenote{\en{Starts from Memo 2026-001. Results are checked with sympy and against the exact equations of motion.}%
@@ -26,12 +26,13 @@
 \section{\en{Scope and conventions}\ja{対象と記号の規約}}
 
 \en{This memo derives the linear transfer matrix of a drift space, a sector dipole magnet, and a quadrupole magnet
-from the linearized equations of motion (EOM) of \cite[Sec.~11]{2026-001}. The reference orbit is planar and there is
+from the linearized equations of motion (EOM) of \cite[Sec.~11]{2026-001}, and the affine map of a steering magnet,
+which adds a kick to the linear map. The reference orbit is planar and there is
 no $x$--$y$ coupling. The results are standard (see \cite{lee2019,wiedemann2015}); the page-level content of those
 references has not been re-checked against this memo. Every result is verified with sympy in the companion notebook
 \texttt{transfer\_matrix.py}, and numerically against the exact (nonlinear) EOM.}%
 \ja{本メモでは，\cite[第 11 節]{2026-001} の線形化された運動方程式から，ドリフトスペース，扇型偏向磁石，四極磁石の
-線形転送行列を導く。基準軌道は平面上にあり，$x$--$y$ 結合はない。結果は標準的なものであり（\cite{lee2019,wiedemann2015}
+線形転送行列と，線形写像にキックを加えるステアリング磁石のアフィン写像を導く。基準軌道は平面上にあり，$x$--$y$ 結合はない。結果は標準的なものであり（\cite{lee2019,wiedemann2015}
 を参照），それらの文献の該当ページの内容は本メモ執筆時に再確認していない。すべての結果は，付随するノートブック
 \texttt{transfer\_matrix.py} で sympy により検証し，さらに厳密な（非線形の）運動方程式に対して数値的にも確認している。}
 
@@ -51,14 +52,17 @@ focusing in $x$. The following assumptions hold throughout.}%
         \ja{各要素の中で $h$ と $k$ は一定とし，端部の漏れ磁場は無視する（ハードエッジモデル）。}
   \item \en{The sector dipole magnet has end faces perpendicular to the reference orbit, so it has no edge focusing.}%
         \ja{扇型偏向磁石の端面は基準軌道に垂直であり，エッジ集束はない。}
+  \item \en{The steering magnet is a straight element ($h = 0$, $k = 0$) with a uniform field, and its kick is treated
+    to first order, like the deviations.}%
+    \ja{ステアリング磁石は一様な磁場を持つ直線要素（$h = 0$，$k = 0$）であり，そのキックは偏差と同様に 1 次の範囲で扱う。}
   \item \en{There is no skew quadrupole component ($\grave{k} = 0$), no sextupole, and no octupole ($k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$).}%
         \ja{スキュー四極成分，六極磁石，八極磁石はない（$\grave{k} = 0$，$k_2 = \grave{k}_2 = k_3 = \grave{k}_3 = 0$）。}
 \end{itemize}
 
 % Slides for this section.
 \slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
-\slidepoint{\en{Elements: drift space, sector dipole magnet, quadrupole magnet}%
-            \ja{対象: ドリフトスペース，扇型偏向磁石，四極磁石}}
+\slidepoint{\en{Elements: drift space, sector dipole, quadrupole, steering magnet}%
+            \ja{対象: ドリフトスペース，扇型偏向磁石，四極磁石，ステアリング磁石}}
 \slidemath{\mathbf{u} = (x,\, p_x,\, y,\, p_y,\, z,\, \delta)^\mathsf{T}}
 \slidepoint{\en{Static field, constant h and k per element, hard edge, k̀ = 0}%
             \ja{静磁場，要素内で h，k 一定，ハードエッジ，k̀ = 0}}
@@ -424,6 +428,100 @@ and the two $2\times 2$ blocks tend to the matrices below.}%
   0 & 0 & 0 & 0 & 1 & L/\gamma_0^2 \\ 0 & 0 & 0 & 0 & 0 & 1
 \end{pmatrix}, \quad g = \sqrt{k}}
 
+\section{\en{Steering magnet}\ja{ステアリング磁石}}
+\label{sec:steering}
+
+\en{A steering magnet is a short dipole magnet that corrects the orbit by a small angular kick. Unlike the elements
+above, it is not a purely linear map: a uniform field on a straight reference orbit adds a constant term to the EOM.
+The element is straight ($h = 0$, $k = 0$), and the other assumptions listed in the first section hold. The horizontal and vertical
+\emph{kick angles} $\theta_x$ and $\theta_y$ are the changes of $p_x$ and $p_y$ over the whole element of length $L$
+(positive toward $+x$ and $+y$). For a uniform field $B_y$ with the normalized strength $b_y = qB_y/P_0$, the
+potential of the field is $b_y\,x$, which enters the Hamiltonian with the same sign as the term $h\,x$ of the dipole
+magnet in \cite[Sec.~7]{2026-001}, so that $\theta_x = -b_y L$. The vertical kick is defined in the same way by
+$\theta_y$. The potential terms with $h = k = 0$ are then $-(\theta_x\,x + \theta_y\,y)/L$ and the Hamiltonian of
+\cite[Sec.~10]{2026-001} becomes}%
+\ja{ステアリング磁石は，小さな角度のキックで軌道を補正する短い偏向磁石である。ここまでの要素と異なり，これは
+純粋な線形写像ではない。直線の基準軌道上の一様な磁場は，運動方程式に定数項を加えるためである。
+要素は直線（$h = 0$，$k = 0$）であり，最初の節に挙げたその他の仮定が成り立つ。水平方向と鉛直方向の\emph{キック角}
+$\theta_x$，$\theta_y$ は，長さ $L$ の要素全体での $p_x$，$p_y$ の変化量である（$+x$，$+y$ 向きを正とする）。
+規格化された強さ $b_y = qB_y/P_0$ の一様な磁場 $B_y$ のポテンシャルは $b_y\,x$ であり，これは
+\cite[第 7 節]{2026-001} の偏向磁石の項 $h\,x$ と同じ符号でハミルトニアンに入るので，$\theta_x = -b_y L$ である。
+鉛直方向のキックも同様に $\theta_y$ で定義する。$h = k = 0$ のときポテンシャルの項は $-(\theta_x\,x + \theta_y\,y)/L$
+となり，\cite[第 10 節]{2026-001} のハミルトニアンは}
+\begin{equation}
+  H = H_\mathrm{drift} - \frac{\theta_x\,x + \theta_y\,y}{L} ,
+  \label{eq:H_steer}
+\end{equation}
+\en{where $H_\mathrm{drift}$ is the Hamiltonian with $h = k = 0$. To first order in the deviations and the kick angles,
+the EOM are $\mathbf{u}' = \mathbf{A}\,\mathbf{u} + \mathbf{b}$ with $\mathbf{A}$ of the drift space and the constant
+vector}%
+\ja{となる。$H_\mathrm{drift}$ は $h = k = 0$ のハミルトニアンである。偏差とキック角について 1 次の範囲では，
+運動方程式は $\mathbf{u}' = \mathbf{A}\,\mathbf{u} + \mathbf{b}$ であり，$\mathbf{A}$ はドリフトスペースの行列，
+$\mathbf{b}$ は定数ベクトル}
+\begin{equation}
+  \mathbf{b} = \Big(0,\ \frac{\theta_x}{L},\ 0,\ \frac{\theta_y}{L},\ 0,\ 0\Big)^\mathsf{T} .
+  \label{eq:b_steer}
+\end{equation}
+\en{The path-length change caused by the kick is of second order, and the kick angle is taken independent of $\delta$
+(the correction is of relative order $\delta$).}%
+\ja{キックによる経路長の変化は 2 次であり，キック角は $\delta$ によらないとする（補正は相対的に $\delta$ の次数である）。}
+
+\en{Append the constant $1$ to the phase-space vector, $\hat{\mathbf{u}} = (\mathbf{u}, 1)^\mathsf{T}$. Then
+$\hat{\mathbf{u}}' = \hat{\mathbf{A}}\,\hat{\mathbf{u}}$ with the $7\times 7$ matrix}%
+\ja{位相空間ベクトルに定数 $1$ を付け加え，$\hat{\mathbf{u}} = (\mathbf{u}, 1)^\mathsf{T}$ とする。すると
+$\hat{\mathbf{u}}' = \hat{\mathbf{A}}\,\hat{\mathbf{u}}$ であり，$7\times 7$ 行列は}
+\begin{equation}
+  \hat{\mathbf{A}} = \begin{pmatrix} \mathbf{A} & \mathbf{b} \\ \mathbf{0}^\mathsf{T} & 0 \end{pmatrix} .
+  \label{eq:A_hat}
+\end{equation}
+\en{For the drift space $\mathbf{A}^2 = 0$, and $\mathbf{A}\mathbf{b} = (\theta_x/L,\ 0,\ \theta_y/L,\ 0,\ 0,\ 0)^\mathsf{T}$
+gives $\mathbf{A}^2\mathbf{b} = 0$, so $\hat{\mathbf{A}}^3 = 0$ and the exponential stops at the quadratic term,
+$\exp(\hat{\mathbf{A}}L) = \mathbf{I} + \hat{\mathbf{A}}L + \hat{\mathbf{A}}^2L^2/2$. The result is the affine map
+$\mathbf{u}(L) = \mathbf{M}_\mathrm{drift}(L)\,\mathbf{u}(0) + \mathbf{m}$ with}%
+\ja{ドリフトスペースでは $\mathbf{A}^2 = 0$ であり，$\mathbf{A}\mathbf{b} = (\theta_x/L,\ 0,\ \theta_y/L,\ 0,\ 0,\ 0)^\mathsf{T}$
+から $\mathbf{A}^2\mathbf{b} = 0$ となる。したがって $\hat{\mathbf{A}}^3 = 0$ であり，指数関数は 2 次の項で終わり，
+$\exp(\hat{\mathbf{A}}L) = \mathbf{I} + \hat{\mathbf{A}}L + \hat{\mathbf{A}}^2L^2/2$ である。結果はアフィン写像
+$\mathbf{u}(L) = \mathbf{M}_\mathrm{drift}(L)\,\mathbf{u}(0) + \mathbf{m}$ であり，}
+\begin{equation}
+  \begin{aligned}
+    \hat{\mathbf{M}}_\mathrm{steer}(L) &= \exp(\hat{\mathbf{A}}L)
+      = \begin{pmatrix} \mathbf{M}_\mathrm{drift}(L) & \mathbf{m} \\ \mathbf{0}^\mathsf{T} & 1 \end{pmatrix}, \\
+    \mathbf{m} &= \mathbf{b}\,L + \frac{1}{2}\,\mathbf{A}\mathbf{b}\,L^2
+      = \Big(\frac{\theta_x L}{2},\ \theta_x,\ \frac{\theta_y L}{2},\ \theta_y,\ 0,\ 0\Big)^\mathsf{T} .
+  \end{aligned}
+  \label{eq:M_steer}
+\end{equation}
+\en{That is, $x(L) = x_0 + L\,p_{x0} + \theta_x L/2$ and $p_x(L) = p_{x0} + \theta_x$, and the same for $y$. The
+element is a drift space of length $L/2$, a thin kick $(\Delta p_x, \Delta p_y) = (\theta_x, \theta_y)$, and a drift space
+of length $L/2$. The linear part of the map is $\mathbf{M}_\mathrm{drift}$, which is symplectic, so the affine map is
+canonical. The $7\times 7$ matrices compose like the $6\times 6$ matrices, $\hat{\mathbf{M}}_\mathrm{tot} =
+\hat{\mathbf{M}}_n\cdots\hat{\mathbf{M}}_1$, so a steering magnet can be placed in a chain with the other elements by
+appending the row and the column of the constant $1$ to them. In the thin-kick limit $L \to 0$ with $\theta_x$ and
+$\theta_y$ fixed, $\mathbf{M}_\mathrm{drift} \to \mathbf{I}$ and $\mathbf{m} \to (0,\ \theta_x,\ 0,\ \theta_y,\ 0,\ 0)^\mathsf{T}$.}%
+\ja{すなわち $x(L) = x_0 + L\,p_{x0} + \theta_x L/2$，$p_x(L) = p_{x0} + \theta_x$ であり，$y$ も同様である。
+この要素は，長さ $L/2$ のドリフトスペース，薄肉のキック $(\Delta p_x, \Delta p_y) = (\theta_x, \theta_y)$，
+長さ $L/2$ のドリフトスペースを並べたものに等しい。写像の線形部分 $\mathbf{M}_\mathrm{drift}$ はシンプレクティック
+なので，アフィン写像は正準である。$7\times 7$ 行列は $6\times 6$ 行列と同様に合成でき，
+$\hat{\mathbf{M}}_\mathrm{tot} = \hat{\mathbf{M}}_n\cdots\hat{\mathbf{M}}_1$ である。したがって，他の要素に定数 $1$ の
+行と列を付け加えれば，ステアリング磁石を他の要素と同じ列に並べられる。$\theta_x$，$\theta_y$ を一定にして
+$L \to 0$ とする薄肉キックの極限では，$\mathbf{M}_\mathrm{drift} \to \mathbf{I}$，
+$\mathbf{m} \to (0,\ \theta_x,\ 0,\ \theta_y,\ 0,\ 0)^\mathsf{T}$ となる。}
+
+% Slides for this section.
+\slidetitle{\en{Steering magnet: kick and equations of motion}\ja{ステアリング磁石: キックと運動方程式}}
+\slidepoint{\en{Straight element, uniform field; kick angles theta_x, theta_y over L}%
+            \ja{直線要素，一様な磁場。長さ L 全体でのキック角 θ_x，θ_y}}
+\slidemath{H = H_\mathrm{drift} - \frac{\theta_x\,x + \theta_y\,y}{L}}
+\slidemath{\mathbf{u}' = \mathbf{A}\,\mathbf{u} + \mathbf{b}, \qquad
+           \mathbf{b} = \Big(0,\ \frac{\theta_x}{L},\ 0,\ \frac{\theta_y}{L},\ 0,\ 0\Big)^\mathsf{T}}
+
+\slidetitle{\en{Steering magnet: affine map}\ja{ステアリング磁石: アフィン写像}}
+\slidemath{\hat{\mathbf{M}}_\mathrm{steer}(L) = \exp(\hat{\mathbf{A}}L)
+  = \begin{pmatrix} \mathbf{M}_\mathrm{drift}(L) & \mathbf{m} \\ \mathbf{0}^\mathsf{T} & 1 \end{pmatrix}}
+\slidemath{\mathbf{m} = \Big(\frac{\theta_x L}{2},\ \theta_x,\ \frac{\theta_y L}{2},\ \theta_y,\ 0,\ 0\Big)^\mathsf{T}}
+\slidepoint{\en{Equal to drift L/2, thin kick, drift L/2; thin kick for L -> 0}%
+            \ja{ドリフト L/2，薄肉キック，ドリフト L/2 に等しい。L → 0 で薄肉キック}}
+
 \section{\en{Checks}\ja{確認}}
 
 \en{The notebook performs the following checks for every element.}%
@@ -448,6 +546,12 @@ and the two $2\times 2$ blocks tend to the matrices below.}%
     $\mathbf{M}_\mathrm{quad} \to \mathbf{M}_\mathrm{drift}$ for $k \to 0$.}%
     \ja{極限: $h \to 0$ で $\mathbf{M}_\mathrm{bend} \to \mathbf{M}_\mathrm{drift}$，$k \to 0$ で
     $\mathbf{M}_\mathrm{quad} \to \mathbf{M}_\mathrm{drift}$ となる。}
+  \item \en{Steering magnet: $\hat{\mathbf{M}}_\mathrm{steer} = \exp(\hat{\mathbf{A}}L)$ (SymPy and SciPy), the
+    decomposition drift $L/2$, thin kick, drift $L/2$, and the exact nonlinear EOM with the kick potential
+    \eqref{eq:H_steer} at small amplitude.}%
+    \ja{ステアリング磁石: $\hat{\mathbf{M}}_\mathrm{steer} = \exp(\hat{\mathbf{A}}L)$（SymPy と SciPy），
+    ドリフト $L/2$，薄肉キック，ドリフト $L/2$ への分解，キックのポテンシャル \eqref{eq:H_steer} を含む厳密な
+    非線形運動方程式との小振幅での一致。}
   \item \en{The $\delta_0$ column of $\mathbf{M}_\mathrm{bend}$ gives $D = \rho(1-\cos hs)$ and $D' = \sin hs$ of
     \cite[Sec.~11]{2026-001}.}%
     \ja{$\mathbf{M}_\mathrm{bend}$ の $\delta_0$ の列は，\cite[第 11 節]{2026-001} の $D = \rho(1-\cos hs)$，
@@ -483,6 +587,13 @@ and the two $2\times 2$ blocks tend to the matrices below.}%
     no dispersion, and $M_{56} = L/\gamma_0^2$. The thin-lens limit has the focal length $f = 1/(kL)$.}%
     \ja{四極磁石: 集束面では三角関数，発散面では双曲線関数のブロック，分散なし，$M_{56} = L/\gamma_0^2$。
     薄肉レンズ近似の焦点距離は $f = 1/(kL)$ である。}
+  \item \en{Steering magnet: the affine map $\mathbf{u}(L) = \mathbf{M}_\mathrm{drift}(L)\,\mathbf{u}(0) + \mathbf{m}$
+    with $\mathbf{m}$ of \eqref{eq:M_steer}, written as a $7\times 7$ matrix with the constant $1$ appended to the
+    phase-space vector. It equals a thin kick between two drift spaces of length $L/2$.}%
+    \ja{ステアリング磁石: アフィン写像
+    $\mathbf{u}(L) = \mathbf{M}_\mathrm{drift}(L)\,\mathbf{u}(0) + \mathbf{m}$（$\mathbf{m}$ は \eqref{eq:M_steer}）であり，
+    位相空間ベクトルに定数 $1$ を付け加えた $7\times 7$ 行列で表す。長さ $L/2$ の二つのドリフトスペースの間の
+    薄肉キックに等しい。}
   \item \en{Open points, not covered here: edge focusing of dipole magnets with end-face angles and fringe fields; the
     combined-function magnet ($h \neq 0$, $k \neq 0$), whose horizontal block uses $K^2 = h^2 + k$; the skew
     quadrupole and other $x$--$y$ coupling elements; RF cavities, which make $\delta$ non-constant; nonlinear
@@ -499,6 +610,8 @@ and the two $2\times 2$ blocks tend to the matrices below.}%
             \ja{扇型偏向磁石: θ = hL の cos，sin，分散の列，M56 に -ρ(θ - sin θ)}}
 \slidepoint{\en{Quadrupole magnet: trigonometric and hyperbolic blocks; no dispersion}%
             \ja{四極磁石: 三角関数と双曲線関数のブロック，分散なし}}
+\slidepoint{\en{Steering magnet: affine map = drift L/2, thin kick, drift L/2}%
+            \ja{ステアリング磁石: アフィン写像 = ドリフト L/2，薄肉キック，ドリフト L/2}}
 \slidepoint{\en{Not covered: edge focusing, combined-function magnet, coupling, RF}%
             \ja{未対応: エッジ集束，複合型磁石，結合，RF}}
 

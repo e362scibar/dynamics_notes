@@ -9,6 +9,7 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 
 | Key | English | Japanese | Forbidden | Note |
 |---|---|---|---|---|
+| `affine_map` | affine map | アフィン写像 | — | — |
 | `canonical` | canonical | 正準 | — | — |
 | `closed_orbit` | closed orbit | 閉軌道 | — | — |
 | `conjugate` | conjugate | 共役 | — | — |
@@ -33,6 +34,7 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `homogeneous_solution` | homogeneous solution | 斉次解 | — | The solution of the equation without the inhomogeneous term. 斉次解 is the form used in the existing memos. |
 | `ideal_orbit` | ideal orbit | 理想軌道 | — | — |
 | `independent_variable` | independent variable | 独立変数 | — | — |
+| `kick_angle` | kick angle | キック角 | — | — |
 | `lagrangian` | Lagrangian | ラグランジアン | — | — |
 | `legendre_transformation` | Legendre transformation | ルジャンドル変換 | Legendre 変換 | Write the name in katakana in Japanese text. |
 | `line_element` | line element | 線要素 | — | — |
@@ -53,6 +55,7 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `sextupole_magnet` | sextupole magnet | 六極磁石 | — | — |
 | `skew_quadrupole_magnet` | skew quadrupole magnet | スキュー四極磁石 | — | — |
 | `solenoid` | solenoid | ソレノイド | — | — |
+| `steering_magnet` | steering magnet | ステアリング磁石 | — | — |
 | `symplectic` | symplectic | シンプレクティック | — | — |
 | `thin_lens_approximation` | thin-lens approximation | 薄肉レンズ近似 | 薄いレンズ近似, 薄レンズ近似 | — |
 | `torsion` | torsion | ねじれ | — | Use ねじれ for the geometric property (e.g. zero torsion). Use 捩率 only when a concrete value is given, e.g. 捩率 τ = 0.5 m^-1. |

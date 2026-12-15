@@ -6,7 +6,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.6
+#       jupytext_version: 1.19.3
 #   kernelspec:
 #     display_name: dynamics_notes
 #     language: python
@@ -20,18 +20,20 @@
 # - Licensed under GPL-3.0-or-later; see LICENSE. Provided WITHOUT ANY WARRANTY.
 
 # %% [markdown]
-# # Linear transfer matrices of a drift space, a sector dipole magnet, and a quadrupole magnet
+# # Linear transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet, and a steering magnet
 #
 # Memo 2026-002
 #
 # This memo derives the linear transfer matrix of three basic elements (drift space, sector dipole magnet, and
 # quadrupole magnet) from the linearized equations of motion (EOM) of the curvilinear-coordinate memo
-# [2026-001, Sec. 11]. The reference orbit is planar and there is no x-y coupling ($\grave{k} = 0$), no sextupole, and no octupole.
+# [2026-001, Sec. 11], and the affine map of a steering magnet, which adds a kick to the linear map. The reference orbit is planar and there is no x-y coupling ($\grave{k} = 0$), no sextupole, and no octupole.
 #
 # Scope:
 # - Static magnetic fields only (no RF), so $\delta' = 0$.
 # - Every element has constant $h$ and $k$ along its length. Fringe fields are ignored (hard-edge model).
 # - The sector dipole magnet has end faces perpendicular to the reference orbit, so there is no edge focusing.
+# - The steering magnet is a straight element ($h = 0$, $k = 0$) with a uniform field, and its kick is treated to
+#   first order, like the deviations.
 # - The phase-space vector is $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$ with the conventions of
 #   [2026-001]: $z = s - \beta_0 c\,t$ ($z > 0$ means ahead of the reference particle) and
 #   $\delta = (E - E_0)/(\beta_0 c P_0)$. To first order $p_x = x'$ and $p_y = y'$.
@@ -453,7 +455,111 @@ assert M_thin_x == sp.Matrix([[1, 0], [-q, 1]])
 assert M_thin_y == sp.Matrix([[1, 0], [q, 1]])
 
 # %% [markdown]
-# ## 7. Checks
+# ## 7. Steering magnet
+#
+# A steering magnet is a short dipole magnet that corrects the orbit by a small angular kick. Unlike the elements
+# above, it is not a purely linear map: a uniform field on a straight reference orbit adds a constant term to the EOM.
+# The element is straight ($h = 0$, $k = 0$). The horizontal and vertical *kick angles* $\theta_x$ and $\theta_y$ are
+# the changes of $p_x$ and $p_y$ over the whole element of length $L$ (positive toward $+x$ and $+y$). For a uniform
+# field $B_y$ with the normalized strength $b_y = qB_y/P_0$, the potential of the field is $b_y\,x$, which enters the
+# Hamiltonian with the same sign as the term $h\,x$ of the dipole magnet in [2026-001, Sec. 7], so that
+# $\theta_x = -b_y L$. The vertical kick is defined in the same way by $\theta_y$. The potential terms with
+# $h = k = 0$ are then $-(\theta_x\,x + \theta_y\,y)/L$, and the Hamiltonian of [2026-001, Sec. 10] becomes
+#
+# $$
+# H = H_\mathrm{drift} - \frac{\theta_x\,x + \theta_y\,y}{L},
+# $$
+#
+# where $H_\mathrm{drift}$ is the Hamiltonian with $h = k = 0$. To first order in the deviations and the kick angles
+# the EOM are $\mathbf{u}' = \mathbf{A}\,\mathbf{u} + \mathbf{b}$ with $\mathbf{A}$ of the drift space and
+#
+# $$
+# \mathbf{b} = \Big(0,\ \frac{\theta_x}{L},\ 0,\ \frac{\theta_y}{L},\ 0,\ 0\Big)^\mathsf{T}.
+# $$
+#
+# The path-length change caused by the kick is of second order, and the kick angle is taken independent of $\delta$
+# (the correction is of relative order $\delta$).
+#
+# Append the constant $1$ to the phase-space vector, $\hat{\mathbf{u}} = (\mathbf{u}, 1)^\mathsf{T}$. Then
+# $\hat{\mathbf{u}}' = \hat{\mathbf{A}}\,\hat{\mathbf{u}}$ with the $7\times 7$ matrix
+#
+# $$
+# \hat{\mathbf{A}} = \begin{pmatrix} \mathbf{A} & \mathbf{b} \\ \mathbf{0}^\mathsf{T} & 0 \end{pmatrix}.
+# $$
+#
+# For the drift space $\mathbf{A}^2 = 0$, and $\mathbf{A}\mathbf{b} = (\theta_x/L,\ 0,\ \theta_y/L,\ 0,\ 0,\ 0)^\mathsf{T}$
+# gives $\mathbf{A}^2\mathbf{b} = 0$, so $\hat{\mathbf{A}}^3 = 0$ and the exponential stops at the quadratic term,
+# $\exp(\hat{\mathbf{A}}L) = \mathbf{I} + \hat{\mathbf{A}}L + \hat{\mathbf{A}}^2L^2/2$. The result is the affine map
+# $\mathbf{u}(L) = \mathbf{M}_\mathrm{drift}(L)\,\mathbf{u}(0) + \mathbf{m}$ with
+#
+# $$
+# \hat{\mathbf{M}}_\mathrm{steer}(L) = \exp(\hat{\mathbf{A}}L)
+# = \begin{pmatrix} \mathbf{M}_\mathrm{drift}(L) & \mathbf{m} \\ \mathbf{0}^\mathsf{T} & 1 \end{pmatrix},
+# \qquad
+# \mathbf{m} = \mathbf{b}\,L + \frac{1}{2}\,\mathbf{A}\mathbf{b}\,L^2
+# = \Big(\frac{\theta_x L}{2},\ \theta_x,\ \frac{\theta_y L}{2},\ \theta_y,\ 0,\ 0\Big)^\mathsf{T}.
+# $$
+#
+# That is, $x(L) = x_0 + L\,p_{x0} + \theta_x L/2$ and $p_x(L) = p_{x0} + \theta_x$, and the same for $y$. The element
+# is a drift space of length $L/2$, a thin kick $(\Delta p_x, \Delta p_y) = (\theta_x, \theta_y)$, and a drift space of
+# length $L/2$. The linear part $\mathbf{M}_\mathrm{drift}$ is symplectic, so the affine map is canonical. The
+# $7\times 7$ matrices compose like the $6\times 6$ matrices, $\hat{\mathbf{M}}_\mathrm{tot} =
+# \hat{\mathbf{M}}_n\cdots\hat{\mathbf{M}}_1$. In the thin-kick limit $L \to 0$ with $\theta_x$ and $\theta_y$ fixed,
+# $\mathbf{M}_\mathrm{drift} \to \mathbf{I}$ and $\mathbf{m} \to (0,\ \theta_x,\ 0,\ \theta_y,\ 0,\ 0)^\mathsf{T}$.
+
+# %%
+theta_x, theta_y = sp.symbols("theta_x theta_y", real=True)
+
+# Exact Hamiltonian with the kick potential; the EOM follow from it, and A and b are read off at the origin.
+H_steer = H_full.subs({h: 0, k: 0}) - (theta_x * x_ + theta_y * y_) / L
+display(sp.Eq(sp.Symbol("H"), sp.Symbol("H_{drift}") - (theta_x * x_ + theta_y * y_) / L))
+rhs_steer = [sp.diff(H_steer, px), -sp.diff(H_steer, x_), sp.diff(H_steer, py), -sp.diff(H_steer, y_),
+             sp.diff(H_steer, d), -sp.diff(H_steer, z_s)]
+rhs_steer_vec = sp.Matrix(rhs_steer)
+A_steer = sp.simplify(rhs_steer_vec.jacobian(state).subs(state_zero).subs(beta0, beta0_of_gamma0))
+b_steer = sp.simplify(rhs_steer_vec.subs(state_zero).subs(beta0, beta0_of_gamma0))
+b_expected = sp.Matrix([0, theta_x / L, 0, theta_y / L, 0, 0])
+display(sp.Eq(sp.Symbol("b"), b_expected))
+assert sp.simplify(A_steer - A_drift) == sp.zeros(6, 6)
+assert sp.simplify(b_steer - b_expected) == sp.zeros(6, 1)
+
+# Augmented 7x7 generator and its exponential.
+A_hat = sp.Matrix.vstack(sp.Matrix.hstack(A_drift, b_expected), sp.zeros(1, 7))
+display(sp.Eq(sp.Symbol(r"\hat{A}"), A_hat))
+assert A_drift * b_expected == sp.Matrix([theta_x / L, 0, theta_y / L, 0, 0, 0])
+assert A_hat**3 == sp.zeros(7, 7)
+M_hat = sp.simplify(sp.eye(7) + A_hat * L + A_hat**2 * L**2 / 2)
+assert sp.simplify(M_hat - (A_hat * L).exp()) == sp.zeros(7, 7)
+
+m_steer = sp.Matrix([theta_x * L / 2, theta_x, theta_y * L / 2, theta_y, 0, 0])
+M_hat_expected = sp.Matrix.vstack(
+    sp.Matrix.hstack(M_drift_expected, m_steer), sp.Matrix([[0, 0, 0, 0, 0, 0, 1]]))
+display(sp.Eq(sp.Symbol(r"\hat{M}_{steer}"), M_hat_expected))
+assert sp.simplify(M_hat - M_hat_expected) == sp.zeros(7, 7)
+assert sp.simplify(m_steer - (b_expected * L + A_drift * b_expected * L**2 / 2)) == sp.zeros(6, 1)
+
+# M' = A M and M(0) = I for the running length s inside the element (the total length L is fixed in b), and the
+# symplectic linear part (the translation m does not change the Jacobian).
+s_run = sp.Symbol("s", positive=True)
+M_hat_run = sp.eye(7) + A_hat * s_run + A_hat**2 * s_run**2 / 2
+assert sp.simplify(sp.diff(M_hat_run, s_run) - A_hat * M_hat_run) == sp.zeros(7, 7)
+assert M_hat_run.subs(s_run, 0) == sp.eye(7)
+assert sp.simplify(M_hat_run.subs(s_run, L) - M_hat_expected) == sp.zeros(7, 7)
+check_transfer_matrix(M_hat_expected[:6, :6], A_drift)
+
+# Decomposition: drift L/2, thin kick, drift L/2.
+K_thin = sp.eye(7)
+K_thin[1, 6], K_thin[3, 6] = theta_x, theta_y
+D_half = sp.diag(M_drift_expected.subs(L, L / 2), 1)
+assert sp.simplify(D_half * K_thin * D_half - M_hat_expected) == sp.zeros(7, 7)
+
+# Thin-kick limit: L -> 0 with the kick angles fixed.
+M_hat_thin = M_hat_expected.applyfunc(lambda e: sp.limit(e, L, 0, "+"))
+display(sp.Eq(sp.Symbol(r"\lim_{L \to 0} \hat{M}_{steer}"), M_hat_thin))
+assert M_hat_thin == K_thin
+
+# %% [markdown]
+# ## 8. Checks
 #
 # 1. Each closed form satisfies $\mathbf{M}' = \mathbf{A}\mathbf{M}$, $\mathbf{M}(0) = \mathbf{I}$, is symplectic, and has
 #    $\det\mathbf{M} = 1$ (the function `check_transfer_matrix` above).
@@ -465,6 +571,8 @@ assert M_thin_y == sp.Matrix([[1, 0], [q, 1]])
 #    drift space for $k \to 0$.
 # 6. The first row and second row of the $\delta_0$ column of the sector dipole magnet reproduce the dispersion
 #    $D = \rho(1 - \cos hs)$ and $D' = \sin hs$ of [2026-001, Sec. 11].
+# 7. The steering magnet: $\hat{\mathbf{M}}_\mathrm{steer}$ agrees with the numerical matrix exponential
+#    $\exp(\hat{\mathbf{A}}L)$ and with the exact nonlinear EOM that include the kick potential.
 
 # %%
 # Numeric samples: parameters, length, and the matching closed form.
@@ -545,8 +653,32 @@ assert sp.simplify(M_bend_expected[1, 5].subs(L, s) - sp.diff(D_ent, s)) == 0
 assert sp.simplify(M_bend_expected[4, 0] + M_bend_expected[1, 5]) == 0
 assert sp.simplify(M_bend_expected[4, 1] + M_bend_expected[0, 5]) == 0
 
+# %%
+# Check 7: steering magnet against expm and against the exact EOM with the kick potential.
+THETA_X_NUM, THETA_Y_NUM, LENGTH_STEER = 0.6 * AMPLITUDE, -0.4 * AMPLITUDE, 0.3
+steer_values = {theta_x: THETA_X_NUM, theta_y: THETA_Y_NUM, gamma0: GAMMA0_NUM, L: LENGTH_STEER}
+M_hat_num = np.array(M_hat_expected.subs(steer_values).evalf(), dtype=float)
+A_hat_num = np.array(A_hat.subs(steer_values).evalf(), dtype=float)
+err_expm = np.max(np.abs(M_hat_num - expm(A_hat_num * LENGTH_STEER)))
+print(f"steering  max |closed form - expm| = {err_expm:.2e}")
+assert err_expm < 1.0e-12
+
+steer_func = sp.lambdify([*state, theta_x, theta_y, L, beta0], rhs_steer, "numpy")
+
+
+def rhs_steer_num(_s: float, u: np.ndarray) -> list:
+    """Exact EOM of the steering magnet (h = k = 0) with the kick potential."""
+    return steer_func(*u, THETA_X_NUM, THETA_Y_NUM, LENGTH_STEER, BETA0_NUM)
+
+
+sol = solve_ivp(rhs_steer_num, (0.0, LENGTH_STEER), u_start, rtol=ODE_RTOL, atol=ODE_ATOL, method="DOP853")
+u_linear_steer = M_hat_num @ np.append(u_start, 1.0)
+rel_err = np.max(np.abs(sol.y[:, -1] - u_linear_steer[:6])) / AMPLITUDE
+print(f"steering  max |exact - linear| / amplitude = {rel_err:.2e}")
+assert rel_err < REL_TOL_EXACT
+
 # %% [markdown]
-# ## 8. Summary and open points
+# ## 9. Summary and open points
 #
 # 1. $\mathbf{M}' = \mathbf{A}\mathbf{M}$, $\mathbf{M}(0) = \mathbf{I}$; for constant $h$ and $k$,
 #    $\mathbf{M} = \exp(\mathbf{A}L)$. The matrices are symplectic and $\det\mathbf{M} = 1$.
@@ -556,7 +688,10 @@ assert sp.simplify(M_bend_expected[4, 1] + M_bend_expected[0, 5]) == 0
 #    and $M_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$.
 # 4. Quadrupole magnet: trigonometric block in the focusing plane, hyperbolic block in the defocusing plane, no
 #    dispersion, and $M_{56} = L/\gamma_0^2$. The thin-lens limit has the focal length $f = 1/(kL)$.
-# 5. All closed forms were checked against $\exp(\mathbf{A}L)$ and against the exact nonlinear EOM at small amplitude.
+# 5. Steering magnet: the affine map $\mathbf{u}(L) = \mathbf{M}_\mathrm{drift}(L)\,\mathbf{u}(0) +
+#    (\theta_x L/2,\ \theta_x,\ \theta_y L/2,\ \theta_y,\ 0,\ 0)^\mathsf{T}$, written as a $7\times 7$ matrix with the
+#    constant $1$ appended to the phase-space vector. It equals a thin kick between two drift spaces of length $L/2$.
+# 6. All closed forms were checked against $\exp(\mathbf{A}L)$ and against the exact nonlinear EOM at small amplitude.
 #
 # Open points (not covered here):
 #

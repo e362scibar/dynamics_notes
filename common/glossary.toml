@@ -22,6 +22,18 @@ note = "Kept as is. Do not shorten to 偏向 alone."
 en = "quadrupole magnet"
 ja = "四極磁石"
 
+[terms.steering_magnet]
+en = "steering magnet"
+ja = "ステアリング磁石"
+
+[terms.kick_angle]
+en = "kick angle"
+ja = "キック角"
+
+[terms.affine_map]
+en = "affine map"
+ja = "アフィン写像"
+
 [terms.skew_quadrupole_magnet]
 en = "skew quadrupole magnet"
 ja = "スキュー四極磁石"
