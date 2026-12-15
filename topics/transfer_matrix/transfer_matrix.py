@@ -350,30 +350,30 @@ M_bend = sp.simplify(u_bend.jacobian(u0))
 # -\sin\theta/\rho & \cos\theta & 0 & 0 & 0 & \sin\theta \\
 # 0 & 0 & 1 & L & 0 & 0 \\
 # 0 & 0 & 0 & 1 & 0 & 0 \\
-# -\sin\theta & -\rho(1-\cos\theta) & 0 & 0 & 1 & M_{56} \\
+# -\sin\theta & -\rho(1-\cos\theta) & 0 & 0 & 1 & R_{56} \\
 # 0 & 0 & 0 & 0 & 0 & 1
 # \end{pmatrix},
 # \qquad
-# M_{56} = \frac{L}{\gamma_0^2} - \rho\,(\theta - \sin\theta).
+# R_{56} = \frac{L}{\gamma_0^2} - \rho\,(\theta - \sin\theta).
 # $$
 #
-# The term $-\rho(\theta - \sin\theta) = -\int_0^L h\,D\,ds$ in $M_{56}$ is the path-length change of the dispersive
+# The term $-\rho(\theta - \sin\theta) = -\int_0^L h\,D\,ds$ in $R_{56}$ is the path-length change of the dispersive
 # orbit in the bend, and $L/\gamma_0^2$ is the slip, as in the drift space. For $\theta \to 0$ the matrix tends to
 # the drift matrix.
 
 # %%
 theta = h * L
 rho = 1 / h
-M56_bend = L / gamma0**2 - rho * (theta - sp.sin(theta))
+R56_bend = L / gamma0**2 - rho * (theta - sp.sin(theta))
 M_bend_expected = sp.Matrix([
     [sp.cos(theta), rho * sp.sin(theta), 0, 0, 0, rho * (1 - sp.cos(theta))],
     [-sp.sin(theta) / rho, sp.cos(theta), 0, 0, 0, sp.sin(theta)],
     [0, 0, 1, L, 0, 0],
     [0, 0, 0, 1, 0, 0],
-    [-sp.sin(theta), -rho * (1 - sp.cos(theta)), 0, 0, 1, M56_bend],
+    [-sp.sin(theta), -rho * (1 - sp.cos(theta)), 0, 0, 1, R56_bend],
     [0, 0, 0, 0, 0, 1],
 ])
-display(sp.Eq(sp.Symbol(r"M_{56}"), M56_bend))
+display(sp.Eq(sp.Symbol(r"R_{56}"), R56_bend))
 display(sp.Eq(sp.Symbol(r"M_{bend}"), M_bend_expected))
 assert sp.simplify(M_bend - M_bend_expected) == sp.zeros(6, 6)
 
@@ -851,7 +851,7 @@ s = sp.Symbol("s", positive=True)
 D_ent = h / h**2 * (1 - sp.cos(h * s))
 assert sp.simplify(M_bend_expected[0, 5].subs(L, s) - D_ent) == 0
 assert sp.simplify(M_bend_expected[1, 5].subs(L, s) - sp.diff(D_ent, s)) == 0
-# Symplectic partners of the dispersion column: M_51 = -M_26 and M_52 = -M_16, a consequence of M^T J M = J.
+# Symplectic partners of the dispersion column: R_51 = -R_26 and R_52 = -R_16, a consequence of M^T J M = J.
 assert sp.simplify(M_bend_expected[4, 0] + M_bend_expected[1, 5]) == 0
 assert sp.simplify(M_bend_expected[4, 1] + M_bend_expected[0, 5]) == 0
 
@@ -923,12 +923,12 @@ for name, k_num in (("k=g^2", K_NUM), ("k=-g^2", -K_NUM)):
 #
 # 1. $\mathbf{M}' = \mathbf{A}\mathbf{M}$, $\mathbf{M}(0) = \mathbf{I}$; for constant $h$ and $k$,
 #    $\mathbf{M} = \exp(\mathbf{A}L)$. The matrices are symplectic and $\det\mathbf{M} = 1$.
-# 2. Drift space: $\mathbf{M} = \mathbf{I} + \mathbf{A}L$ because $\mathbf{A}^2 = 0$; slip $M_{56} = L/\gamma_0^2$.
+# 2. Drift space: $\mathbf{M} = \mathbf{I} + \mathbf{A}L$ because $\mathbf{A}^2 = 0$; slip $R_{56} = L/\gamma_0^2$.
 # 3. Sector dipole magnet: trigonometric horizontal block with the bend angle $\theta = hL$, dispersion column
 #    $(\rho(1-\cos\theta),\ \sin\theta)$, path-length row $(-\sin\theta,\ -\rho(1-\cos\theta))$, free vertical motion,
-#    and $M_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$.
+#    and $R_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$.
 # 4. Quadrupole magnet: trigonometric block in the focusing plane, hyperbolic block in the defocusing plane, no
-#    dispersion, and $M_{56} = L/\gamma_0^2$. The thin-lens limit has the focal length $f = 1/(kL)$.
+#    dispersion, and $R_{56} = L/\gamma_0^2$. The thin-lens limit has the focal length $f = 1/(kL)$.
 # 5. Skew quadrupole magnet: $x \pm y$ follow the trigonometric and the hyperbolic quadrupole blocks, giving
 #    $\mathbf{M}_\mathrm{skew}$, a normal quadrupole rotated by $45^\circ$. The thin-lens limit is the coupled kick
 #    $\Delta p_x = -\grave{q}\,y$, $\Delta p_y = -\grave{q}\,x$.

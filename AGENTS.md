@@ -216,6 +216,10 @@ Cite another document by its number: `\cite{2026-001}` in LaTeX, `[2026-001]` or
 
 `python common/python/dynamics_common/documents.py` checks that every topic has an active entry, that `main.tex` and the notebook carry the registered number, that every cited number is registered and active, and that `documents.bib` is up to date. `common/python/tests/test_topics_documents.py` runs the same check under `pytest`.
 
+## Notation of transfer-matrix elements
+
+Write the whole transfer matrix as `\mathbf{M}` and its elements as `R_{ij}` (for example `R_{16}` and `R_{56}`), following the accelerator-physics convention. Do not write `M_{ij}` for an element. Subscripts of `M` that count elements of a chain (`M_n \cdots M_1`) are unaffected.
+
 ## Notation of multipole coefficients
 
 Use the same symbols for the multipole strengths in every topic (LaTeX, notebooks, and slides).

@@ -327,7 +327,7 @@ gives the transfer matrix}%
     -\sin\theta/\rho & \cos\theta & 0 & 0 & 0 & \sin\theta \\
     0 & 0 & 1 & L & 0 & 0 \\
     0 & 0 & 0 & 1 & 0 & 0 \\
-    -\sin\theta & -\rho(1-\cos\theta) & 0 & 0 & 1 & M_{56} \\
+    -\sin\theta & -\rho(1-\cos\theta) & 0 & 0 & 1 & R_{56} \\
     0 & 0 & 0 & 0 & 0 & 1
   \end{pmatrix},
   \label{eq:M_bend}
@@ -335,16 +335,16 @@ gives the transfer matrix}%
 }
 \en{with}\ja{ここで}
 \begin{equation}
-  M_{56} = \frac{L}{\gamma_0^2} - \rho\,(\theta - \sin\theta).
-  \label{eq:M56_bend}
+  R_{56} = \frac{L}{\gamma_0^2} - \rho\,(\theta - \sin\theta).
+  \label{eq:R56_bend}
 \end{equation}
-\en{The term $-\rho(\theta - \sin\theta) = -\int_0^L h\,D\,ds$ in $M_{56}$ is the path-length change of the dispersive
+\en{The term $-\rho(\theta - \sin\theta) = -\int_0^L h\,D\,ds$ in $R_{56}$ is the path-length change of the dispersive
 orbit in the bend, and $L/\gamma_0^2$ is the slip, as in the drift space. For $\theta \to 0$ the matrix tends to
-$\mathbf{M}_\mathrm{drift}$. The entries $M_{51} = -M_{26}$ and $M_{52} = -M_{16}$ are required by the symplectic
+$\mathbf{M}_\mathrm{drift}$. The entries $R_{51} = -R_{26}$ and $R_{52} = -R_{16}$ are required by the symplectic
 condition \eqref{eq:symplectic}.}%
-\ja{$M_{56}$ の項 $-\rho(\theta - \sin\theta) = -\int_0^L h\,D\,ds$ は，偏向部での分散軌道の経路長の変化であり，
+\ja{$R_{56}$ の項 $-\rho(\theta - \sin\theta) = -\int_0^L h\,D\,ds$ は，偏向部での分散軌道の経路長の変化であり，
 $L/\gamma_0^2$ はドリフトスペースと同じスリップである。$\theta \to 0$ で行列は $\mathbf{M}_\mathrm{drift}$ に近づく。
-$M_{51} = -M_{26}$ と $M_{52} = -M_{16}$ は，シンプレクティック条件 \eqref{eq:symplectic} から要請される関係である。}
+$R_{51} = -R_{26}$ と $R_{52} = -R_{16}$ は，シンプレクティック条件 \eqref{eq:symplectic} から要請される関係である。}
 
 % Slides for this section.
 \slidetitle{\en{Sector dipole magnet: horizontal plane}\ja{扇型偏向磁石: 水平面}}
@@ -355,8 +355,8 @@ $M_{51} = -M_{26}$ と $M_{52} = -M_{16}$ は，シンプレクティック条�
 
 \slidetitle{\en{Sector dipole magnet: vertical plane and z}\ja{扇型偏向磁石: 鉛直面と z}}
 \slidemath{y(L) = y_0 + L\,p_{y0}}
-\slidemath{z(L) = z_0 - \sin\theta\,x_0 - \rho(1-\cos\theta)\,p_{x0} + M_{56}\,\delta_0}
-\slidemath{M_{56} = \frac{L}{\gamma_0^2} - \rho\,(\theta - \sin\theta), \qquad \theta = hL}
+\slidemath{z(L) = z_0 - \sin\theta\,x_0 - \rho(1-\cos\theta)\,p_{x0} + R_{56}\,\delta_0}
+\slidemath{R_{56} = \frac{L}{\gamma_0^2} - \rho\,(\theta - \sin\theta), \qquad \theta = hL}
 \slidepoint{\en{The matrix tends to the drift matrix for theta -> 0}%
             \ja{θ → 0 で行列はドリフトスペースの行列に近づく}}
 
@@ -365,9 +365,9 @@ $M_{51} = -M_{26}$ と $M_{52} = -M_{16}$ は，シンプレクティック条�
   \cos\theta & \rho\sin\theta & 0 & 0 & 0 & \rho(1-\cos\theta) \\
   -\sin\theta/\rho & \cos\theta & 0 & 0 & 0 & \sin\theta \\
   0 & 0 & 1 & L & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 \\
-  -\sin\theta & -\rho(1-\cos\theta) & 0 & 0 & 1 & M_{56} \\ 0 & 0 & 0 & 0 & 0 & 1
+  -\sin\theta & -\rho(1-\cos\theta) & 0 & 0 & 1 & R_{56} \\ 0 & 0 & 0 & 0 & 0 & 1
 \end{pmatrix}}
-\slidemath{M_{56} = \frac{L}{\gamma_0^2} - \rho\,(\theta - \sin\theta), \qquad \theta = hL}
+\slidemath{R_{56} = \frac{L}{\gamma_0^2} - \rho\,(\theta - \sin\theta), \qquad \theta = hL}
 
 \section{\en{Quadrupole magnet}\ja{四極磁石}}
 \label{sec:quad}
@@ -749,16 +749,16 @@ $g^4$. So a small offset is equivalent to a steering magnet in the same position
     constant $h$ and $k$. The matrices are symplectic.}%
     \ja{$\mathbf{M}' = \mathbf{A}\mathbf{M}$，$\mathbf{M}(0) = \mathbf{I}$ であり，$h$ と $k$ が一定なら
     $\mathbf{M} = \exp(\mathbf{A}L)$ である。行列はシンプレクティックである。}
-  \item \en{Drift space: $\mathbf{M} = \mathbf{I} + \mathbf{A}L$ with the slip $M_{56} = L/\gamma_0^2$.}%
-    \ja{ドリフトスペース: $\mathbf{M} = \mathbf{I} + \mathbf{A}L$，スリップ $M_{56} = L/\gamma_0^2$。}
+  \item \en{Drift space: $\mathbf{M} = \mathbf{I} + \mathbf{A}L$ with the slip $R_{56} = L/\gamma_0^2$.}%
+    \ja{ドリフトスペース: $\mathbf{M} = \mathbf{I} + \mathbf{A}L$，スリップ $R_{56} = L/\gamma_0^2$。}
   \item \en{Sector dipole magnet: trigonometric horizontal block with $\theta = hL$, dispersion column
     $(\rho(1-\cos\theta),\ \sin\theta)$, free vertical motion, and
-    $M_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$.}%
+    $R_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$.}%
     \ja{扇型偏向磁石: $\theta = hL$ の三角関数の水平ブロック，分散の列 $(\rho(1-\cos\theta),\ \sin\theta)$，
-    自由な鉛直運動，$M_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$。}
+    自由な鉛直運動，$R_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$。}
   \item \en{Quadrupole magnet: a trigonometric block in the focusing plane, a hyperbolic block in the defocusing plane,
-    no dispersion, and $M_{56} = L/\gamma_0^2$. The thin-lens limit has the focal length $f = 1/(kL)$.}%
-    \ja{四極磁石: 集束面では三角関数，発散面では双曲線関数のブロック，分散なし，$M_{56} = L/\gamma_0^2$。
+    no dispersion, and $R_{56} = L/\gamma_0^2$. The thin-lens limit has the focal length $f = 1/(kL)$.}%
+    \ja{四極磁石: 集束面では三角関数，発散面では双曲線関数のブロック，分散なし，$R_{56} = L/\gamma_0^2$。
     薄肉レンズ近似の焦点距離は $f = 1/(kL)$ である。}
   \item \en{Skew quadrupole magnet: $x \pm y$ follow the trigonometric and the hyperbolic quadrupole blocks, giving
     $\mathbf{M}_\mathrm{skew}$ of \eqref{eq:M_skew}, a quadrupole rotated by $45^\circ$. The thin-lens limit is the
@@ -790,9 +790,9 @@ $g^4$. So a small offset is equivalent to a steering magnet in the same position
 
 % Slides for this section.
 \slidetitle{\en{Summary}\ja{まとめ}}
-\slidemath{\mathbf{M}_\mathrm{drift} = \mathbf{I} + \mathbf{A}L, \qquad M_{56} = \frac{L}{\gamma_0^2}}
-\slidepoint{\en{Sector dipole magnet: cos, sin of theta = hL; dispersion column; M56 with -rho(theta - sin theta)}%
-            \ja{扇型偏向磁石: θ = hL の cos，sin，分散の列，M56 に -ρ(θ - sin θ)}}
+\slidemath{\mathbf{M}_\mathrm{drift} = \mathbf{I} + \mathbf{A}L, \qquad R_{56} = \frac{L}{\gamma_0^2}}
+\slidepoint{\en{Sector dipole magnet: cos, sin of theta = hL; dispersion column; R56 with -rho(theta - sin theta)}%
+            \ja{扇型偏向磁石: θ = hL の cos，sin，分散の列，R56 に -ρ(θ - sin θ)}}
 \slidepoint{\en{Quadrupole magnet: trigonometric and hyperbolic blocks; no dispersion}%
             \ja{四極磁石: 三角関数と双曲線関数のブロック，分散なし}}
 \slidepoint{\en{Skew quadrupole magnet: a quadrupole rotated by 45 degrees; couples x and y}%
