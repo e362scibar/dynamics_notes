@@ -27,11 +27,11 @@
 
 \en{This memo expands the exact Hamiltonian of \cite[Sec.~10]{2026-001} to third order in the deviations
 $(x, p_x, y, p_y, \delta)$. The canonical equations of motion (EOM) derived from it are then exact through second
-order. The linear part reproduces \cite[Sec.~11]{2026-001} and \cite{2026-002}. The second-order part is the
+order. The linear part reproduces \cite[Sec.~12]{2026-001} and \cite{2026-002}. The second-order part is the
 starting point for second-order transfer maps, which are not covered here. Every result is verified with sympy in
 the companion notebook \texttt{second\_order\_eom.py}, and numerically against the exact EOM.}%
 \ja{本メモでは，\cite[第 10 節]{2026-001} の厳密なハミルトニアンを，偏差 $(x, p_x, y, p_y, \delta)$ の 3 次まで展開する。
-そこから得られる正準運動方程式は 2 次まで厳密である。線形部分は \cite[第 11 節]{2026-001} と \cite{2026-002}
+そこから得られる正準運動方程式は 2 次まで厳密である。線形部分は \cite[第 12 節]{2026-001} と \cite{2026-002}
 を再現する。2 次の部分は 2 次の転送写像の出発点となるが，転送写像は本メモでは扱わない。すべての結果は，付随する
 ノートブック \texttt{second\_order\_eom.py} で sympy により検証し，さらに厳密な運動方程式に対して数値的にも
 確認している。}
@@ -44,13 +44,13 @@ the center of curvature lies inside; $k > 0$ focuses in $x$. The assumptions are
   \item \en{Static magnetic field only (no RF), so $\delta' = 0$.}%
         \ja{静磁場のみ（RF なし）であり，$\delta' = 0$ である。}
   \item \en{Dipole, quadrupole (normal $k$ and skew $\grave{k}$), sextupole, and octupole fields in the gauge $A_x = A_y = 0$, with
-    the multipole potentials of \cite[Sec.~12]{2026-001}. The sextupole has the coefficients $k_2$ and $\grave{k}_2$,
+    the multipole potentials of \cite[Sec.~13]{2026-001}. The sextupole has the coefficients $k_2$ and $\grave{k}_2$,
     and the octupole $k_3$ and $\grave{k}_3$. The dipole and quadrupole potential terms are exactly quadratic in $x$
     and $y$ \cite[Sec.~10]{2026-001}, so they give no third-order terms; the skew quadrupole enters $H_2$. The sextupole potential is cubic and gives
     the third-order term of the Hamiltonian. The octupole potential is quartic, so it belongs to the fourth-order
     Hamiltonian and does not change the EOM through second order.}%
         \ja{偏向磁場，四極磁場（ノーマル $k$ とスキュー $\grave{k}$），六極磁場，八極磁場で，ゲージは $A_x = A_y = 0$ とし，
-        多磁極のポテンシャルは \cite[第 12 節]{2026-001} による。六極磁石の係数は $k_2$ と $\grave{k}_2$，
+        多磁極のポテンシャルは \cite[第 13 節]{2026-001} による。六極磁石の係数は $k_2$ と $\grave{k}_2$，
         八極磁石の係数は $k_3$ と $\grave{k}_3$ である。偏向磁場と四極磁場のポテンシャル項は $x$ と $y$ について
         厳密に 2 次式である \cite[第 10 節]{2026-001} ので，3 次の項を与えず，スキュー四極磁場は $H_2$ に入る。六極磁場のポテンシャルは 3 次式で，
         ハミルトニアンの 3 次の項を与える。八極磁場のポテンシャルは 4 次式であるから 4 次のハミルトニアンに属し，
@@ -128,9 +128,9 @@ $(1+hx)\,a_s$ は $x$ と $y$ について厳密に 2 次式であり，}
   -(1+hx)\,a_s = h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy .
   \label{eq:as_product}
 \end{equation}
-\en{The sextupole and the octupole add the polynomial terms of \cite[Sec.~12]{2026-001}, of degree 3 and 4 in $x$ and
+\en{The sextupole and the octupole add the polynomial terms of \cite[Sec.~13]{2026-001}, of degree 3 and 4 in $x$ and
 $y$,}%
-\ja{六極磁石と八極磁石は，\cite[第 12 節]{2026-001} の $x$ と $y$ の 3 次と 4 次の多項式の項を加える。}
+\ja{六極磁石と八極磁石は，\cite[第 13 節]{2026-001} の $x$ と $y$ の 3 次と 4 次の多項式の項を加える。}
 \begin{equation}
   \begin{aligned}
     V_\mathrm{sext} &= \tfrac{1}{6}\Big[k_2\,(x^3 - 3xy^2) + \grave{k}_2\,(3x^2 y - y^3)\Big] , \\
@@ -139,8 +139,8 @@ $y$,}%
   \label{eq:V_multipole}
 \end{equation}
 \en{Substituting the potentials into \eqref{eq:H_as} gives the exact Hamiltonian of
-\cite[Sec.~12]{2026-001},}%
-\ja{ポテンシャルを \eqref{eq:H_as} に代入すると，\cite[第 12 節]{2026-001} の厳密なハミルトニアンが得られる。}
+\cite[Sec.~13]{2026-001},}%
+\ja{ポテンシャルを \eqref{eq:H_as} に代入すると，\cite[第 13 節]{2026-001} の厳密なハミルトニアンが得られる。}
 \begin{equation}
   H = -(1+hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy
       + V_\mathrm{sext} + V_\mathrm{oct} .
@@ -211,10 +211,10 @@ quartic, so it belongs to $H_4$ and does not enter $H_3$.}%
 \label{sec:eom2}
 
 \en{Hamilton's equations with $H_2 + H_3$ give the EOM through second order. The $H_2$ part is the linear EOM of
-\cite[Sec.~11]{2026-001} including the skew quadrupole, and the $H_3$ part is the second-order correction, which includes the sextupole
+\cite[Sec.~12]{2026-001} including the skew quadrupole, and the $H_3$ part is the second-order correction, which includes the sextupole
 kicks:}%
 \ja{$H_2 + H_3$ に対する正準方程式が，2 次までの運動方程式を与える。$H_2$ から得られるのは
-スキュー四極磁石を含む \cite[第 11 節]{2026-001} の線形運動方程式であり，$H_3$ から得られるのが 2 次の補正で，六極磁石の
+スキュー四極磁石を含む \cite[第 12 節]{2026-001} の線形運動方程式であり，$H_3$ から得られるのが 2 次の補正で，六極磁石の
 キックを含む。}
 \begin{equation}
   \begin{aligned}
@@ -283,11 +283,11 @@ kicks:}%
 \begin{enumerate}
   \item \en{Symbolic: the series of the exact right-hand sides of Hamilton's equations in $\epsilon$ agrees with
     $\epsilon\,(\text{linear part}) + \epsilon^2\,(\text{second-order part})$ through $\epsilon^2$. The linear part is
-    the matrix $\mathbf{A}$ of \cite[Sec.~11]{2026-001}, which reduces to that of \cite[Sec.~2]{2026-002} for
+    the matrix $\mathbf{A}$ of \cite[Sec.~12]{2026-001}, which reduces to that of \cite[Sec.~2]{2026-002} for
     $\grave{k} = 0$.}%
         \ja{記号的な確認: 厳密な正準方程式の右辺を $\epsilon$ で展開した級数は，$\epsilon^2$ まで
         $\epsilon\,(\text{線形部分}) + \epsilon^2\,(\text{2 次の部分})$ と一致する。線形部分は
-        \cite[第 11 節]{2026-001} の行列 $\mathbf{A}$ であり，$\grave{k} = 0$ のとき \cite[第 2 節]{2026-002} の行列に
+        \cite[第 12 節]{2026-001} の行列 $\mathbf{A}$ であり，$\grave{k} = 0$ のとき \cite[第 2 節]{2026-002} の行列に
         一致する。}
   \item \en{Numerical: the exact EOM, the linear EOM, and the second-order EOM are integrated over a magnet with
     $h = 0.2~\mathrm{m^{-1}}$, $k = 0.5~\mathrm{m^{-2}}$, $\grave{k} = 0.3~\mathrm{m^{-2}}$,

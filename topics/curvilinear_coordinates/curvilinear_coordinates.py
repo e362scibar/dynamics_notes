@@ -1129,7 +1129,92 @@ display(sp.Eq(sp.Symbol(r"p_{y}'"), -sp.diff(H_full, y_)))
 display(sp.Eq(sp.Symbol(r"\delta'"), 0))
 
 # %% [markdown]
-# ## 11. Linearized equations of motion
+# ## 11. Transfer map of a drift space
+#
+# In a drift space $h = k = \grave{k} = 0$, and the Hamiltonian is a function of the momenta only:
+#
+# $$
+# H_\mathrm{drift}(p_x, p_y, \delta) = -R + \delta, \qquad
+# R = \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2} .
+# $$
+#
+# The momenta $p_x$, $p_y$, and $\delta$ are constants of motion, so $R = R_0$ is constant and the equations of the
+# coordinates have constant right-hand sides. Integrating them over the length $L$ gives the closed form
+#
+# $$
+# x(L) = x_0 + L\,\frac{p_{x0}}{R_0}, \qquad
+# y(L) = y_0 + L\,\frac{p_{y0}}{R_0}, \qquad
+# z(L) = z_0 + L\Big(1 - \frac{1 + \beta_0^2\delta_0}{R_0}\Big),
+# $$
+#
+# with $p_x$, $p_y$, and $\delta$ unchanged. The Jacobian is the shear
+#
+# $$
+# \mathbf{D} = \begin{pmatrix} \mathbf{I} & L\,\mathbf{W} \\ \mathbf{0} & \mathbf{I} \end{pmatrix}, \qquad
+# W_{ij} = \frac{\partial^2 H_\mathrm{drift}}{\partial P_i\,\partial P_j}, \quad \mathbf{P} = (p_x, p_y, \delta)^\mathsf{T},
+# $$
+#
+# and $\mathbf{W}$ is symmetric, so the map is exactly symplectic. The next cell checks this with sympy.
+
+# %%
+L_d = sp.Symbol('L', positive=True)
+x0, y0, z0, px0, py0, d0 = sp.symbols('x_0 y_0 z_0 p_{x0} p_{y0} delta_0', real=True)
+
+# Drift Hamiltonian: h = k = k_skew = 0 in the full Hamiltonian. It depends on (p_x, p_y, delta) only.
+H_drift = H_full.subs({h: 0, k: 0, k_skew: 0})
+assert sp.simplify(H_drift - (-sp.sqrt(1 + 2 * d + beta0**2 * d**2 - px**2 - py**2) + d)) == 0
+assert not H_drift.has(x_, y_, z_s)
+display(sp.Eq(sp.Symbol('H_{drift}'), H_drift))
+
+# Momenta are constant, so R = R0, and the closed-form map follows.
+R0 = sp.sqrt(1 + 2 * d0 + beta0**2 * d0**2 - px0**2 - py0**2)
+drift_map = [
+    x0 + L_d * px0 / R0,
+    px0,
+    y0 + L_d * py0 / R0,
+    py0,
+    z0 + L_d * (1 - (1 + beta0**2 * d0) / R0),
+    d0,
+]
+for name, expr in zip(["x(L)", "p_x(L)", "y(L)", "p_y(L)", "z(L)", "delta(L)"], drift_map):
+    display(sp.Eq(sp.Symbol(name), expr))
+
+# The map solves Hamilton's equations: u(s) with L -> s satisfies u' = rhs(u) and u(0) = u0.
+s_var = sp.Symbol('s', positive=True)
+u_s = [e.subs(L_d, s_var) for e in drift_map]
+subs_s = dict(zip(state, u_s))
+for u_i, rhs_i, e0 in zip(u_s, [sp.diff(H_drift, px), -sp.diff(H_drift, x_), sp.diff(H_drift, py),
+                                -sp.diff(H_drift, y_), sp.diff(H_drift, d), -sp.diff(H_drift, z_s)],
+                          [x0, px0, y0, py0, z0, d0]):
+    assert sp.simplify(sp.diff(u_i, s_var) - rhs_i.subs(subs_s)) == 0
+    assert sp.simplify(u_i.subs(s_var, 0) - e0) == 0
+
+# Jacobian is a shear with the symmetric Hessian W of H_drift, and D^T J D = J.
+u0_vec = [x0, px0, y0, py0, z0, d0]
+D_map = sp.Matrix(drift_map).jacobian(u0_vec)
+P_vars = [px, py, d]
+W_hess = sp.hessian(H_drift, P_vars).subs({px: px0, py: py0, d: d0})
+assert sp.simplify(W_hess - W_hess.T) == sp.zeros(3, 3)
+J_sym = sp.zeros(6, 6)
+for i_pair in range(3):
+    J_sym[2 * i_pair, 2 * i_pair + 1] = 1
+    J_sym[2 * i_pair + 1, 2 * i_pair] = -1
+assert sp.simplify(D_map.T * J_sym * D_map - J_sym) == sp.zeros(6, 6)
+display(sp.simplify(D_map))
+
+# First order in the deviations: x = x0 + L p_x0 and z = z0 + L delta_0 / gamma0^2 (EOM of Section 12 with h = 0).
+first_drift = [sp.series(e.subs({x0: eps * x0, y0: eps * y0, z0: eps * z0, px0: eps * px0, py0: eps * py0, d0: eps * d0}),
+                         eps, 0, 2).removeO().subs(eps, 1) for e in drift_map]
+assert sp.simplify(first_drift[0] - (x0 + L_d * px0)) == 0
+assert sp.simplify(first_drift[2] - (y0 + L_d * py0)) == 0
+assert sp.simplify(first_drift[4] - (z0 + L_d * (1 - beta0**2) * d0)) == 0
+
+# %% [markdown]
+# Only the unexpanded form is exactly symplectic. A map truncated at a fixed order in $(x_0, p_{x0}, \dots)$ has a
+# symplectic defect that starts at the next order.
+
+# %% [markdown]
+# ## 12. Linearized equations of motion
 #
 # Linearize around the reference orbit. The Jacobian of the exact EOM at the origin gives the linear matrix
 # $\mathbf{A}$, with $\mathbf{u}' = \mathbf{A}\,\mathbf{u}$ and $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$.
@@ -1223,7 +1308,7 @@ assert sp.simplify(sp.series(D_ent, s, 0, 3).removeO() - h_pos * s**2 / 2) == 0
 assert sp.simplify(sp.series(sp.diff(D_ent, s), s, 0, 2).removeO() - h_pos * s) == 0
 
 # %% [markdown]
-# ## 12. Sextupole and octupole potentials
+# ## 13. Sextupole and octupole potentials
 #
 # Sextupoles and octupoles are purely transverse, so $B_s = 0$ and the gauge $A_x = A_y = 0$ of Section 7 is available.
 # The convention $A_s = 0$ on the reference orbit and the treatment of the quadrupole terms carry over: the multipole
@@ -1272,7 +1357,7 @@ assert sp.simplify(sp.series(sp.diff(D_ent, s), s, 0, 2).removeO() - h_pos * s) 
 # $$
 #
 # The sextupole terms are quadratic and the octupole terms cubic in $x$ and $y$, so the linearized equations of
-# Section 11 do not change. The sextupole first enters at second order in the equations of motion and the octupole at
+# Section 12 do not change. The sextupole first enters at second order in the equations of motion and the octupole at
 # third order.
 
 # %%
@@ -1328,7 +1413,7 @@ jac_q = sp.Matrix(rhs_q).jacobian([x_, px, y_, py]).subs(origin)
 assert sp.simplify(jac_mp - jac_q) == sp.zeros(4, 4)
 
 # %% [markdown]
-# ## 13. Summary
+# ## 14. Summary
 #
 # 1. Metric in Frenet-Serret coordinates: $d\ell^2 = (1+hx)^2 ds^2 + dx^2 + dy^2$.
 # 2. Hamiltonian with $s$ as the independent variable and the longitudinal pair $z = s - \beta_0 c\,t$,
@@ -1341,7 +1426,7 @@ assert sp.simplify(jac_mp - jac_q) == sp.zeros(4, 4)
 #    octupoles. The residual freedom $\chi = \chi(s)$ only shifts $A_s$ and is fixed by convention.
 # 6. Multipole potentials: the normal and skew coefficients are $k_n$ and $\grave{k}_n$ ($k_1 = k$,
 #    $\grave{k}_1 = \grave{k}$, sextupole $n = 2$, octupole $n = 3$). They enter the Hamiltonian through
-#    Section 12 and leave the linear EOM unchanged.
+#    Section 13 and leave the linear EOM unchanged.
 # 7. Linear EOM: $x'' + (h^2+k)x = h\delta$, $y'' - ky = 0$ and $z' = -hx + \delta/\gamma_0^2$ (no RF, so
 #    $\delta' = 0$).
 #

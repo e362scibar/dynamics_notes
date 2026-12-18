@@ -855,6 +855,87 @@ $z$ が得られる。}
 \slidenote{\en{Hamilton's equations with s as the independent variable. The reference orbit is an equilibrium, and delta' = 0.}%
            \ja{s を独立変数とする正準方程式である。基準軌道は平衡点であり，δ' = 0 である。}}
 
+\section{\en{Transfer map of a drift space}\ja{ドリフトスペースの転送写像}}
+\label{sec:drift_map}
+
+\en{In a drift space $h = k = \grave{k} = 0$, so \eqref{eq:H_full} reduces to}%
+\ja{ドリフトスペースでは $h = k = \grave{k} = 0$ なので，\eqref{eq:H_full} は}
+\begin{equation}
+  H_\mathrm{drift}(p_x, p_y, \delta) = -R + \delta, \qquad
+  R = \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2} .
+  \label{eq:H_drift}
+\end{equation}
+\en{This Hamiltonian is a function of the momenta $(p_x, p_y, \delta)$ only. It does not depend on $x$, $y$, or $z$, and it
+does not depend on $s$. Hamilton's equations give}%
+\ja{となる。このハミルトニアンは運動量 $(p_x, p_y, \delta)$ だけの関数であり，$x$，$y$，$z$ にも $s$ にも依らない。
+正準方程式は}
+\begin{equation}
+  p_x' = -\frac{\partial H_\mathrm{drift}}{\partial x} = 0, \qquad
+  p_y' = -\frac{\partial H_\mathrm{drift}}{\partial y} = 0, \qquad
+  \delta' = -\frac{\partial H_\mathrm{drift}}{\partial z} = 0 ,
+\end{equation}
+\en{so the momenta are constant, and $R$ is a constant $R_0$ evaluated at the initial momenta,}%
+\ja{となり，運動量は一定である。したがって $R$ も初期の運動量で評価した定数 $R_0$ になる。}
+\begin{equation}
+  R_0 = \sqrt{1 + 2\delta_0 + \beta_0^2\delta_0^2 - p_{x0}^2 - p_{y0}^2} .
+\end{equation}
+\en{The equations of the coordinates, obtained from $x' = \partial H/\partial p_x$, $y' = \partial H/\partial p_y$, and
+\eqref{eq:z_eom} with $h = 0$, have constant right-hand sides:}%
+\ja{座標の方程式は，$x' = \partial H/\partial p_x$，$y' = \partial H/\partial p_y$，および $h = 0$ とした \eqref{eq:z_eom}
+から得られ，右辺は定数である。}
+\begin{equation}
+  x' = \frac{p_{x0}}{R_0}, \qquad y' = \frac{p_{y0}}{R_0}, \qquad
+  z' = 1 - \frac{1 + \beta_0^2\delta_0}{R_0} .
+\end{equation}
+\en{They are integrated over the length $L$ without approximation. The transfer map of the drift space is}%
+\ja{これを長さ $L$ にわたって近似なしで積分できる。ドリフトスペースの転送写像は}
+\begin{equation}
+  \begin{aligned}
+    x(L) &= x_0 + L\,\frac{p_{x0}}{R_0}, &\qquad p_x(L) &= p_{x0}, \\
+    y(L) &= y_0 + L\,\frac{p_{y0}}{R_0}, &\qquad p_y(L) &= p_{y0}, \\
+    z(L) &= z_0 + L\Big(1 - \frac{1 + \beta_0^2\delta_0}{R_0}\Big), &\qquad \delta(L) &= \delta_0 .
+  \end{aligned}
+  \label{eq:drift_map}
+\end{equation}
+\en{This is a closed form of the exact Hamiltonian, valid for $R_0 > 0$ and with no truncation in the deviations.}%
+\ja{である。これは厳密なハミルトニアンの閉じた形であり，$R_0 > 0$ で成り立ち，偏差についての打ち切りを含まない。}
+
+\en{\textbf{Symplecticity.} Write $\mathbf{q} = (x, y, z)^\mathsf{T}$ and $\mathbf{P} = (p_x, p_y, \delta)^\mathsf{T}$. The map
+\eqref{eq:drift_map} is $\mathbf{q}(L) = \mathbf{q}_0 + L\,\partial H_\mathrm{drift}/\partial\mathbf{P}\,|_{\mathbf{P}_0}$ and
+$\mathbf{P}(L) = \mathbf{P}_0$, so its Jacobian is}%
+\ja{\textbf{シンプレクティック性。} $\mathbf{q} = (x, y, z)^\mathsf{T}$，$\mathbf{P} = (p_x, p_y, \delta)^\mathsf{T}$ とおく。
+写像 \eqref{eq:drift_map} は $\mathbf{q}(L) = \mathbf{q}_0 + L\,\partial H_\mathrm{drift}/\partial\mathbf{P}\,|_{\mathbf{P}_0}$，
+$\mathbf{P}(L) = \mathbf{P}_0$ であるから，そのヤコビ行列は}
+\begin{equation}
+  \mathbf{D} = \begin{pmatrix} \mathbf{I} & L\,\mathbf{W} \\ \mathbf{0} & \mathbf{I} \end{pmatrix}, \qquad
+  W_{ij} = \frac{\partial^2 H_\mathrm{drift}}{\partial P_i\,\partial P_j} .
+  \label{eq:drift_jacobian}
+\end{equation}
+\en{The Hessian $\mathbf{W}$ is symmetric, and therefore $\mathbf{D}^\mathsf{T}\mathbf{J}\,\mathbf{D} = \mathbf{J}$ holds
+exactly for any $L$, where $\mathbf{J}$ is the symplectic matrix. This is the general fact that the flow of a Hamiltonian
+that depends only on the momenta is a shear and is symplectic. The exactness does not rely on $R_0$ being close to $1$.}%
+\ja{ヘッセ行列 $\mathbf{W}$ は対称であるから，任意の $L$ について $\mathbf{D}^\mathsf{T}\mathbf{J}\,\mathbf{D} = \mathbf{J}$
+が厳密に成り立つ。ここで $\mathbf{J}$ はシンプレクティック行列である。運動量だけに依存するハミルトニアンの流れはせん断
+であり，シンプレクティックであるという一般的な事実による。この厳密性は $R_0$ が 1 に近いことに依らない。}
+
+\en{\textbf{Check.} To first order in the deviations, \eqref{eq:drift_map} gives $x(L) = x_0 + L\,p_{x0}$, and
+$z(L) = z_0 + L\,\delta_0/\gamma_0^2$, which is the integral of \eqref{eq:linear} with $h = 0$. A truncated Taylor
+expansion of \eqref{eq:drift_map} in the deviations is no longer exactly symplectic; only the unexpanded form is.}%
+\ja{\textbf{確認。} 偏差の 1 次までで \eqref{eq:drift_map} は $x(L) = x_0 + L\,p_{x0}$，
+$z(L) = z_0 + L\,\delta_0/\gamma_0^2$ を与える。これは \eqref{eq:linear} を $h = 0$ として積分したものである。
+\eqref{eq:drift_map} を偏差でテイラー展開して打ち切った写像は厳密にはシンプレクティックでなく，展開しない形だけが厳密に
+シンプレクティックである。}
+
+% Slides for this section.
+\slidetitle{\en{Transfer map of a drift space}\ja{ドリフトスペースの転送写像}}
+\slidepoint{\en{H depends only on the momenta, so the momenta are constant}%
+            \ja{H は運動量だけの関数なので，運動量は一定}}
+\slidemath{H_\mathrm{drift} = -R + \delta, \qquad R = \sqrt{1 + 2\delta + \beta_0^2\delta^2 - p_x^2 - p_y^2}}
+\slidemath{x(L) = x_0 + L\,\frac{p_{x0}}{R_0}, \qquad y(L) = y_0 + L\,\frac{p_{y0}}{R_0}}
+\slidemath{z(L) = z_0 + L\Big(1 - \frac{1 + \beta_0^2\delta_0}{R_0}\Big)}
+\slidenote{\en{Closed form of the exact Hamiltonian; p_x, p_y, delta unchanged. The Jacobian is a shear with a symmetric Hessian, so the map is exactly symplectic for any L. Only the unexpanded form is exactly symplectic.}%
+           \ja{厳密なハミルトニアンの閉じた形で，p_x，p_y，δ は不変。ヤコビ行列は対称なヘッセ行列を持つせん断なので，任意の L で厳密にシンプレクティックである。展開しない形だけが厳密にシンプレクティック。}}
+
 \section{\en{Linearized equations of motion}\ja{線形化された運動方程式}}
 \label{sec:linear_eom}
 

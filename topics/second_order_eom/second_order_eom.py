@@ -26,13 +26,13 @@
 #
 # This memo expands the exact Hamiltonian of [2026-001, Sec. 10] to third order in the deviations
 # $(x, p_x, y, p_y, \delta)$. The canonical equations of motion (EOM) derived from it are then exact through second
-# order. The linear part reproduces [2026-001, Sec. 11] and [2026-002, Sec. 2]. The second-order part is the starting
+# order. The linear part reproduces [2026-001, Sec. 12] and [2026-002, Sec. 2]. The second-order part is the starting
 # point for second-order transfer maps, which are not covered here.
 #
 # Scope:
 # - Static magnetic fields only (no RF), so $\delta' = 0$.
 # - Dipole, quadrupole (normal $k$ and skew $\grave{k}$), sextupole, and octupole fields in the gauge $A_x = A_y = 0$, with the
-#   multipole potentials of [2026-001, Sec. 12]. The dipole and quadrupole potential terms are exactly quadratic in
+#   multipole potentials of [2026-001, Sec. 13]. The dipole and quadrupole potential terms are exactly quadratic in
 #   $x$ and $y$ [2026-001, Sec. 10], so they give no third-order terms. The sextupole potential is cubic and gives the
 #   third-order term of the Hamiltonian. The skew quadrupole term $\grave{k}\,xy$ is quadratic and enters $H_2$. The octupole potential is quartic, so it belongs to the fourth-order
 #   Hamiltonian and does not change the EOM through second order.
@@ -118,14 +118,14 @@ RATIO_TOLERANCE = 0.15  # relative tolerance on the expected error ratios 4 and 
 # -(1 + hx)\,a_s = h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy.
 # $$
 #
-# The sextupole and the octupole add the polynomial terms of [2026-001, Sec. 12], of degree 3 and 4 in $x$ and $y$:
+# The sextupole and the octupole add the polynomial terms of [2026-001, Sec. 13], of degree 3 and 4 in $x$ and $y$:
 #
 # $$
 # V_\mathrm{sext} = \tfrac{1}{6}\Big[k_2\,(x^3 - 3xy^2) + \grave{k}_2\,(3x^2 y - y^3)\Big], \qquad
 # V_\mathrm{oct} = \tfrac{1}{24}\Big[k_3\,(x^4 - 6x^2 y^2 + y^4) + \grave{k}_3\,(4x^3 y - 4xy^3)\Big].
 # $$
 #
-# Substituting the potentials into the Hamiltonian gives the exact Hamiltonian of [2026-001, Sec. 12],
+# Substituting the potentials into the Hamiltonian gives the exact Hamiltonian of [2026-001, Sec. 13],
 #
 # $$
 # H = -(1 + hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy
@@ -171,7 +171,7 @@ as_product_text = h * (x_ + h * x_**2 / 2) + k * (x_**2 - y_**2) / 2 + k_skew * 
 display(sp.Eq(-(1 + h * sp.Symbol("x")) * sp.Symbol("a_s"), as_product_text))
 assert sp.simplify(as_product - as_product_text) == 0
 
-# Sextupole and octupole potentials of [2026-001, Sec. 12].
+# Sextupole and octupole potentials of [2026-001, Sec. 13].
 V_sext = (k2 * (x_**3 - 3 * x_ * y_**2) + k2_skew * (3 * x_**2 * y_ - y_**3)) / 6
 V_oct = (k3 * (x_**4 - 6 * x_**2 * y_**2 + y_**4) + k3_skew * (4 * x_**3 * y_ - 4 * x_ * y_**3)) / 24
 display(sp.Eq(sp.Symbol(r"V_{sext}"), V_sext))
@@ -242,7 +242,7 @@ assert sp.simplify(H_series.coeff(eps, 3).subs({px: 0, py: 0, d: 0}) - V_sext) =
 # ## 3. Equations of motion through second order
 #
 # Hamilton's equations with $H_2 + H_3$ give the EOM through second order. The $H_2$ part is the linear EOM of
-# [2026-001, Sec. 11] including the skew quadrupole, and the $H_3$ part is the second-order correction, which now includes the
+# [2026-001, Sec. 12] including the skew quadrupole, and the $H_3$ part is the second-order correction, which now includes the
 # sextupole kicks:
 #
 # $$
@@ -279,7 +279,7 @@ for name, lin, quad, text in zip(state_names, eom_lin, eom_quad, eom_text):
     display(sp.Eq(sp.Symbol(f"{name}'"), text))
     assert sp.simplify(lin + quad - text) == 0
 
-# The linear part reproduces the matrix A of [2026-001, Sec. 11]. For $\grave{k} = 0$ it is the matrix of [2026-002, Sec. 2].
+# The linear part reproduces the matrix A of [2026-001, Sec. 12]. For $\grave{k} = 0$ it is the matrix of [2026-002, Sec. 2].
 A_lin = sp.Matrix(eom_lin).jacobian(state)
 A_expected = sp.Matrix([
     [0, 1, 0, 0, 0, 0],

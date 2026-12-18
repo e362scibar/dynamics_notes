@@ -36,7 +36,7 @@
 #   curvature lies inside, $k > 0$ focuses in $x$.
 # - The potential terms of the dipole and quadrupole are exactly quadratic in $x$ and $y$ [2026-001, Sec. 10], so
 #   they give no fourth-order terms. The sextupole potential is cubic and belongs to $H_3$ [2026-003], and the octupole
-#   potential [2026-001, Sec. 12] is quartic and gives the fourth-order term $V_\mathrm{oct}$ of $H_4$.
+#   potential [2026-001, Sec. 13] is quartic and gives the fourth-order term $V_\mathrm{oct}$ of $H_4$.
 # - Only the EOM are treated. Third-order transfer maps are not covered here.
 #
 # Every result is verified with sympy and numerically against the exact EOM.
@@ -78,7 +78,7 @@ PARAMS_NUM = (H_NUM, K_NUM, GAMMA0_NUM, K_SKEW_NUM, K2_NUM, K2_SKEW_NUM, K3_NUM,
 # %% [markdown]
 # ## 2. Expansion of the Hamiltonian to fourth order
 #
-# The exact Hamiltonian of [2026-001, Sec. 12] is
+# The exact Hamiltonian of [2026-001, Sec. 13] is
 #
 # $$
 # H = -(1 + hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy

@@ -25,7 +25,7 @@
 # Memo 2026-005
 #
 # This memo derives the dispersion function $D(s)$ and its slope $D'(s)$ through the three basic elements, starting
-# from the linear equations of motion (EOM) of [2026-001, Sec. 11]. The dispersion is the response of the transverse
+# from the linear equations of motion (EOM) of [2026-001, Sec. 12]. The dispersion is the response of the transverse
 # position to the momentum deviation, so it describes an off-momentum particle.
 #
 # Scope:
@@ -73,7 +73,7 @@ RANDOM_LOW, RANDOM_HIGH = 0.2, 1.5
 # %% [markdown]
 # ## 2. Dispersion equation
 #
-# The linear horizontal EOM of [2026-001, Sec. 11] with $\grave{k} = 0$ is
+# The linear horizontal EOM of [2026-001, Sec. 12] with $\grave{k} = 0$ is
 #
 # $$
 # x'' + (h^2 + k)\,x = h\,\delta .

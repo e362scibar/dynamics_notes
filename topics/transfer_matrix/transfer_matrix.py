@@ -26,7 +26,7 @@
 #
 # This memo derives the linear transfer matrix of four basic elements (drift space, sector dipole magnet,
 # quadrupole magnet, and skew quadrupole magnet) from the linearized equations of motion (EOM) of the curvilinear-coordinate memo
-# [2026-001, Sec. 11], and the affine maps of a steering magnet and of an offset quadrupole magnet, which add a kick to the linear map. The reference orbit is planar and there is no x-y coupling ($\grave{k} = 0$) except in the skew quadrupole magnet, no sextupole, and no octupole.
+# [2026-001, Sec. 12], and the affine maps of a steering magnet and of an offset quadrupole magnet, which add a kick to the linear map. The reference orbit is planar and there is no x-y coupling ($\grave{k} = 0$) except in the skew quadrupole magnet, no sextupole, and no octupole.
 #
 # Scope:
 # - Static magnetic fields only (no RF), so $\delta' = 0$.
@@ -76,7 +76,7 @@ ENTRANCE_DIRECTION = np.array([1.0, -0.7, 0.5, 0.3, 0.2, 0.8])  # generic direct
 # %% [markdown]
 # ## 2. Transfer matrix
 #
-# The linearized EOM of [2026-001, Sec. 11] with $\grave{k} = 0$ are
+# The linearized EOM of [2026-001, Sec. 12] with $\grave{k} = 0$ are
 #
 # $$
 # x'' + (h^2 + k)\,x = h\,\delta, \qquad y'' - k\,y = 0, \qquad
@@ -312,7 +312,7 @@ check_transfer_matrix(M_drift_expected, A_drift)
 # x(L) = \cos(hL)\,x_0 + \frac{\sin(hL)}{h}\,p_{x0} + \frac{1 - \cos(hL)}{h}\,\delta_0 .
 # $$
 #
-# The coefficient of $\delta_0$ is the dispersion $D(L)$ of [2026-001, Sec. 11] for $K = h$. The vertical motion is
+# The coefficient of $\delta_0$ is the dispersion $D(L)$ of [2026-001, Sec. 12] for $K = h$. The vertical motion is
 # free, $y'' = 0$, because $k = 0$ and the bend adds no $h^2$ term in the vertical plane. The path length follows
 # from $z' = -h\,x + \delta_0/\gamma_0^2$ by integration along the element.
 
@@ -461,7 +461,7 @@ assert M_thin_y == sp.Matrix([[1, 0], [q, 1]])
 # ## 7. Skew quadrupole magnet
 #
 # A skew quadrupole magnet has $h = 0$, $k = 0$, and $\grave{k} \neq 0$. The potential term $\grave{k}\,xy$ of
-# [2026-001, Sec. 7] couples the two planes, and the linearized EOM of [2026-001, Sec. 11] are $x'' = -\grave{k}\,y$,
+# [2026-001, Sec. 7] couples the two planes, and the linearized EOM of [2026-001, Sec. 12] are $x'' = -\grave{k}\,y$,
 # $y'' = -\grave{k}\,x$, and $z' = \delta_0/\gamma_0^2$. The sum and the difference of the coordinates decouple,
 #
 # $$
@@ -766,7 +766,7 @@ for comp in range(6):
 # 5. Limits: the sector dipole magnet tends to the drift space for $h \to 0$, and the quadrupole magnet tends to the
 #    drift space for $k \to 0$.
 # 6. The first row and second row of the $\delta_0$ column of the sector dipole magnet reproduce the dispersion
-#    $D = \rho(1 - \cos hs)$ and $D' = \sin hs$ of [2026-001, Sec. 11].
+#    $D = \rho(1 - \cos hs)$ and $D' = \sin hs$ of [2026-001, Sec. 12].
 # 7. The steering magnet: $\hat{\mathbf{M}}_\mathrm{steer}$ agrees with the numerical matrix exponential
 #    $\exp(\hat{\mathbf{A}}L)$ and with the exact nonlinear EOM that include the kick potential.
 # 8. The skew quadrupole magnet: $\exp(\mathbf{A}L)$, the exact nonlinear EOM with the skew potential, composition,
@@ -846,7 +846,7 @@ M_quad_k0 = M_quad_f.applyfunc(lambda e: sp.limit(e, g, 0))
 assert sp.simplify(M_quad_k0 - M_drift_expected) == sp.zeros(6, 6)
 display(sp.Eq(sp.Symbol(r"\lim_{h \to 0} M_{bend}"), M_bend_h0))
 
-# Check 6: dispersion of [2026-001, Sec. 11] with K = h and D(0) = D'(0) = 0.
+# Check 6: dispersion of [2026-001, Sec. 12] with K = h and D(0) = D'(0) = 0.
 s = sp.Symbol("s", positive=True)
 D_ent = h / h**2 * (1 - sp.cos(h * s))
 assert sp.simplify(M_bend_expected[0, 5].subs(L, s) - D_ent) == 0

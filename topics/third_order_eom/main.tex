@@ -28,13 +28,13 @@
 \section{\en{Scope and conventions}\ja{対象と記号の規約}}
 
 \en{Memo~\cite{2026-003} expanded the canonical equations of motion (EOM) to second order. This memo goes one order
-further. The exact Hamiltonian of \cite[Sec.~12]{2026-001} is expanded to fourth order in the deviations
+further. The exact Hamiltonian of \cite[Sec.~13]{2026-001} is expanded to fourth order in the deviations
 $(x, p_x, y, p_y, \delta)$, so that the EOM derived from it are exact through third order. The question is whether
 the truncated EOM are still symplectic, that is, whether the flow they generate preserves the symplectic form.
 Third-order transfer maps are not covered here. Every result is verified with sympy in the companion notebook
 \texttt{third\_order\_eom.py}, and numerically against the exact EOM.}%
 \ja{メモ \cite{2026-003} では正準運動方程式を 2 次まで展開した。本メモでは 1 次先へ進む。
-\cite[第 12 節]{2026-001} の厳密なハミルトニアンを偏差 $(x, p_x, y, p_y, \delta)$ の 4 次まで展開すると，そこから得られる
+\cite[第 13 節]{2026-001} の厳密なハミルトニアンを偏差 $(x, p_x, y, p_y, \delta)$ の 4 次まで展開すると，そこから得られる
 運動方程式は 3 次まで厳密になる。問題は，打ち切った運動方程式がなおシンプレクティックか，すなわちそれが生成する
 流れがシンプレクティック形式を保つかどうかである。3 次の転送写像は本メモでは扱わない。すべての結果は，付随する
 ノートブック \texttt{third\_order\_eom.py} で sympy により検証し，さらに厳密な運動方程式に対して数値的にも
@@ -45,14 +45,14 @@ quadrupole (normal $k$ and skew $\grave{k}$), sextupole ($k_2$, $\grave{k}_2$), 
 fields in the gauge $A_x = A_y = 0$; $z = s - \beta_0 c\,t$ and $\delta = (E - E_0)/(\beta_0 cP_0)$; $h > 0$ when the
 center of curvature lies inside; $k > 0$ focuses in $x$. The potential terms of the dipole and quadrupole are exactly
 quadratic in $x$ and $y$ \cite[Sec.~10]{2026-001}, so they give no fourth-order terms. The sextupole potential is cubic
-and belongs to $H_3$ \cite{2026-003}, and the octupole potential \cite[Sec.~12]{2026-001} is quartic and gives the
+and belongs to $H_3$ \cite{2026-003}, and the octupole potential \cite[Sec.~13]{2026-001} is quartic and gives the
 fourth-order term $V_\mathrm{oct}$ of $H_4$.}%
 \ja{仮定と記号の規約は \cite{2026-003} と同じである。静磁場のみ（$\delta' = 0$），偏向磁場，四極磁場
 （ノーマル $k$ とスキュー $\grave{k}$），六極磁場（$k_2$，$\grave{k}_2$），八極磁場（$k_3$，$\grave{k}_3$），
 ゲージは $A_x = A_y = 0$，$z = s - \beta_0 c\,t$，$\delta = (E - E_0)/(\beta_0 cP_0)$，曲率中心が内側のとき $h > 0$，
 $k > 0$ は $x$ 方向に集束する。偏向磁場と四極磁場のポテンシャル項は $x$ と $y$ について厳密に 2 次式である
 \cite[第 10 節]{2026-001} ので，4 次の項を与えない。六極磁場のポテンシャルは 3 次式で $H_3$ に属し
-\cite{2026-003}，八極磁場のポテンシャル \cite[第 12 節]{2026-001} は 4 次式で，$H_4$ の 4 次の項
+\cite{2026-003}，八極磁場のポテンシャル \cite[第 13 節]{2026-001} は 4 次式で，$H_4$ の 4 次の項
 $V_\mathrm{oct}$ を与える。}
 
 % Slides for this section.
@@ -67,8 +67,8 @@ $V_\mathrm{oct}$ を与える。}
 \section{\en{Expansion of the Hamiltonian to fourth order}\ja{ハミルトニアンの 4 次までの展開}}
 \label{sec:expansion}
 
-\en{The exact Hamiltonian of \cite[Sec.~12]{2026-001} is}%
-\ja{\cite[第 12 節]{2026-001} の厳密なハミルトニアンは}
+\en{The exact Hamiltonian of \cite[Sec.~13]{2026-001} is}%
+\ja{\cite[第 13 節]{2026-001} の厳密なハミルトニアンは}
 \begin{equation}
   \begin{aligned}
     H &= -(1+hx)\,R + \delta + h\Big(x + \tfrac{1}{2} h x^2\Big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy

@@ -26,12 +26,12 @@
 \section{\en{Scope and conventions}\ja{対象と記号の規約}}
 
 \en{This memo derives the linear transfer matrix of a drift space, a sector dipole magnet, a quadrupole magnet, and a
-skew quadrupole magnet from the linearized equations of motion (EOM) of \cite[Sec.~11]{2026-001}, and the affine maps of a steering magnet and
+skew quadrupole magnet from the linearized equations of motion (EOM) of \cite[Sec.~12]{2026-001}, and the affine maps of a steering magnet and
 of an offset quadrupole magnet, which add a kick to the linear map. The reference orbit is planar and there is
 no $x$--$y$ coupling. The results are standard (see \cite{lee2019,wiedemann2015}); the page-level content of those
 references has not been re-checked against this memo. Every result is verified with sympy in the companion notebook
 \texttt{transfer\_matrix.py}, and numerically against the exact (nonlinear) EOM.}%
-\ja{本メモでは，\cite[第 11 節]{2026-001} の線形化された運動方程式から，ドリフトスペース，扇型偏向磁石，四極磁石，スキュー四極磁石の
+\ja{本メモでは，\cite[第 12 節]{2026-001} の線形化された運動方程式から，ドリフトスペース，扇型偏向磁石，四極磁石，スキュー四極磁石の
 線形転送行列と，線形写像にキックを加えるステアリング磁石とオフセットした四極磁石のアフィン写像を導く。基準軌道は平面上にあり，$x$--$y$ 結合はない。結果は標準的なものであり（\cite{lee2019,wiedemann2015}
 を参照），それらの文献の該当ページの内容は本メモ執筆時に再確認していない。すべての結果は，付随するノートブック
 \texttt{transfer\_matrix.py} で sympy により検証し，さらに厳密な（非線形の）運動方程式に対して数値的にも確認している。}
@@ -77,8 +77,8 @@ focusing in $x$. The following assumptions hold throughout.}%
 \section{\en{Transfer matrix}\ja{転送行列}}
 \label{sec:properties}
 
-\en{With $\grave{k} = 0$ the linearized EOM of \cite[Sec.~11]{2026-001} are}%
-\ja{$\grave{k} = 0$ のとき，\cite[第 11 節]{2026-001} の線形化された運動方程式は}
+\en{With $\grave{k} = 0$ the linearized EOM of \cite[Sec.~12]{2026-001} are}%
+\ja{$\grave{k} = 0$ のとき，\cite[第 12 節]{2026-001} の線形化された運動方程式は}
 \begin{equation}
   x'' + (h^2 + k)\,x = h\,\delta, \qquad y'' - k\,y = 0, \qquad
   z' = -h\,x + \frac{\delta}{\gamma_0^2}, \qquad \delta' = 0 .
@@ -305,10 +305,10 @@ $x'' + h^2 x = h\delta$ は，$x'' = 0$ かつ $h^2\,\delta/h = h\delta$ であ�
   x(L) = \cos(hL)\,x_0 + \frac{\sin(hL)}{h}\,p_{x0} + \frac{1 - \cos(hL)}{h}\,\delta_0 .
   \label{eq:x_bend}
 \end{equation}
-\en{The coefficient of $\delta_0$ is the dispersion $D(L)$ of \cite[Sec.~11]{2026-001} for $K = h$. The vertical
+\en{The coefficient of $\delta_0$ is the dispersion $D(L)$ of \cite[Sec.~12]{2026-001} for $K = h$. The vertical
 motion is free, $y'' = 0$, because $k = 0$ and a horizontal bend adds no $h^2$ term in the vertical plane. The
 longitudinal coordinate follows from $z' = -h\,x + \delta_0/\gamma_0^2$ by integration along the element:}%
-\ja{$\delta_0$ の係数は，\cite[第 11 節]{2026-001} の分散 $D(L)$ で $K = h$ としたものである。鉛直方向の運動は
+\ja{$\delta_0$ の係数は，\cite[第 12 節]{2026-001} の分散 $D(L)$ で $K = h$ としたものである。鉛直方向の運動は
 $y'' = 0$ の自由運動である。$k = 0$ であり，水平偏向は鉛直面に $h^2$ の項を加えないためである。
 縦方向の座標は，$z' = -h\,x + \delta_0/\gamma_0^2$ を要素に沿って積分して得られる。}
 \begin{equation}
@@ -437,11 +437,11 @@ and the two $2\times 2$ blocks tend to the matrices below.}%
 \label{sec:skew}
 
 \en{A skew quadrupole magnet has $h = 0$, $k = 0$, and $\grave{k} \neq 0$. The potential term $\grave{k}\,xy$ of
-\cite[Sec.~7]{2026-001} couples the two planes, and the linearized EOM of \cite[Sec.~11]{2026-001} are
+\cite[Sec.~7]{2026-001} couples the two planes, and the linearized EOM of \cite[Sec.~12]{2026-001} are
 $x'' = -\grave{k}\,y$, $y'' = -\grave{k}\,x$, and $z' = \delta_0/\gamma_0^2$. The sum and the difference of the
 coordinates decouple,}%
 \ja{スキュー四極磁石では $h = 0$，$k = 0$，$\grave{k} \neq 0$ である。\cite[第 7 節]{2026-001} のポテンシャルの項
-$\grave{k}\,xy$ が二つの面を結合し，\cite[第 11 節]{2026-001} の線形化された運動方程式は
+$\grave{k}\,xy$ が二つの面を結合し，\cite[第 12 節]{2026-001} の線形化された運動方程式は
 $x'' = -\grave{k}\,y$，$y'' = -\grave{k}\,x$，$z' = \delta_0/\gamma_0^2$ である。座標の和と差は分離し，}
 \begin{equation}
   (x + y)'' = -\grave{k}\,(x + y), \qquad (x - y)'' = +\grave{k}\,(x - y) .
@@ -726,8 +726,8 @@ $g^4$. So a small offset is equivalent to a steering magnet in the same position
     $\mathbf{T}(\mathbf{d})\hat{\mathbf{M}}_\mathrm{quad}\mathbf{T}(-\mathbf{d})$，$k$ の両符号での小振幅の厳密な
     非線形運動方程式との一致，薄肉レンズの極限，$g \to 0$ でのステアリング磁石との一致。}
   \item \en{The $\delta_0$ column of $\mathbf{M}_\mathrm{bend}$ gives $D = \rho(1-\cos hs)$ and $D' = \sin hs$ of
-    \cite[Sec.~11]{2026-001}.}%
-    \ja{$\mathbf{M}_\mathrm{bend}$ の $\delta_0$ の列は，\cite[第 11 節]{2026-001} の $D = \rho(1-\cos hs)$，
+    \cite[Sec.~12]{2026-001}.}%
+    \ja{$\mathbf{M}_\mathrm{bend}$ の $\delta_0$ の列は，\cite[第 12 節]{2026-001} の $D = \rho(1-\cos hs)$，
     $D' = \sin hs$ を与える。}
 \end{itemize}
 
