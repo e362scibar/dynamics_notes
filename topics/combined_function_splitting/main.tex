@@ -31,15 +31,39 @@ form is known. The quadrupole term is therefore treated as a perturbation of the
 そこで四極項を，厳密な偏向磁石の解に対する摂動として扱う。}
 \begin{equation}
   H_2 + H_3 = H_B + k\,H_Q, \qquad H_Q = \tfrac12 (x^2 - y^2).
+  \label{eq:split}
 \end{equation}
+\en{Here, with $p_\perp^2 = p_x^2 + p_y^2$ and $\gamma_0$ the Lorentz factor of the reference particle,}%
+\ja{ここで $p_\perp^2 = p_x^2 + p_y^2$，$\gamma_0$ を基準粒子のローレンツ因子として}
+\begin{align}
+  H_B &= \frac{p_\perp^2}{2} + \frac{h^2x^2}{2} - h\,x\,\delta + \frac{\delta^2}{2\gamma_0^2}
+        + (hx - \delta)\Bigl(\frac{p_\perp^2}{2} + \frac{\delta^2}{2\gamma_0^2}\Bigr),
+        \label{eq:HB}
+\end{align}
+\en{and the EOM of $H_B + kH_Q$ are $\mathbf{u}' = \mathbf{J}\,\partial_\mathbf{u}(H_B + kH_Q)$ with
+$\mathbf{J}$ the standard symplectic matrix. Because $H_B$ and $H_Q$ do not commute, the flow of the sum is not the product of
+the flows, and the split is an approximation controlled by the slice length.}%
+\ja{$H_B + kH_Q$ の EOM は，標準的なシンプレクティック行列 $\mathbf{J}$ を用いて $\mathbf{u}' = \mathbf{J}\,\partial_\mathbf{u}(H_B + kH_Q)$
+である。$H_B$ と $H_Q$ は可換でないので，和のフローはフローの積にならない。分割は近似であり，その精度はスライスの長さで決まる。}
 \en{The flow of $H_B$ is the elliptic solution of \cite{2026-010}. The flow of $kH_Q$ is an exact kick,
 $p_x \to p_x - kxs$, $p_y \to p_y + kys$ for a step $s$, with $x$, $y$, $z$, $\delta$ unchanged.}%
 \ja{$H_B$ のフローは \cite{2026-010} の楕円関数解である。$kH_Q$ のフローは厳密なキックで，ステップ $s$ に対し
 $p_x \to p_x - kxs$，$p_y \to p_y + kys$ であり，$x$，$y$，$z$，$\delta$ は変わらない。}
+\begin{equation}
+  K_s:\quad (x, p_x, y, p_y, z, \delta) \mapsto (x,\; p_x - k\,x\,s,\; y,\; p_y + k\,y\,s,\; z,\; \delta).
+  \label{eq:kick}
+\end{equation}
+\en{This follows from $x' = \partial H_Q/\partial p_x\cdot k = 0$, $p_x' = -k\,\partial_x H_Q = -kx$,
+$p_y' = -k\,\partial_y H_Q = +ky$, and $z' = \partial_\delta (kH_Q) = 0$, $\delta' = -\partial_z(kH_Q) = 0$. The
+flow of $H_B$ for a length $s$ is written $B_s$; it keeps $p_y$ and $\delta$.}%
+\ja{これは $x' = \partial(kH_Q)/\partial p_x = 0$，$p_x' = -k\,\partial_x H_Q = -kx$，$p_y' = -k\,\partial_y H_Q = +ky$，
+$z' = \partial_\delta(kH_Q) = 0$，$\delta' = -\partial_z(kH_Q) = 0$ から従う。長さ $s$ に対する $H_B$ のフローを $B_s$ と書く。
+$B_s$ は $p_y$ と $\delta$ を保つ。}
 
 \slidetitle{\en{Scope and splitting}\ja{対象と分割}}
 \slidepoint{\en{Split the Hamiltonian into the exact bend and the quadrupole term}\ja{ハミルトニアンを厳密な偏向磁石と四極項に分割}}
 \slidemath{H_2 + H_3 = H_B + k\,H_Q, \qquad H_Q = \tfrac12 (x^2 - y^2)}
+\slidemath{K_s:\; p_x \to p_x - k\,x\,s, \quad p_y \to p_y + k\,y\,s}
 \slidepoint{\en{Both flows are exact: elliptic bend and a quadrupole kick}\ja{どちらのフローも厳密: 楕円関数の偏向磁石とキック}}
 
 \section{\en{Composition of the exact flows}\ja{厳密なフローの合成}}
@@ -56,13 +80,31 @@ Strang ステップを長さ $w_1\ell$，$w_0\ell$，$w_1\ell$ で適用する�
 $w_0 = -2^{1/3}w_1$ である。偏向磁石のフローは任意の実数の長さで厳密なので，負の長さも使える。各因子は
 シンプレクティック なフローなので，合成した写像は任意の $n$ で厳密に シンプレクティック である。$k = 0$ では任意の $n$ で
 厳密な偏向磁石のフローに一致する。}
+\begin{align}
+  S_\ell &= K_{\ell/2}\circ B_\ell\circ K_{\ell/2}, \label{eq:strang}\\
+  Y_\ell &= S_{w_1\ell}\circ S_{w_0\ell}\circ S_{w_1\ell}, \qquad 2w_1 + w_0 = 1, \label{eq:yoshida}\\
+  \mathcal{M}_{n} &= (S_\ell)^n \quad\text{or}\quad (Y_\ell)^n, \qquad \ell = L/n. \label{eq:composed}
+\end{align}
+\en{The condition $2w_1 + w_0 = 1$ makes the total length $L$. The Strang step is symmetric, $S_{-\ell} = S_\ell^{-1}$,
+so its error expansion contains only even powers of $\ell$. The local error is $\mathcal{O}(\ell^3)$ and, after $n$ steps,
+the error of \eqref{eq:composed} is $\mathcal{O}(n^{-2})$. The coefficients $w_1$ and $w_0$ cancel the $\ell^3$ term, so the
+error of the Yoshida composition is $\mathcal{O}(n^{-4})$. Each factor satisfies $\mathbf{M}^\mathsf{T}\mathbf{\Omega}\mathbf{M} = \mathbf{\Omega}$
+with $\mathbf{\Omega} = \mathrm{diag}\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)^{\oplus 3}$, and so does any product.}%
+\ja{条件 $2w_1 + w_0 = 1$ により全長は $L$ になる。Strang ステップは対称，$S_{-\ell} = S_\ell^{-1}$，なので，誤差の展開は
+$\ell$ の偶数べきだけを含む。局所誤差は $\mathcal{O}(\ell^3)$ で，$n$ ステップ後の式~\eqref{eq:composed} の誤差は
+$\mathcal{O}(n^{-2})$ である。係数 $w_1$，$w_0$ は $\ell^3$ の項を打ち消すので，Yoshida の合成の誤差は
+$\mathcal{O}(n^{-4})$ である。各因子は $\mathbf{M}^\mathsf{T}\mathbf{\Omega}\mathbf{M} = \mathbf{\Omega}$
+（$\mathbf{\Omega} = \mathrm{diag}\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)^{\oplus 3}$）を満たし，その積も満たす。}
 
 \slidetitle{\en{Composition of the exact flows}\ja{厳密なフローの合成}}
+\slidemath{S_\ell = K_{\ell/2}\circ B_\ell\circ K_{\ell/2}, \qquad Y_\ell = S_{w_1\ell}\circ S_{w_0\ell}\circ S_{w_1\ell}}
+\slidemath{w_1 = \frac{1}{2 - 2^{1/3}}, \qquad w_0 = -2^{1/3}w_1, \qquad 2w_1 + w_0 = 1}
 \slidepoint{\en{Strang step: half kick, exact bend, half kick}\ja{Strang ステップ: 半キック，厳密な偏向磁石，半キック}}
 \slidepoint{\en{Yoshida 4th order: three Strang steps, one of negative length}\ja{Yoshida 4 次: 3 つの Strang ステップ（1 つは負の長さ）}}
 \slidepoint{\en{Exactly symplectic for any number of slices}\ja{スライス数によらず厳密に シンプレクティック}}
 
 \section{\en{Numerical checks}\ja{数値的な確認}}
+\label{sec:numerical}
 
 \en{The maps are compared with a direct integration of the EOM of $H_2 + H_3$ ($h = 0.2$, $k = \pm 0.8$, $L = 1.5$,
 amplitude $5 \times 10^{-2}$). For $n = 1, 2, 4, 8, 16$ the error falls from $10^{-2}$ to $5 \times 10^{-5}$ for the
@@ -79,6 +121,60 @@ $5 \times 10^{-8}$ まで $1/16$ に減る。ヤコビアンの シンプレク�
 \slidepoint{\en{Error falls 4x (Strang) and 16x (Yoshida) per doubling of n}\ja{誤差は n の 2 倍ごとに Strang で 1/4，Yoshida で 1/16}}
 \slidepoint{\en{Symplectic defect about 1e-12, independent of n}\ja{シンプレクティック 欠陥は n によらず 1e-12 程度}}
 
+\section{\en{Splitting of the exact Hamiltonian}\ja{厳密なハミルトニアンの分割}}
+
+\en{The exact Hamiltonian of \cite[Sec.~10]{2026-001} with $\grave{k} = 0$ splits in the same way,
+$H = H_B^\mathrm{exact} + k\,H_Q$, where $H_B^\mathrm{exact}$ is the exact bend Hamiltonian
+$-(1 + hx)\sqrt{P^2 - p_x^2 - p_y^2} + \delta + h(x + hx^2/2)$ and $H_Q = (x^2 - y^2)/2$ is unchanged. Since $H_Q$
+depends on $x$ and $y$ only, the kick is the same. The flow of $H_B^\mathrm{exact}$ is the closed-form map of
+\cite{2026-013}, valid for any real length, so it replaces the elliptic flow in the Strang and Yoshida compositions
+without any other change. The composed map is exactly symplectic and is exact at $k = 0$, and it needs no elliptic
+function.}%
+\ja{$\grave{k} = 0$ の \cite[第 10 節]{2026-001} の厳密なハミルトニアンも同様に
+$H = H_B^\mathrm{exact} + k\,H_Q$ と分割できる。ここで $H_B^\mathrm{exact}$ は厳密な偏向磁石のハミルトニアン
+$-(1 + hx)\sqrt{P^2 - p_x^2 - p_y^2} + \delta + h(x + hx^2/2)$ であり，$H_Q = (x^2 - y^2)/2$ は変わらない。
+$H_Q$ は $x$ と $y$ だけに依存するので，キックも同じである。$H_B^\mathrm{exact}$ のフローは \cite{2026-013} の閉じた形の
+写像で，任意の実数の長さで有効なので，他に何も変えずに Strang と Yoshida の合成の楕円関数のフローと置き換えられる。
+合成した写像は厳密にシンプレクティックで，$k = 0$ では厳密であり，楕円関数を必要としない。}
+
+\en{With $P^2 = 1 + 2\delta + \beta_0^2\delta^2$, $q^2 = P^2 - p_{y}^2$, $\theta = h\ell$, $R_0 = \sqrt{q^2 - p_{x0}^2}$ and
+$a_0 = 1 + hx_0 - R_0$, the bend flow $B_\ell$ of \cite{2026-013} is}%
+\ja{$P^2 = 1 + 2\delta + \beta_0^2\delta^2$，$q^2 = P^2 - p_{y}^2$，$\theta = h\ell$，$R_0 = \sqrt{q^2 - p_{x0}^2}$，
+$a_0 = 1 + hx_0 - R_0$ として，\cite{2026-013} の偏向フロー $B_\ell$ は}
+\begin{align}
+  p_x &= p_{x0}\cos\theta - a_0\sin\theta, & R_\ell &= \sqrt{q^2 - p_x^2},\\
+  x &= \frac{a_0\cos\theta + p_{x0}\sin\theta + R_\ell - 1}{h}, & \Delta\varphi &= \arcsin\frac{p_x}{q} - \arcsin\frac{p_{x0}}{q},\\
+  y &= y_0 + p_y\Bigl(\ell - \frac{\Delta\varphi}{h}\Bigr), & z &= z_0 - \beta_0^2\delta\,\ell + (1 + \beta_0^2\delta)\frac{\Delta\varphi}{h}.
+\end{align}
+\en{The kick keeps $x$, $y$, $z$, $\delta$, so a slice maps $(x, p_x, y, p_y, z, \delta)$ by: kick \eqref{eq:kick} with $s = \ell/2$,
+the map above with $p_{x0}, p_{y}$ taken after the first kick, and the kick again. In the limit $k \to 0$ the kicks vanish and
+$\mathcal{M}_n = B_L$ exactly, since $B_{\ell_1}\circ B_{\ell_2} = B_{\ell_1 + \ell_2}$.}%
+\ja{キックは $x$，$y$，$z$，$\delta$ を変えないので，1 スライスは次の順で $(x, p_x, y, p_y, z, \delta)$ を写す。
+$s = \ell/2$ の式~\eqref{eq:kick} のキック，最初のキックの後の $p_{x0}$，$p_y$ を用いた上の写像，もう一度キック。
+$k \to 0$ の極限ではキックが消え，$B_{\ell_1}\circ B_{\ell_2} = B_{\ell_1 + \ell_2}$ なので $\mathcal{M}_n = B_L$ は厳密である。}
+
+\en{The maps are compared with a direct integration of the EOM of the exact Hamiltonian (same parameters as in
+Sec.~\ref{sec:numerical}, $\beta_0$ from $\gamma_0 = 2.3$). The closed-form bend map agrees with the integration at $k = 0$ to
+$10^{-12}$. For $n = 1, 2, 4, 8, 16$ the error falls from $2 \times 10^{-2}$ or $10^{-2}$ to $5 \times 10^{-5}$ for the Strang
+composition with the ratio $4$ per doubling of $n$, and from $3 \times 10^{-2}$ or $8 \times 10^{-3}$ to
+$4 \times 10^{-7}$ or $5 \times 10^{-8}$ for the Yoshida composition with the ratio $16$. The symplectic defect is
+$10^{-11}$ or below. The composition of \cite{2026-010} with the elliptic flow of $H_2 + H_3$ ($n = 16$, Yoshida) differs from the exact-Hamiltonian
+integration by $3 \times 10^{-4}$ ($k = +0.8$) and $6 \times 10^{-5}$ ($k = -0.8$), which is the truncation error of $H_2 + H_3$ and
+does not decrease with $n$.}%
+\ja{写像を厳密なハミルトニアンの EOM の直接積分と比較した（パラメータは第~\ref{sec:numerical} 節と同じで，$\beta_0$ は $\gamma_0 = 2.3$ から
+求める）。閉じた形の偏向磁石の写像は，$k = 0$ で積分と $10^{-12}$ で一致する。$n = 1, 2, 4, 8, 16$ で，誤差は Strang の
+合成では $2 \times 10^{-2}$ または $10^{-2}$ から $5 \times 10^{-5}$ まで $n$ を 2 倍にするごとに $1/4$ に，Yoshida の
+合成では $3 \times 10^{-2}$ または $8 \times 10^{-3}$ から $4 \times 10^{-7}$ または $5 \times 10^{-8}$ まで $1/16$ に減る。
+シンプレクティック欠陥は $10^{-11}$ 以下である。\cite{2026-010} の $H_2 + H_3$ の楕円関数のフローを用いた合成
+（$n = 16$，Yoshida）は，厳密なハミルトニアンの積分と $3 \times 10^{-4}$（$k = +0.8$），$6 \times 10^{-5}$（$k = -0.8$）だけ
+異なる。これは $H_2 + H_3$ の打ち切り誤差であり，$n$ を増やしても減らない。}
+
+\slidetitle{\en{Splitting of the exact Hamiltonian}\ja{厳密なハミルトニアンの分割}}
+\slidemath{H = H_B^\mathrm{exact} + k\,H_Q, \qquad H_Q = \tfrac12 (x^2 - y^2)}
+\slidepoint{\en{Same kick; the bend flow is the closed-form map of Memo 2026-013}\ja{キックは同じ。偏向のフローはメモ 2026-013 の閉じた形}}
+\slidepoint{\en{Error falls 4x (Strang) and 16x (Yoshida) per doubling of n}\ja{誤差は n の 2 倍ごとに Strang で 1/4，Yoshida で 1/16}}
+\slidepoint{\en{H_2 + H_3 truncation error: 3e-4, does not fall with n}\ja{H_2 + H_3 の打ち切り誤差 3e-4 は n で減らない}}
+
 \section{\en{Summary}\ja{まとめ}}
 
 \begin{enumerate}
@@ -89,6 +185,10 @@ $5 \times 10^{-8}$ まで $1/16$ に減る。ヤコビアンの シンプレク�
     and $n^{-4}$ (Yoshida) and vanishes at $k = 0$.}%
         \ja{その合成は厳密に シンプレクティック で，直接積分に対する誤差は $n^{-2}$（Strang），$n^{-4}$（Yoshida）で減り，
         $k = 0$ では 0 になる。}
+  \item \en{The same splitting applies to the exact Hamiltonian with the closed-form bend map of \cite{2026-013}; it needs no
+    elliptic function and removes the truncation error of $H_2 + H_3$.}%
+        \ja{同じ分割は，\cite{2026-013} の閉じた形の偏向磁石の写像を用いて厳密なハミルトニアンにも適用できる。楕円関数を必要とせず，
+        $H_2 + H_3$ の打ち切り誤差もなくなる。}
   \item \en{Open points: the cost of the elliptic flow per slice, an error estimate in terms of $k$ and $L$, and an
     analytic generator at first order in $k$.}%
         \ja{未対応の点: スライスごとの楕円関数フローの計算コスト，$k$ と $L$ による誤差の見積もり，$k$ の 1 次の
@@ -98,6 +198,7 @@ $5 \times 10^{-8}$ まで $1/16$ に減る。ヤコビアンの シンプレク�
 \slidetitle{\en{Summary}\ja{まとめ}}
 \slidepoint{\en{Exact bend flow and exact kick composed symplectically}\ja{厳密な偏向磁石フローと厳密なキックを シンプレクティック に合成}}
 \slidepoint{\en{Error falls as n^-2 (Strang) and n^-4 (Yoshida)}\ja{誤差は n^-2（Strang），n^-4（Yoshida）で減少}}
+\slidepoint{\en{Exact Hamiltonian: the same splitting with the map of Memo 2026-013}\ja{厳密なハミルトニアン: メモ 2026-013 の写像で同じ分割}}
 \slidepoint{\en{Not covered: cost, error estimate in k and L, analytic generator}\ja{未対応: コスト，k と L による誤差見積もり，解析的な母関数}}
 
 \printbibliography[title={\en{References}\ja{参考文献}}]

@@ -246,13 +246,106 @@ for kval in K_VALUES:
         assert defect < SYMPLECTIC_TOLERANCE
 
 # %% [markdown]
-# ## 5. Summary and open points
+# ## 5. Exact Hamiltonian: the exact bend map of [2026-013] in the splitting
+#
+# The exact Hamiltonian of [2026-001, Sec. 10] with $\grave{k} = 0$ is
+# $H = H_B^\mathrm{exact} + kH_Q$, with $H_B^\mathrm{exact} = -(1 + hx)\sqrt{P^2 - p_x^2 - p_y^2} + \delta
+# + h(x + hx^2/2)$ and the same $H_Q = (x^2 - y^2)/2$. $H_Q$ again depends on $x$ and $y$ only, so the kick is the
+# same, and the flow of $H_B^\mathrm{exact}$ is the closed-form map of [2026-013]. Replacing the elliptic bend by
+# this map in the Strang and Yoshida compositions gives a symplectic map of the exact Hamiltonian.
+
+# %%
+BETA0_NUM = float(np.sqrt(1.0 - 1.0 / GAMMA0_NUM**2))
+EXACT_STEP_ORDERS = (2, 4)
+
+
+def exact_bend_2026_013(u: np.ndarray, length: float, hval: float) -> np.ndarray:
+    """Closed-form flow of the exact sector-bend Hamiltonian ([2026-013], k = 0)."""
+    x0, px0, y0, py0, z0, dl = u
+    p_tot = np.sqrt(1.0 + 2.0 * dl + BETA0_NUM**2 * dl**2)
+    theta = hval * length
+    q = np.sqrt(p_tot**2 - py0**2)
+    r0 = np.sqrt(q**2 - px0**2)
+    a0 = 1.0 + hval * x0 - r0
+    px_l = px0 * np.cos(theta) - a0 * np.sin(theta)
+    r_l = np.sqrt(q**2 - px_l**2)
+    x_l = (a0 * np.cos(theta) + px0 * np.sin(theta) + r_l - 1.0) / hval
+    ang = np.arcsin(px_l / q) - np.arcsin(px0 / q)
+    y_l = y0 + py0 * (length - ang / hval)
+    z_l = z0 - BETA0_NUM**2 * dl * length + (1.0 + BETA0_NUM**2 * dl) * ang / hval
+    return np.array([x_l, px_l, y_l, py0, z_l, dl])
+
+
+def strang_exact(u: np.ndarray, length: float, kval: float) -> np.ndarray:
+    """Second-order step with the exact bend map: half kick, exact bend, half kick."""
+    u = kick(u, kval, 0.5 * length)
+    u = exact_bend_2026_013(u, length, H_NUM)
+    return kick(u, kval, 0.5 * length)
+
+
+def composed_map_exact(u: np.ndarray, length: float, kval: float, n_slices: int, order: int) -> np.ndarray:
+    """Symplectic map of the exact Hamiltonian from n slices of order 2 or 4."""
+    ell = length / n_slices
+    steps = (ell,) if order == 2 else (YOSHIDA_W1 * ell, YOSHIDA_W0 * ell, YOSHIDA_W1 * ell)
+    for _ in range(n_slices):
+        for step in steps:
+            u = strang_exact(u, step, kval)
+    return u
+
+
+def rhs_exact(s: float, w: np.ndarray, kval: float) -> list:
+    """Right-hand side of the EOM of the exact Hamiltonian with the quadrupole term (grave k = 0)."""
+    xx, pxx, yy, pyy, _, dl = w
+    p_tot2 = 1.0 + 2.0 * dl + BETA0_NUM**2 * dl**2
+    r = np.sqrt(p_tot2 - pxx**2 - pyy**2)
+    u_f = 1.0 + H_NUM * xx
+    return [u_f * pxx / r, H_NUM * (r - u_f) - kval * xx, u_f * pyy / r, kval * yy,
+            1.0 - (1.0 + BETA0_NUM**2 * dl) * u_f / r, 0.0]
+
+
+def reference_exact(u: np.ndarray, kval: float) -> np.ndarray:
+    """Direct integration of the EOM of the exact Hamiltonian."""
+    sol = solve_ivp(rhs_exact, (0.0, LENGTH_NUM), u, args=(kval,), rtol=ODE_RTOL, atol=ODE_ATOL, method="DOP853")
+    return sol.y[:, -1]
+
+
+# the closed-form bend map agrees with its own EOM at k = 0
+BEND_EXACT_TOLERANCE = 1.0e-12
+assert np.max(np.abs(exact_bend_2026_013(u_in, LENGTH_NUM, H_NUM) - reference_exact(u_in, 0.0))) < BEND_EXACT_TOLERANCE
+
+for kval in K_VALUES:
+    ref_exact = reference_exact(u_in, kval)
+    for order in EXACT_STEP_ORDERS:
+        errs = [np.max(np.abs(composed_map_exact(u_in, LENGTH_NUM, kval, n, order) - ref_exact))
+                for n in SLICE_COUNTS]
+        print(f"exact H, k={kval:+.1f} order {order}: " + ", ".join(f"{e:.1e}" for e in errs))
+        for i in (-2, -1):
+            ratio = errs[i - 1] / errs[i]
+            assert abs(ratio - 2.0**order) < 2.0**order * ORDER_TOLERANCE
+    # truncation error of the H_2 + H_3 map against the exact Hamiltonian
+    trunc = np.max(np.abs(composed_map(u_in, LENGTH_NUM, kval, SLICE_COUNTS[-1], 4) - ref_exact))
+    print(f"k={kval:+.1f}: H_2 + H_3 composition vs exact-H integration: {trunc:.1e}")
+
+assert np.max(np.abs(composed_map_exact(u_in, LENGTH_NUM, 0.0, 3, 2) - exact_bend_2026_013(u_in, LENGTH_NUM, H_NUM))) \
+    < K_ZERO_TOLERANCE
+
+for kval in K_VALUES:
+    for n_slices, order in ((1, 2), (2, 4)):
+        jac = jacobian(lambda u: composed_map_exact(u, LENGTH_NUM, kval, n_slices, order), u_in)
+        defect = np.max(np.abs(jac.T @ J_MAT @ jac - J_MAT))
+        print(f"exact H, k={kval:+.1f} n={n_slices} order {order}: symplectic defect {defect:.1e}")
+        assert defect < SYMPLECTIC_TOLERANCE
+
+# %% [markdown]
+# ## 6. Summary and open points
 #
 # 1. For $h \ne 0$ and $k \ne 0$ no closed form is known; $y$ is not cyclic and $p_y$ is not conserved.
 # 2. Splitting $H_2 + H_3 = H_B + kH_Q$ gives two exactly solvable flows (elliptic bend, quadrupole kick).
 # 3. Their composition is exactly symplectic for any number of slices; the error against direct integration falls
 #    as $n^{-2}$ (Strang) and $n^{-4}$ (Yoshida), and vanishes at $k = 0$.
-# 4. Open points: the cost of the elliptic bend flow per slice, an error estimate in terms of $k$ and $L$, and an
+# 4. The same splitting works for the exact Hamiltonian: replace the elliptic bend flow by the closed-form map of
+#    [2026-013]; the kick is unchanged (Sec. 5).
+# 5. Open points: the cost of the elliptic bend flow per slice, an error estimate in terms of $k$ and $L$, and an
 #    analytic first-order-in-$k$ generator.
 
 # %% [markdown]
