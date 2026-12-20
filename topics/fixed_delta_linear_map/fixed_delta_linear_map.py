@@ -310,6 +310,82 @@ assert sp.simplify(px_L.subs(general_at_bend) - px_bend) == 0
 assert sp.simplify(z_L.subs(general_at_bend) - z_bend) == 0
 
 # %% [markdown]
+# ### Expansion about the equilibrium orbit
+#
+# For $\grave{k} = 0$ the point $p_x = 0$, $x = x_\mathrm{eq} = h(P-1)/(h^2+k)$ is an exact fixed point of the EOM
+# (there $R = P$ and $p_x' = -h(1 + h x_\mathrm{eq}) + hP - k x_\mathrm{eq} = 0$). Put $x = x_\mathrm{eq} + \xi$. With
+# $f = 1 + h x_\mathrm{eq}$ the second-order Hamiltonian is
+#
+# $$
+# H = H^{(0)} + \frac{f}{2P}\,(p_x^2 + p_y^2) + \frac{(h^2+k)\,\xi^2}{2} - \frac{k\,y^2}{2} + \cdots,
+# $$
+#
+# with no linear term. For the sector dipole magnet ($k = 0$), $f = P$, $H^{(0)} = -1 - \beta_0^2\delta^2/2$, and
+#
+# $$
+# H_\xi = -1 - \frac{\beta_0^2\delta^2}{2} + \frac{p_x^2 + p_y^2}{2} + \frac{h^2\xi^2}{2} .
+# $$
+#
+# Since $x_\mathrm{eq}$ depends on $\delta$, the translation is canonical together with $\tilde{z} = z - (P_\delta/h)\,p_x$
+# (generating function $F_2 = (x - x_\mathrm{eq}(\tilde\delta))\,\tilde{p}_x + z\tilde\delta$). The EOM are
+# $\xi' = p_x$, $p_x' = -h^2\xi$, $y' = p_y$, $p_y' = 0$, $\tilde{z}' = -\beta_0^2\delta$, and for the original $z$,
+# $z' = \tilde{z}' + (P_\delta/h)\,p_x' = -\beta_0^2\delta - hP_\delta\,\xi$.
+
+# %%
+xi = sp.Symbol("xi", real=True)
+x_eq = h * (P - 1) / (h**2 + k)
+f_eq = 1 + h * x_eq
+H_xi_P = H_P.subs(ks, 0).subs(x_, x_eq + xi)
+H_xi_scaled = H_xi_P.subs({xi: eps * xi, px: eps * px, y_: eps * y_, py: eps * py}, simultaneous=True)
+H_xi_series = sp.expand(sp.series(H_xi_scaled, eps, 0, 3).removeO())
+assert sp.simplify(H_xi_series.coeff(eps, 1)) == 0  # x_eq is an equilibrium: no linear term
+H_xi_2 = f_eq * (px**2 + py**2) / (2 * P) + (h**2 + k) * xi**2 / 2 - k * y_**2 / 2
+assert sp.simplify(H_xi_series.coeff(eps, 2) - H_xi_2) == 0
+display(sp.Eq(sp.Symbol("H_xi^{(2)}"), H_xi_2))
+
+# Sector dipole magnet (k = 0): f = P, the coefficient of p^2 is 1/2, and H^(0) = -1 - beta_0^2 delta^2 / 2.
+H_xi_bend = H_xi_series.subs(k, 0)
+H0_bend = sp.simplify(H_xi_bend.coeff(eps, 0).subs(P, P_of_d))
+display(sp.Eq(sp.Symbol("H_xi^{(0)}"), H0_bend))
+assert sp.simplify(H0_bend + 1 + beta0**2 * d**2 / 2) == 0
+assert sp.simplify(H_xi_bend.coeff(eps, 2) - ((px**2 + py**2) / 2 + h**2 * xi**2 / 2)) == 0
+x_eq_bend = (P - 1) / h
+assert sp.simplify(x_eq.subs(k, 0) - x_eq_bend) == 0
+# Exact fixed point: px = 0 and x = x_eq give x' = 0 and px' = 0 in the exact EOM of [2026-001].
+exact_at_eq = [expr.subs({x_: x_eq_bend, px: 0, y_: 0, py: 0, k: 0, ks: 0}).subs(P, P_of_d) for expr in rhs_exact[:4]]
+assert [sp.simplify(e) for e in exact_at_eq] == [0, 0, 0, 0]
+
+# EOM of H_xi, z-tilde, and the original z.
+eom_xi = [sp.diff(H_xi_bend.coeff(eps, 2), px), -sp.diff(H_xi_bend.coeff(eps, 2), xi),
+          sp.diff(H_xi_bend.coeff(eps, 2), py), -sp.diff(H_xi_bend.coeff(eps, 2), y_)]
+assert [sp.simplify(a - b) for a, b in zip(eom_xi, [px, -h**2 * xi, py, 0])] == [0, 0, 0, 0]
+z_tilde_prime = sp.diff(H0_bend, d)
+assert sp.simplify(z_tilde_prime + beta0**2 * d) == 0
+x_eq_delta = sp.diff(x_eq_bend.subs(P, P_of_d), d)  # d x_eq / d delta = P_delta / h
+assert sp.simplify(x_eq_delta - P_delta / h) == 0
+z_prime_from_xi = z_tilde_prime + x_eq_delta * (-h**2 * xi)
+# It agrees with the linear z' of the fixed-delta expansion, z' = (1 - P_delta) - h P_delta x, at x = x_eq + xi.
+assert_zero(z_prime_from_xi - z_linear.subs(x_, x_eq_bend.subs(P, P_of_d) + xi).subs(h, h))
+
+# Solution about the equilibrium orbit.
+theta_s = h * L
+x_beq = x_eq_bend + sp.cos(theta_s) * (x0 - x_eq_bend) + sp.sin(theta_s) / h * px0
+px_beq = -h * sp.sin(theta_s) * (x0 - x_eq_bend) + sp.cos(theta_s) * px0
+y_beq = y0 + L * py0
+z_beq = z0 - beta0**2 * d * L + P_delta / h * (px_beq - px0)
+assert sp.simplify(sp.diff(x_beq, L) - px_beq) == 0
+assert sp.simplify(sp.diff(px_beq, L) + h**2 * (x_beq - x_eq_bend)) == 0
+assert sp.simplify(sp.diff(z_beq, L) - (-beta0**2 * d - h * P_delta * (x_beq - x_eq_bend))) == 0
+assert x_beq.subs(L, 0) == x0 and sp.simplify(px_beq.subs(L, 0) - px0) == 0
+# Explicit form of the z row: z(L) = z0 - P_delta sin(theta) xi0 - P_delta (1 - cos theta) / h p_x0 - beta_0^2 delta L.
+z_beq_text = (z0 - P_delta * sp.sin(theta_s) * (x0 - x_eq_bend) - P_delta * (1 - sp.cos(theta_s)) / h * px0
+              - beta0**2 * d * L)
+assert sp.simplify(z_beq - z_beq_text) == 0
+M_xi = sp.Matrix([[sp.cos(theta_s), sp.sin(theta_s) / h], [-h * sp.sin(theta_s), sp.cos(theta_s)]])
+assert sp.simplify(M_xi.det() - 1) == 0
+display(sp.Matrix([x_beq, px_beq, z_beq]))
+
+# %% [markdown]
 # ## 7. Quadrupole magnet
 #
 # $h = 0$, $k = g^2 > 0$: no dispersive term ($x_c = 0$), $\omega_x = g/\sqrt{P}$, $P\omega_x = g\sqrt{P}$. The
@@ -683,6 +759,41 @@ ratio_cubic = errors_cubic[DELTAS[2]] / errors_cubic[DELTAS[1]]
 expected_cubic = (DELTAS[2] / DELTAS[1]) ** 3
 print(f"error ratio with the cubic term: {ratio_cubic:.1f} (delta^3 scaling: {expected_cubic:.1f})")
 assert 0.5 * expected_cubic < ratio_cubic < 1.5 * expected_cubic
+
+# %% [markdown]
+# ### Sector dipole magnet: expansion about the equilibrium orbit
+#
+# The map of the equilibrium-orbit expansion is compared with the exact EOM (a) for an entrance vector close to the
+# equilibrium orbit, $(x_0, p_{x0}) = (x_\mathrm{eq}, 0) + a\,(\ldots)$, and (b) for an entrance vector on the reference
+# orbit, $a\,(\ldots)$, which is the situation at the entrance of a bend. In (a) the error is of second order in $a$ and
+# independent of $\delta$. In (b) the distance to the equilibrium orbit is $x_\mathrm{eq} \approx \delta/h$, so the second-order
+# terms in $\xi$ give an error of order $\delta^2$ again.
+
+# %%
+bend_outputs_eq = [x_beq, px_beq, y_beq, py0, z_beq]
+errors_eq = {}
+for delta in DELTAS:
+    x_eq_num = float(sp.N(((P_of_d - 1) / h).subs({d: delta, beta0: BETA0_NUM, h: cases["bend"]["h"]})))
+    for label, offset_vec in (("equilibrium", np.array([x_eq_num, 0.0, 0.0, 0.0])), ("reference", np.zeros(4))):
+        for amplitude in AMPLITUDES:
+            u_start = np.r_[offset_vec + amplitude * DIRECTION, 0.0, delta]
+            exact = integrate_exact(u_start, cases["bend"]["h"], 0.0, cases["bend"]["length"])
+            params_b = {beta0: BETA0_NUM, L: cases["bend"]["length"], h: cases["bend"]["h"]}
+            ours_eq = new_map(bend_outputs_eq, params_b, u_start)
+            ours_origin = new_map(cases["bend"]["outputs"], params_b, u_start)
+            err_eq = np.max(np.abs(exact[:4] - ours_eq[:4]))
+            err_origin = np.max(np.abs(exact[:4] - ours_origin[:4]))
+            errors_eq[(label, delta, amplitude)] = (err_eq, err_origin)
+            print(f"start near {label:11s} delta={delta:.0e} a={amplitude:.0e}  equilibrium-orbit map {err_eq:.2e}"
+                  f"  origin map {err_origin:.2e}")
+NEAR_EQ_TOL = 1.0e-11
+for delta in DELTAS:
+    assert errors_eq[("equilibrium", delta, AMPLITUDES[0])][0] < NEAR_EQ_TOL
+    ratio_a = errors_eq[("equilibrium", delta, AMPLITUDES[1])][0] / errors_eq[("equilibrium", delta, AMPLITUDES[0])][0]
+    assert 0.1 * (AMPLITUDES[1] / AMPLITUDES[0]) ** 2 < ratio_a < 10 * (AMPLITUDES[1] / AMPLITUDES[0]) ** 2
+ref_ratio = errors_eq[("reference", DELTAS[2], AMPLITUDES[0])][0] / errors_eq[("reference", DELTAS[1], AMPLITUDES[0])][0]
+print(f"reference-orbit start: error ratio delta 3e-2 / 1e-2 = {ref_ratio:.1f} (delta^2 scaling: 9.0)")
+assert 6.0 < ref_ratio < 12.0
 
 # %% [markdown]
 # ### Skew quadrupole and steering magnets

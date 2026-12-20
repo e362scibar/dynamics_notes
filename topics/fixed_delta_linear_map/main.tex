@@ -349,6 +349,104 @@ $\varphi \to \theta$，$R_{16} = \rho(1 - \cos\theta)$，$R_{26} = \sin\theta$�
 $R_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$ となる。新しい点は，偏向の振動数が $h$ ではなく $h/\sqrt{P}$ になることと，
 分散の項 $P - 1$，$P_\delta$ が $\delta$ について厳密であることである。}
 
+\en{\textbf{Expansion about the equilibrium orbit.} In a bend the origin is not an equilibrium point for $\delta \neq 0$.
+For $k = 0$ the point $p_x = 0$, $x = x_\mathrm{eq}$ with}%
+\ja{\textbf{平衡軌道のまわりの展開。} 偏向磁石の中では，$\delta \neq 0$ のとき原点は平衡点でない。
+$k = 0$ では，}
+\begin{equation}
+  x_\mathrm{eq} = \frac{P - 1}{h}
+  \label{eq:x_eq}
+\end{equation}
+\en{is an exact fixed point of the exact EOM of \cite[Sec.~10]{2026-001}, since there $R = P$ and
+$p_x' = -h(1 + hx_\mathrm{eq}) + hP = 0$. It is the circular orbit of radius $P\rho$ concentric with the reference orbit,
+and $x_\mathrm{eq} = x_c$ of \eqref{eq:omega_xc}. Introduce the deviation from the equilibrium orbit,
+$\xi = x - x_\mathrm{eq}$. Because $x_\mathrm{eq}$ depends on $\delta$, the translation is canonical only together with
+$\tilde{z} = z - (P_\delta/h)\,p_x$ (the generating function is $F_2 = (x - x_\mathrm{eq}(\tilde\delta))\,\tilde{p}_x + z\tilde\delta$,
+and $p_x$, $\delta$ are unchanged). In the new variables $1 + hx = P + h\xi$. Expanding $H$ of \eqref{eq:H_exact} with
+$\grave{k} = 0$ in $(\xi, p_x, y, p_y)$, the linear terms $-hP\xi$ from the square root and $+hP\xi$ from the potential
+cancel, and the second-order Hamiltonian is}%
+\ja{は厳密な運動方程式（\cite[第 10 節]{2026-001}）の厳密な不動点である。そこでは $R = P$ であり
+$p_x' = -h(1 + hx_\mathrm{eq}) + hP = 0$ となる。これは基準軌道と同心の半径 $P\rho$ の円軌道であり，
+\eqref{eq:omega_xc} の $x_c$ に等しい。平衡軌道からの偏差 $\xi = x - x_\mathrm{eq}$ を導入する。
+$x_\mathrm{eq}$ は $\delta$ に依存するので，この平行移動が正準変換になるのは $\tilde{z} = z - (P_\delta/h)\,p_x$ と
+組み合わせたときだけである（母関数は $F_2 = (x - x_\mathrm{eq}(\tilde\delta))\,\tilde{p}_x + z\tilde\delta$ であり，
+$p_x$ と $\delta$ は変わらない）。新しい変数では $1 + hx = P + h\xi$ である。\eqref{eq:H_exact} の $H$ で $\grave{k} = 0$ とし
+$(\xi, p_x, y, p_y)$ で展開すると，平方根からの線形項 $-hP\xi$ とポテンシャルからの $+hP\xi$ が相殺し，
+2 次のハミルトニアンは}
+\begin{equation}
+  H_\xi = -1 - \frac{\beta_0^2\delta^2}{2} + \frac{p_x^2 + p_y^2}{2} + \frac{h^2\xi^2}{2} + \cdots .
+  \label{eq:H_xi}
+\end{equation}
+\en{The constant is $-P^2/2 + \delta - 1/2 = -1 - \beta_0^2\delta^2/2$. The kinetic coefficient is $1/2$ and not
+$1/(2P)$, because the metric factor $1 + hx_\mathrm{eq} = P$ cancels the $1/P$ of \eqref{eq:H_orders}. The omitted terms
+are of third order in $(\xi, p_x, y, p_y)$, the lowest one being $h\,\xi\,(p_x^2 + p_y^2)/(2P)$. Hamilton's equations are}%
+\ja{定数は $-P^2/2 + \delta - 1/2 = -1 - \beta_0^2\delta^2/2$ である。運動エネルギーの係数は $1/(2P)$ ではなく $1/2$ である。
+計量因子 $1 + hx_\mathrm{eq} = P$ が \eqref{eq:H_orders} の $1/P$ を打ち消すためである。省略した項は
+$(\xi, p_x, y, p_y)$ について 3 次であり，最低次の項は $h\,\xi\,(p_x^2 + p_y^2)/(2P)$ である。正準方程式は}
+\begin{equation}
+  \xi' = p_x, \quad p_x' = -h^2\xi, \quad y' = p_y, \quad p_y' = 0, \quad \tilde{z}' = -\beta_0^2\delta ,
+  \label{eq:eom_xi}
+\end{equation}
+\en{and for the original path-length coordinate $z = \tilde{z} + (P_\delta/h)\,p_x$,
+$z' = -\beta_0^2\delta - hP_\delta\,\xi$. The vertical plane is $y' = p_y$, not $p_y/P$: along the equilibrium orbit the
+metric factor $P$ cancels the $1/P$. With $\theta = hL$ the solution is}%
+\ja{であり，元の経路長の座標 $z = \tilde{z} + (P_\delta/h)\,p_x$ については $z' = -\beta_0^2\delta - hP_\delta\,\xi$
+である。鉛直面は $y' = p_y/P$ ではなく $y' = p_y$ である。平衡軌道に沿っては計量因子 $P$ が $1/P$ を打ち消すためである。
+$\theta = hL$ として，解は}
+\begin{equation}
+  \begin{aligned}
+    x(L) &= x_\mathrm{eq} + \cos\theta\,(x_0 - x_\mathrm{eq}) + \frac{\sin\theta}{h}\,p_{x0}, \\
+    p_x(L) &= -h\sin\theta\,(x_0 - x_\mathrm{eq}) + \cos\theta\,p_{x0}, \\
+    y(L) &= y_0 + L\,p_{y0}, \qquad p_y(L) = p_{y0}, \\
+    z(L) &= z_0 - P_\delta\sin\theta\,(x_0 - x_\mathrm{eq}) - \frac{P_\delta(1 - \cos\theta)}{h}\,p_{x0}
+            - \beta_0^2\delta\,L .
+  \end{aligned}
+  \label{eq:bend_xi}
+\end{equation}
+\en{In the matrix form \eqref{eq:M_affine}, the horizontal part acts on $(x, p_x, z, 1)^\mathsf{T}$ as}%
+\ja{行列の形 \eqref{eq:M_affine} では，水平方向の部分は $(x, p_x, z, 1)^\mathsf{T}$ に次のように作用する。}
+\begin{equation}
+  \begin{pmatrix}
+    \cos\theta & \dfrac{\sin\theta}{h} & 0 & \dfrac{(P-1)(1 - \cos\theta)}{h} \\[1.5ex]
+    -h\sin\theta & \cos\theta & 0 & (P-1)\sin\theta \\[1ex]
+    -P_\delta\sin\theta & -\dfrac{P_\delta(1 - \cos\theta)}{h} & 1 &
+      -\beta_0^2\delta\,L + \dfrac{P_\delta(P-1)\sin\theta}{h} \\[1.5ex]
+    0 & 0 & 0 & 1
+  \end{pmatrix}.
+  \label{eq:M_bend_xi}
+\end{equation}
+\en{The $2\times 2$ block is the standard bend matrix, independent of $\delta$, so the bending frequency is exactly $h$
+(compare $h/\sqrt{P}$ of \eqref{eq:bend_P}); the $\delta$ dependence is in $x_\mathrm{eq}$ and $P_\delta$ only. The
+Jacobian at the origin at first order in $\delta$ is again the matrix of \cite[Sec.~5]{2026-002}. For
+$k \neq 0$ the same construction, with $x_\mathrm{eq} = h(P-1)/(h^2+k)$ and $f = 1 + hx_\mathrm{eq}$, gives
+$H_\xi = H^{(0)} + f\,(p_x^2 + p_y^2)/(2P) + (h^2+k)\,\xi^2/2 - k\,y^2/2$.}%
+\ja{$2\times 2$ のブロックは $\delta$ に依らない標準的な偏向磁石の行列であり，偏向の振動数は厳密に $h$ である
+（\eqref{eq:bend_P} の $h/\sqrt{P}$ と比べること）。$\delta$ への依存は $x_\mathrm{eq}$ と $P_\delta$ だけにある。
+$\delta$ の 1 次での原点でのヤコビアンは，やはり \cite[第 5 節]{2026-002} の行列である。$k \neq 0$ でも同じ手順で，
+$x_\mathrm{eq} = h(P-1)/(h^2+k)$，$f = 1 + hx_\mathrm{eq}$ として
+$H_\xi = H^{(0)} + f\,(p_x^2 + p_y^2)/(2P) + (h^2+k)\,\xi^2/2 - k\,y^2/2$ が得られる。}
+
+\en{\textbf{Accuracy.} Compared with the exact EOM for $\beta_0 = 0.9$, $h = 1$, and $L = 0.5$, the map \eqref{eq:bend_xi} is
+exact to first order in the distance from the equilibrium orbit. For an entrance vector
+$(x_\mathrm{eq}, 0, 0, 0) + a\,(1, -0.7, 0.5, 0.3)$ the error is $3.9\times 10^{-13}$ for $a = 10^{-6}$ and
+$3.9\times 10^{-7}$ for $a = 10^{-3}$, that is, proportional to $a^2$, and it is the same for $\delta = 10^{-3}$, $10^{-2}$,
+and $3\times 10^{-2}$. This does not remove the error of Sec.~\ref{sec:accuracy}. A particle on the reference orbit
+at the entrance of the bend is at the distance $\xi_0 = -x_\mathrm{eq} \approx -\delta/h$ from the equilibrium orbit, so
+the omitted third-order term gives an error of order $\delta^2$ again: for the entrance vector
+$a\,(1, -0.7, 0.5, 0.3)$ with $a = 10^{-6}$ the error is $1.1\times 10^{-7}$, $1.1\times 10^{-5}$, and
+$1.0\times 10^{-4}$ for the three values of $\delta$, which is not smaller than that of \eqref{eq:bend_P}. The
+translation moves the center of the expansion but not the distance of the particle from it. Removing the $\delta^2$
+error needs the exact map of the sector dipole magnet, which is left to a separate memo.}%
+\ja{\textbf{精度。} $\beta_0 = 0.9$，$h = 1$，$L = 0.5$ で厳密な運動方程式と比べると，写像 \eqref{eq:bend_xi} は
+平衡軌道からの距離について 1 次まで厳密である。入口のベクトルが $(x_\mathrm{eq}, 0, 0, 0) + a\,(1, -0.7, 0.5, 0.3)$ のとき，
+誤差は $a = 10^{-6}$ で $3.9\times 10^{-13}$，$a = 10^{-3}$ で $3.9\times 10^{-7}$，すなわち $a^2$ に比例し，
+$\delta = 10^{-3}$，$10^{-2}$，$3\times 10^{-2}$ のどれでも同じである。しかし，これは第~\ref{sec:accuracy} 節の誤差を
+除かない。偏向磁石の入口で基準軌道上にいる粒子は，平衡軌道から $\xi_0 = -x_\mathrm{eq} \approx -\delta/h$ だけ離れているので，
+省略した 3 次の項が再び $\delta^2$ のオーダーの誤差を与える。入口のベクトルが $a\,(1, -0.7, 0.5, 0.3)$，$a = 10^{-6}$ のとき，
+誤差は三つの $\delta$ について $1.1\times 10^{-7}$，$1.1\times 10^{-5}$，$1.0\times 10^{-4}$ であり，
+\eqref{eq:bend_P} より小さくならない。平行移動は展開の中心を動かすが，粒子と中心の距離は変えない。
+$\delta^2$ の誤差を除くには扇型偏向磁石の厳密な写像が必要であり，これは別のメモで扱う。}
+
 % Slides for this section.
 \slidetitle{\en{Sector dipole magnet: horizontal plane}\ja{扇型偏向磁石: 水平面}}
 \slidemath{\varphi = \frac{hL}{\sqrt{P}}, \qquad x_c = \frac{P - 1}{h}}
@@ -361,6 +459,21 @@ $R_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$ となる。新しい点は�
 \slidemath{\qquad - \beta_0^2\delta\,L + \frac{P_\delta\sqrt{P}\,(P-1)\sin\varphi}{h}}
 \slidepoint{\en{The vertical plane is the drift of the previous section}\ja{鉛直面は前節のドリフトスペース}}
 \slidepoint{\en{First order in delta: the matrix of Memo 2026-002}\ja{δ の 1 次では メモ 2026-002 の行列}}
+
+\slidetitle{\en{Sector dipole magnet: equilibrium orbit}\ja{扇型偏向磁石: 平衡軌道}}
+\slidepoint{\en{Exact fixed point p_x = 0, x = x_eq: circle of radius P rho}%
+            \ja{厳密な不動点 p_x = 0，x = x_eq: 半径 Pρ の円軌道}}
+\slidemath{x_\mathrm{eq} = \frac{P - 1}{h}, \qquad \xi = x - x_\mathrm{eq}, \qquad \tilde{z} = z - \frac{P_\delta}{h}\,p_x}
+\slidemath{H_\xi = -1 - \frac{\beta_0^2\delta^2}{2} + \frac{p_x^2 + p_y^2}{2} + \frac{h^2\xi^2}{2}}
+\slidepoint{\en{The coefficient 1/2 (not 1/(2P)): the metric factor P cancels 1/P}%
+            \ja{係数は 1/(2P) でなく 1/2: 計量因子 P が 1/P を打ち消す}}
+
+\slidetitle{\en{Sector dipole magnet: solution about the equilibrium orbit}\ja{扇型偏向磁石: 平衡軌道まわりの解}}
+\slidemath{\xi' = p_x, \qquad p_x' = -h^2\xi, \qquad y' = p_y, \qquad p_y' = 0}
+\slidemath{x(L) = x_\mathrm{eq} + \cos\theta\,(x_0 - x_\mathrm{eq}) + \frac{\sin\theta}{h}\,p_{x0}}
+\slidemath{p_x(L) = -h\sin\theta\,(x_0 - x_\mathrm{eq}) + \cos\theta\,p_{x0}}
+\slidepoint{\en{Frequency exactly h; error ~ a^2 near the equilibrium orbit, but ~ delta^2 from x_0 = 0}%
+            \ja{振動数は厳密に h。平衡軌道の近くで誤差は a^2，x_0 = 0 からは δ^2}}
 
 \section{\en{Quadrupole magnet}\ja{四極磁石}}
 \label{sec:quad}
@@ -682,10 +795,12 @@ $2.4\times 10^{-13}$ である。この項も含む $H_T$ の完全な写像は�
     依らず，角度のキックは $\theta/P$ である。$\delta$ の 1 次では，ステアリング磁石とオフセットした四極磁石の $\delta$ の列を除いて
     \cite{2026-002} の行列に一致する。}
   \item \en{Open point: the sector dipole magnet keeps an error of order $\delta^2$, caused by the cubic term
-    $h\,x\,(p_x^2 + p_y^2)/(2P)$. Removing it needs an expansion about the dispersive orbit instead of the origin, or the
-    exact bend map.}%
+    $h\,x\,(p_x^2 + p_y^2)/(2P)$. Shifting the center of the expansion to the equilibrium orbit (Sec.~\ref{sec:bend}) does
+    not remove it, because a particle entering on the reference orbit is at the distance $x_\mathrm{eq}$ from it. The exact
+    bend map is needed, which is left to a separate memo.}%
     \ja{未解決の点: 扇型偏向磁石には $\delta^2$ のオーダーの誤差が残る。原因は 3 次の項 $h\,x\,(p_x^2 + p_y^2)/(2P)$ である。
-    これを除くには，原点ではなく分散軌道のまわりで展開するか，厳密な偏向磁石の写像を用いる必要がある。}
+    展開の中心を平衡軌道に移しても（第~\ref{sec:bend} 節），基準軌道上から入射する粒子は平衡軌道から $x_\mathrm{eq}$ だけ
+    離れているので，これは除けない。厳密な偏向磁石の写像が必要であり，別のメモで扱う。}
   \item \en{Open point: the quadratic path-length terms are dropped, so the $(z, \delta)$ sector is not symplectic.}%
     \ja{未解決の点: 経路長の 2 次の項を無視しているので，$(z, \delta)$ の部分はシンプレクティックではない。}
   \item \en{Not covered: offset of other elements, combined skew and bend ($h \neq 0$ with $\grave{k} \neq 0$), sextupole, octupole,
