@@ -77,3 +77,8 @@ status = "active"
 slug = "fixed_delta_linear_map"
 title = "Equations of motion and transfer matrices linearized in the transverse variables at a fixed momentum deviation"
 status = "active"
+
+[documents."2026-013"]
+slug = "exact_sector_bend"
+title = "Exact transfer map of a sector dipole magnet"
+status = "active"

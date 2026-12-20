@@ -30,6 +30,7 @@ topics/<topic>/
 | 2026-010 | [exact_second_order_eom](exact_second_order_eom/) | [exact_second_order_eom.py](exact_second_order_eom/exact_second_order_eom.py) | [main.tex](exact_second_order_eom/main.tex) (en, ja) | `build/exact_second_order_eom/2026-010-slides-{en,ja}.pptx` via `common/slides/build_slides.py` | Draft |
 | 2026-011 | [combined_function_splitting](combined_function_splitting/) | [combined_function_splitting.py](combined_function_splitting/combined_function_splitting.py) | [main.tex](combined_function_splitting/main.tex) (en, ja) | `build/combined_function_splitting/2026-011-slides-{en,ja}.pptx` via `common/slides/build_slides.py` | Draft |
 | 2026-012 | [fixed_delta_linear_map](fixed_delta_linear_map/) | [fixed_delta_linear_map.py](fixed_delta_linear_map/fixed_delta_linear_map.py) | [main.tex](fixed_delta_linear_map/main.tex) (en, ja) | `build/fixed_delta_linear_map/2026-012-slides-{en,ja}.pptx` via `common/slides/build_slides.py` | Draft |
+| 2026-013 | [exact_sector_bend](exact_sector_bend/) | [exact_sector_bend.py](exact_sector_bend/exact_sector_bend.py) | [main.tex](exact_sector_bend/main.tex) (en, ja) | `build/exact_sector_bend/2026-013-slides-{en,ja}.pptx` via `common/slides/build_slides.py` | Draft |
 
 The number is the document number `YYYY-NNN` registered in [common/documents.toml](../common/documents.toml). It is used to cite a topic from other documents (`\cite{2026-001}` in LaTeX, `[2026-001]` in notebooks) and in the names of the output files, for example `build/curvilinear_coordinates/2026-001-en.pdf`.
 

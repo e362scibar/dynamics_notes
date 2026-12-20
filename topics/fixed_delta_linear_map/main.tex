@@ -349,6 +349,25 @@ $\varphi \to \theta$，$R_{16} = \rho(1 - \cos\theta)$，$R_{26} = \sin\theta$�
 $R_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$ となる。新しい点は，偏向の振動数が $h$ ではなく $h/\sqrt{P}$ になることと，
 分散の項 $P - 1$，$P_\delta$ が $\delta$ について厳密であることである。}
 
+\en{\textbf{Error in the linear part.} The bending frequency $h/\sqrt{P}$ is an artifact of the truncation: the exact
+map of \cite{2026-013} rotates $(a, p_x)$ with $a = 1 + hx - R$ at exactly $h$. Its Jacobian at the origin for
+$\delta \neq 0$ has
+$\partial x(L)/\partial x_0 = \cos\theta + \delta\sin^2\theta + \mathcal{O}(\delta^2)$, whereas \eqref{eq:M_bend_P} has
+$\cos(\theta/\sqrt{P}) = \cos\theta + \tfrac{\delta}{2}\theta\sin\theta + \mathcal{O}(\delta^2)$. The two differ already at
+$\mathcal{O}(\delta)$, so the linear part of the bend map has an $\mathcal{O}(\delta)$ error in addition to the
+$\mathcal{O}(\delta^2)$ constant error of Sec.~\ref{sec:accuracy} (for $\delta = 10^{-3}$ and $\theta = 1$ the element
+differs by $2.9\times 10^{-4}$). The agreement with \cite{2026-002} holds only at $\delta = 0$, where that matrix
+is defined. The same holds for the map \eqref{eq:bend_xi}, whose frequency is $h$ but whose $\delta$-dependent terms
+are still truncated.}%
+\ja{\textbf{線形部分の誤差。} 偏向の振動数 $h/\sqrt{P}$ は展開を打ち切ったことによる見かけのものである。\cite{2026-013} の
+厳密な写像では，$a = 1 + hx - R$ としたとき $(a, p_x)$ がちょうど $h$ で回転する。$\delta \neq 0$ での原点のヤコビ行列は
+$\partial x(L)/\partial x_0 = \cos\theta + \delta\sin^2\theta + \mathcal{O}(\delta^2)$ であるが，\eqref{eq:M_bend_P} では
+$\cos(\theta/\sqrt{P}) = \cos\theta + \tfrac{\delta}{2}\theta\sin\theta + \mathcal{O}(\delta^2)$ である。両者は
+$\mathcal{O}(\delta)$ から異なる。したがって偏向磁石の写像の線形部分には，第~\ref{sec:accuracy} 節の $\mathcal{O}(\delta^2)$ の
+定数項の誤差に加えて $\mathcal{O}(\delta)$ の誤差がある（$\delta = 10^{-3}$，$\theta = 1$ で，この要素の差は
+$2.9\times 10^{-4}$）。\cite{2026-002} の行列との一致は，その行列が定義されている $\delta = 0$ でのみ成り立つ。
+振動数が $h$ である写像 \eqref{eq:bend_xi} でも，$\delta$ に依存する項は打ち切られたままである。}
+
 \en{\textbf{Expansion about the equilibrium orbit.} In a bend the origin is not an equilibrium point for $\delta \neq 0$.
 For $k = 0$ the point $p_x = 0$, $x = x_\mathrm{eq}$ with}%
 \ja{\textbf{平衡軌道のまわりの展開。} 偏向磁石の中では，$\delta \neq 0$ のとき原点は平衡点でない。
@@ -797,10 +816,10 @@ $2.4\times 10^{-13}$ である。この項も含む $H_T$ の完全な写像は�
   \item \en{Open point: the sector dipole magnet keeps an error of order $\delta^2$, caused by the cubic term
     $h\,x\,(p_x^2 + p_y^2)/(2P)$. Shifting the center of the expansion to the equilibrium orbit (Sec.~\ref{sec:bend}) does
     not remove it, because a particle entering on the reference orbit is at the distance $x_\mathrm{eq}$ from it. The exact
-    bend map is needed, which is left to a separate memo.}%
+    bend map is given in \cite{2026-013}. It also removes the $\mathcal{O}(\delta)$ error of the linear part (Sec.~\ref{sec:bend}).}%
     \ja{未解決の点: 扇型偏向磁石には $\delta^2$ のオーダーの誤差が残る。原因は 3 次の項 $h\,x\,(p_x^2 + p_y^2)/(2P)$ である。
     展開の中心を平衡軌道に移しても（第~\ref{sec:bend} 節），基準軌道上から入射する粒子は平衡軌道から $x_\mathrm{eq}$ だけ
-    離れているので，これは除けない。厳密な偏向磁石の写像が必要であり，別のメモで扱う。}
+    離れているので，これは除けない。厳密な偏向磁石の写像は \cite{2026-013} で与えており，線形部分の $\mathcal{O}(\delta)$ の誤差も除かれる（第~\ref{sec:bend} 節）。}
   \item \en{Open point: the quadratic path-length terms are dropped, so the $(z, \delta)$ sector is not symplectic.}%
     \ja{未解決の点: 経路長の 2 次の項を無視しているので，$(z, \delta)$ の部分はシンプレクティックではない。}
   \item \en{Not covered: offset of other elements, combined skew and bend ($h \neq 0$ with $\grave{k} \neq 0$), sextupole, octupole,

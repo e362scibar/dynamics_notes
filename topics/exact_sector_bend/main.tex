@@ -1,0 +1,287 @@
+% topics/exact_sector_bend/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-013}
+
+\title{\en{Exact transfer map of a sector dipole magnet}%
+       \ja{扇型偏向磁石の厳密な転送写像}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+% Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
+\slidetitle{\en{Exact transfer map of a sector dipole magnet}%
+            \ja{扇型偏向磁石の厳密な転送写像}}
+\slidepoint{\en{Integrate the exact equations of motion in closed form}%
+            \ja{厳密な運動方程式を閉じた形で積分する}}
+\slidenote{\en{Follows Memo 2026-012, whose bend map keeps an error of order delta^2. Results are checked with sympy and against numerical integration.}%
+           \ja{メモ 2026-012 の偏向磁石の写像には δ^2 のオーダーの誤差が残る。それを解消する。結果は sympy と数値積分で確認している。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{The sector dipole map of \cite{2026-012} expands the Hamiltonian in the transverse variables and keeps an error of
+order $\delta^2$, caused by the dropped cubic term $h\,x\,(p_x^2 + p_y^2)/(2P)$. Moving the expansion center to the
+equilibrium orbit does not remove it. This memo instead integrates the equations of motion of the exact Hamiltonian of
+\cite[Sec.~10]{2026-001} without any expansion. In a static field with $k = \grave{k} = 0$ the quantities $\delta$ and
+$p_y$ are constants of motion, and the horizontal motion reduces to a rotation in a suitable pair of variables. The
+result is a closed-form, exactly symplectic map. It is verified with sympy in the companion notebook
+\texttt{exact\_sector\_bend.py} and against a numerical integration of the exact equations of motion.}%
+\ja{\cite{2026-012} の扇型偏向磁石の写像は，ハミルトニアンを横方向の変数で展開しており，3 次の項
+$h\,x\,(p_x^2 + p_y^2)/(2P)$ を無視したことによる $\delta^2$ のオーダーの誤差が残る。展開の中心を平衡軌道に移しても
+この誤差は除けない。本メモでは，\cite[第 10 節]{2026-001} の厳密なハミルトニアンの運動方程式を，展開せずに積分する。
+静磁場で $k = \grave{k} = 0$ のとき，$\delta$ と $p_y$ は運動の定数であり，水平方向の運動は適当な変数の組での回転に
+帰着する。結果は閉じた形で厳密にシンプレクティックな写像である。付随するノートブック
+\texttt{exact\_sector\_bend.py} で sympy により検証し，厳密な運動方程式の数値積分とも比較している。}
+
+\en{Conventions. The phase-space vector is $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$ with the conventions of
+\cite{2026-001}: $z = s - \beta_0 c\,t$ and $\delta = (E - E_0)/(\beta_0 cP_0)$. The curvature $h = 1/\rho$ is constant,
+the end faces are perpendicular to the reference orbit (sector magnet), and the fringe field is ignored. There is no
+quadrupole, skew quadrupole, or multipole component. No RF is present.}%
+\ja{記号の規約。位相空間ベクトルは $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$ であり，\cite{2026-001} の規約に
+従う。すなわち $z = s - \beta_0 c\,t$，$\delta = (E - E_0)/(\beta_0 cP_0)$ である。曲率 $h = 1/\rho$ は一定で，
+端面は基準軌道に垂直（扇型）とし，端部の漏れ磁場は無視する。四極成分，スキュー四極成分，多極成分はなく，RF もない。}
+
+% Slides for this section.
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidepoint{\en{Memo 2026-012 keeps an error of order delta^2 in the bend}\ja{メモ 2026-012 の偏向磁石には δ^2 の誤差が残る}}
+\slidepoint{\en{Here: no expansion, integrate the exact equations}\ja{ここでは展開せず，厳密な方程式を積分する}}
+\slidepoint{\en{Constant h, no quadrupole, hard edge, no RF}\ja{h は一定，四極なし，ハードエッジ，RF なし}}
+
+\section{\en{Hamiltonian and constants of motion}\ja{ハミルトニアンと運動の定数}}
+\label{sec:hamiltonian}
+
+\en{With $P^2 = 1 + 2\delta + \beta_0^2\delta^2$ and $U = 1 + hx$, the exact Hamiltonian of a sector dipole magnet is}%
+\ja{$P^2 = 1 + 2\delta + \beta_0^2\delta^2$ と $U = 1 + hx$ を用いると，扇型偏向磁石の厳密なハミルトニアンは}
+\begin{equation}
+  H = -U\sqrt{P^2 - p_x^2 - p_y^2} + \delta + \frac{U^2 - 1}{2}.
+  \label{eq:H}
+\end{equation}
+\en{Write $R = \sqrt{P^2 - p_x^2 - p_y^2}$. Hamilton's equations with $s$ as the independent variable are}%
+\ja{$R = \sqrt{P^2 - p_x^2 - p_y^2}$ とおく。$s$ を独立変数とする正準方程式は}
+\begin{align}
+  x' &= \frac{U\,p_x}{R}, & p_x' &= h\,(R - U), \label{eq:eom_x}\\
+  y' &= \frac{U\,p_y}{R}, & p_y' &= 0, \label{eq:eom_y}\\
+  z' &= 1 - \frac{(1 + \beta_0^2\delta)\,U}{R}, & \delta' &= 0. \label{eq:eom_z}
+\end{align}
+\en{Since $y$, $z$ and $s$ do not appear in $H$, the momenta $p_y$ and $\delta$ are constants of motion. Hence $P$ and
+$q = \sqrt{P^2 - p_y^2}$ are constants, and $R = \sqrt{q^2 - p_x^2}$ depends on $s$ only through $p_x$.}%
+\ja{$H$ は $y$，$z$，$s$ を含まないので，$p_y$ と $\delta$ は運動の定数である。したがって $P$ と
+$q = \sqrt{P^2 - p_y^2}$ は定数であり，$R = \sqrt{q^2 - p_x^2}$ は $p_x$ を通してのみ $s$ に依存する。}
+
+% Slides for this section.
+\slidetitle{\en{Hamiltonian and constants of motion}\ja{ハミルトニアンと運動の定数}}
+\slidemath{H = -(1 + hx)\sqrt{P^2 - p_x^2 - p_y^2} + \delta + \frac{(1 + hx)^2 - 1}{2}}
+\slidemath{x' = \frac{(1 + hx)\,p_x}{R}, \qquad p_x' = h\,\bigl(R - (1 + hx)\bigr)}
+\slidepoint{\en{p_y and delta are constants; so are P and q}\ja{p_y と δ は定数。P と q も定数}}
+
+\section{\en{Horizontal motion: a rotation}\ja{水平方向の運動: 回転}}
+\label{sec:horizontal}
+
+\en{Define $a \equiv 1 + hx - R$. Because $p_y' = 0$, $R' = -p_x p_x'/R$, and Eq.~\eqref{eq:eom_x} gives}%
+\ja{$a \equiv 1 + hx - R$ と定義する。$p_y' = 0$ より $R' = -p_x p_x'/R$ であり，式~\eqref{eq:eom_x} から}
+\begin{equation}
+  a' = h x' - R' = \frac{h\,U\,p_x}{R} + \frac{p_x\,h\,(R - U)}{R} = h\,p_x, \qquad p_x' = -h\,a.
+  \label{eq:rotation}
+\end{equation}
+\en{So $(a, p_x)$ rotates at exactly the frequency $h$, whatever the amplitude and $\delta$. With $\theta = hL$,
+$R_0 = \sqrt{q^2 - p_{x0}^2}$ and $a_0 = 1 + hx_0 - R_0$,}%
+\ja{したがって $(a, p_x)$ は，振幅や $\delta$ によらず，ちょうど周波数 $h$ で回転する。$\theta = hL$，
+$R_0 = \sqrt{q^2 - p_{x0}^2}$，$a_0 = 1 + hx_0 - R_0$ として}
+\begin{align}
+  p_x(L) &= p_{x0}\cos\theta - a_0\sin\theta, \label{eq:px_L}\\
+  a(L) &= a_0\cos\theta + p_{x0}\sin\theta, \label{eq:a_L}\\
+  x(L) &= \frac{a(L) + R_L - 1}{h}, \qquad R_L = \sqrt{q^2 - p_x(L)^2}. \label{eq:x_L}
+\end{align}
+\en{Geometrically, $(a, p_x)$ moves on a circle of radius $\sqrt{a_0^2 + p_{x0}^2}$ around the origin. The solution
+exists for all $L$ as long as this radius is smaller than $q$, which keeps $R > 0$.}%
+\ja{幾何学的には，$(a, p_x)$ は原点を中心とする半径 $\sqrt{a_0^2 + p_{x0}^2}$ の円上を動く。この半径が $q$ より
+小さければ $R > 0$ が保たれ，すべての $L$ で解が存在する。}
+
+% Slides for this section.
+\slidetitle{\en{Horizontal motion: a rotation}\ja{水平方向の運動: 回転}}
+\slidemath{a \equiv 1 + hx - R, \qquad a' = h\,p_x, \qquad p_x' = -h\,a}
+\slidemath{p_x(L) = p_{x0}\cos\theta - a_0\sin\theta, \qquad \theta = hL}
+\slidemath{x(L) = \frac{a(L) + R_L - 1}{h}, \qquad a(L) = a_0\cos\theta + p_{x0}\sin\theta}
+\slidepoint{\en{Frequency is exactly h for any amplitude and delta}\ja{周波数は振幅や δ によらずちょうど h}}
+
+\section{\en{Vertical and longitudinal motion}\ja{垂直方向と進行方向の運動}}
+\label{sec:yz}
+
+\en{Let $\varphi = \arcsin(p_x/q)$. Then $\varphi' = p_x'/R = -h\,a/R$, and $U = a + R$ gives}%
+\ja{$\varphi = \arcsin(p_x/q)$ とおく。$\varphi' = p_x'/R = -h\,a/R$ であり，$U = a + R$ から}
+\begin{equation}
+  y' = p_y\Bigl(1 + \frac{a}{R}\Bigr) = p_y\Bigl(1 - \frac{\varphi'}{h}\Bigr), \qquad
+  z' = -\beta_0^2\delta + (1 + \beta_0^2\delta)\,\frac{\varphi'}{h}.
+  \label{eq:yz_prime}
+\end{equation}
+\en{Both are total derivatives, so with $\Delta\varphi = \arcsin(p_x(L)/q) - \arcsin(p_{x0}/q)$ we get}%
+\ja{どちらも全微分なので，$\Delta\varphi = \arcsin(p_x(L)/q) - \arcsin(p_{x0}/q)$ として}
+\begin{align}
+  y(L) &= y_0 + p_{y0}\Bigl(L - \frac{\Delta\varphi}{h}\Bigr), \qquad p_y(L) = p_{y0}, \label{eq:y_L}\\
+  z(L) &= z_0 - \beta_0^2\delta\,L + (1 + \beta_0^2\delta)\,\frac{\Delta\varphi}{h}, \qquad \delta(L) = \delta. \label{eq:z_L}
+\end{align}
+
+% Slides for this section.
+\slidetitle{\en{Vertical and longitudinal motion}\ja{垂直方向と進行方向の運動}}
+\slidemath{\varphi = \arcsin\frac{p_x}{q}, \qquad \varphi' = -\frac{h\,a}{R}}
+\slidemath{y(L) = y_0 + p_{y0}\Bigl(L - \frac{\Delta\varphi}{h}\Bigr)}
+\slidemath{z(L) = z_0 - \beta_0^2\delta\,L + (1 + \beta_0^2\delta)\,\frac{\Delta\varphi}{h}}
+\slidepoint{\en{y' and z' are total derivatives of varphi}\ja{y' と z' は φ の全微分で書ける}}
+
+\section{\en{The exact map}\ja{厳密な写像}}
+\label{sec:map}
+
+\en{The map $\mathbf{u}_0 \mapsto \mathbf{u}(L)$ is given by Eqs.~\eqref{eq:px_L}, \eqref{eq:x_L}, \eqref{eq:y_L} and
+\eqref{eq:z_L}. In order of evaluation:}%
+\ja{写像 $\mathbf{u}_0 \mapsto \mathbf{u}(L)$ は式~\eqref{eq:px_L}，\eqref{eq:x_L}，\eqref{eq:y_L}，\eqref{eq:z_L} で
+与えられる。計算の順序は次のとおり。}
+\begin{enumerate}
+  \item $P = \sqrt{1 + 2\delta + \beta_0^2\delta^2}$, $q = \sqrt{P^2 - p_{y0}^2}$, $R_0 = \sqrt{q^2 - p_{x0}^2}$,
+    $a_0 = 1 + hx_0 - R_0$.
+  \item $p_x(L) = p_{x0}\cos\theta - a_0\sin\theta$, $R_L = \sqrt{q^2 - p_x(L)^2}$.
+  \item $x(L) = [\,a_0\cos\theta + p_{x0}\sin\theta + R_L - 1\,]/h$.
+  \item $\Delta\varphi = \arcsin(p_x(L)/q) - \arcsin(p_{x0}/q)$, then $y(L)$ and $z(L)$ from
+    Eqs.~\eqref{eq:y_L} and \eqref{eq:z_L}.
+\end{enumerate}
+\en{For small $\theta$ the formulas lose precision by cancellation. The identity $R_L - R_0 =
+(p_{x0}^2 - p_x(L)^2)/(R_0 + R_L)$ and the functions $\sin\theta/h = L\,\mathrm{sinc}\,\theta$ and
+$(1 - \cos\theta)/h = hL^2\,\mathrm{sinc}^2(\theta/2)/2$ give}%
+\ja{$\theta$ が小さいときは桁落ちで精度が落ちる。恒等式 $R_L - R_0 = (p_{x0}^2 - p_x(L)^2)/(R_0 + R_L)$ と，
+$\sin\theta/h = L\,\mathrm{sinc}\,\theta$，$(1 - \cos\theta)/h = hL^2\,\mathrm{sinc}^2(\theta/2)/2$ を用いると}
+\begin{equation}
+  x(L) - x_0 = -a_0\,\frac{1 - \cos\theta}{h} + p_{x0}\,\frac{\sin\theta}{h}
+    - \frac{p_x(L) - p_{x0}}{h}\,\frac{p_{x0} + p_x(L)}{R_0 + R_L}.
+  \label{eq:x_stable}
+\end{equation}
+\en{Here $(p_x(L) - p_{x0})/h = -p_{x0}(1 - \cos\theta)/h - a_0\sin\theta/h$ is also free of cancellation. The angle is
+computed as $\Delta\varphi = \mathrm{atan2}\bigl(p_x(L)R_0 - p_{x0}R_L,\; R_LR_0 + p_x(L)p_{x0}\bigr)$ with
+$p_x(L)R_0 - p_{x0}R_L = (p_x(L) - p_{x0})\,[\,R_0 + p_{x0}(p_{x0} + p_x(L))/(R_0 + R_L)\,]$. The notebook confirms that this form
+agrees with the plain formulas to rounding error and, at $h = 10^{-9}$\,m$^{-1}$, is accurate where the plain one
+loses about eight digits.}%
+\ja{ここで $(p_x(L) - p_{x0})/h = -p_{x0}(1 - \cos\theta)/h - a_0\sin\theta/h$ も桁落ちを含まない。角度は
+$\Delta\varphi = \mathrm{atan2}\bigl(p_x(L)R_0 - p_{x0}R_L,\; R_LR_0 + p_x(L)p_{x0}\bigr)$ で計算し，分子は
+$p_x(L)R_0 - p_{x0}R_L = (p_x(L) - p_{x0})\,[\,R_0 + p_{x0}(p_{x0} + p_x(L))/(R_0 + R_L)\,]$ と因数分解する。
+ノートブックで，この形が通常の式と丸め誤差の範囲で一致し，$h = 10^{-9}$\,m$^{-1}$ では通常の式が約 8 桁を失うのに対して
+精度が保たれることを確認している。}
+
+% Slides for this section.
+\slidetitle{\en{The exact map}\ja{厳密な写像}}
+\slidemath{a_0 = 1 + hx_0 - R_0, \qquad p_x(L) = p_{x0}\cos\theta - a_0\sin\theta}
+\slidemath{x(L) = \frac{a_0\cos\theta + p_{x0}\sin\theta + R_L - 1}{h}}
+\slidemath{\Delta\varphi = \arcsin\frac{p_x(L)}{q} - \arcsin\frac{p_{x0}}{q}}
+\slidepoint{\en{Small theta: use sinc and atan2 to avoid cancellation}\ja{小さい θ: sinc と atan2 で桁落ちを避ける}}
+
+\section{\en{Properties and checks}\ja{性質と確認}}
+\label{sec:checks}
+
+\begin{itemize}
+  \item \en{\textbf{Equilibrium orbit.} For $p_{y0} = 0$, $p_{x0} = 0$ and $x_0 = x_\mathrm{eq} = (P - 1)/h$ we have
+    $a_0 = 0$, so $p_x(L) = 0$ and $x(L) = x_\mathrm{eq}$. The orbit is a circle of radius $P\rho$.}%
+        \ja{\textbf{平衡軌道。} $p_{y0} = 0$，$p_{x0} = 0$，$x_0 = x_\mathrm{eq} = (P - 1)/h$ のとき $a_0 = 0$ なので
+    $p_x(L) = 0$，$x(L) = x_\mathrm{eq}$ である。軌道は半径 $P\rho$ の円である。}
+  \item \en{\textbf{Drift limit.} For $h \to 0$ the map reduces to $x(L) = x_0 + L\,p_{x0}/R_0$ and
+    $y(L) = y_0 + L\,p_{y0}/R_0$ with $R_0 = \sqrt{P^2 - p_{x0}^2 - p_{y0}^2}$ (the notebook checks the
+    limit numerically).}%
+        \ja{\textbf{ドリフトスペースの極限。} $h \to 0$ で写像は $x(L) = x_0 + L\,p_{x0}/R_0$，
+    $y(L) = y_0 + L\,p_{y0}/R_0$（$R_0 = \sqrt{P^2 - p_{x0}^2 - p_{y0}^2}$）に帰着する（ノートブックで数値的に確認）。}
+  \item \en{\textbf{Symplecticity.} The map is the flow of $H$, so it is exactly symplectic in
+    $(x, p_x, y, p_y, z, \delta)$. The notebook evaluates the $6 \times 6$ Jacobian with 40 digits and obtains
+    $\max|J^\mathsf{T}\Omega J - \Omega| \sim 10^{-41}$.}%
+        \ja{\textbf{シンプレクティック性。} 写像は $H$ の流れなので，$(x, p_x, y, p_y, z, \delta)$ で厳密にシンプレクティック
+    である。ノートブックで $6 \times 6$ のヤコビ行列を 40 桁で評価し，$\max|J^\mathsf{T}\Omega J - \Omega| \sim 10^{-41}$
+    を得た。}
+  \item \en{\textbf{Equations of motion.} The $L$-derivatives of the closed forms agree with the right-hand sides of
+    Eqs.~\eqref{eq:eom_x}--\eqref{eq:eom_z} at the map output (40 digits), and the map reduces to the identity at $L = 0$.}%
+        \ja{\textbf{運動方程式。} 閉じた形の $L$ による微分は，写像の出力で評価した式~\eqref{eq:eom_x}--\eqref{eq:eom_z}
+    の右辺と一致し（40 桁），$L = 0$ では恒等写像になる。}
+  \item \en{\textbf{Numerical integration.} The map agrees with a numerical integration of
+    Eqs.~\eqref{eq:eom_x}--\eqref{eq:eom_z} to $\lesssim 10^{-15}$ for amplitudes up to $x = 0.1$\,m,
+    $p_x = -0.15$, $\delta = 0.05$ and $\theta = 1.5$.}%
+        \ja{\textbf{数値積分。} 写像は式~\eqref{eq:eom_x}--\eqref{eq:eom_z} の数値積分と，$x = 0.1$\,m，$p_x = -0.15$，
+    $\delta = 0.05$，$\theta = 1.5$ までの振幅で $\lesssim 10^{-15}$ の範囲で一致する。}
+\end{itemize}
+
+\en{\textbf{Linearization at the origin.} At $\delta = 0$ the Jacobian at the origin is the dipole matrix of
+\cite{2026-002},}%
+\ja{\textbf{原点での線形化。} $\delta = 0$ では，原点でのヤコビ行列は \cite{2026-002} の偏向磁石の行列に一致する。}
+\begin{align}
+  x &= \cos\theta\,x_0 + \frac{\sin\theta}{h}\,p_{x0} + \frac{1 - \cos\theta}{h}\,\delta, \\
+  p_x &= -h\sin\theta\,x_0 + \cos\theta\,p_{x0} + \sin\theta\,\delta, \\
+  z &= z_0 - \sin\theta\,x_0 - \frac{1 - \cos\theta}{h}\,p_{x0} + \Bigl(\frac{\sin\theta}{h} - \beta_0^2L\Bigr)\delta, \\
+  y &= y_0 + L\,p_{y0}.
+\end{align}
+\en{The notebook checks this symbolically and with finite differences of the numerical integration.}%
+\ja{ノートブックで，これを記号計算と，数値積分の差分によって確認している。}
+
+\en{\textbf{Linearization at the origin for fixed $\delta$.} Differentiating the exact map at the origin for $\delta \ne 0$ gives}%
+\ja{\textbf{$\delta \ne 0$ で固定した場合の原点での線形化。} $\delta \ne 0$ で厳密な写像を原点で微分すると}
+\begin{equation}
+  \frac{\partial x(L)}{\partial x_0}\bigg|_0 = \cos\theta + \frac{(P - 1)\sin^2\theta}{\sqrt{P^2 - (P - 1)^2\sin^2\theta}}
+  = \cos\theta + \delta\sin^2\theta + O(\delta^2).
+  \label{eq:dxdx}
+\end{equation}
+\en{The corresponding element of the map of \cite{2026-012} is $\cos(\theta/\sqrt{P}) = \cos\theta +
+\tfrac{\delta}{2}\theta\sin\theta + O(\delta^2)$. They differ already at $O(\delta)$, so the bend map of \cite{2026-012}
+has an $O(\delta)$ error in its linear part in addition to the $O(\delta^2)$ constant error. At $\delta = 10^{-3}$ and $\theta = 1$ this is $2.9\times 10^{-4}$.}%
+\ja{\cite{2026-012} の写像で対応する要素は $\cos(\theta/\sqrt{P}) = \cos\theta +
+\tfrac{\delta}{2}\theta\sin\theta + O(\delta^2)$ である。両者は $O(\delta)$ から異なる。したがって \cite{2026-012} の
+偏向磁石の写像には，$O(\delta^2)$ の定数項の誤差に加えて，線形部分に $O(\delta)$ の誤差がある。
+$\delta = 10^{-3}$，$\theta = 1$ ではこれは $2.9\times 10^{-4}$ である。}
+
+% Slides for this section.
+\slidetitle{\en{Properties and checks}\ja{性質と確認}}
+\slidepoint{\en{Equilibrium orbit x = (P-1)/h is a fixed point}\ja{平衡軌道 x = (P-1)/h は不動点}}
+\slidepoint{\en{h -> 0: drift space; symplectic to 1e-41 (40 digits)}\ja{h → 0 でドリフトスペース。シンプレクティック性は 1e-41}}
+\slidepoint{\en{Agrees with numerical integration to 1e-15}\ja{数値積分と 1e-15 で一致}}
+\slidepoint{\en{delta = 0, origin: the dipole matrix of Memo 2026-002}\ja{δ = 0，原点: メモ 2026-002 の偏向行列}}
+
+\slidetitle{\en{Linear part at a fixed delta}\ja{δ を固定したときの線形部分}}
+\slidemath{\frac{\partial x(L)}{\partial x_0}\bigg|_0 = \cos\theta + \delta\sin^2\theta + O(\delta^2)}
+\slidemath{\text{Memo 2026-012:}\quad \cos\frac{\theta}{\sqrt{P}} = \cos\theta + \frac{\delta}{2}\,\theta\sin\theta + \dots}
+\slidepoint{\en{Memo 2026-012 has an O(delta) error in the linear part}\ja{メモ 2026-012 の線形部分に O(δ) の誤差がある}}
+
+\section{\en{Summary and open points}\ja{まとめと未解決の点}}
+\label{sec:summary}
+
+\begin{enumerate}
+  \item \en{Using $a = 1 + hx - R$, the horizontal motion in a sector dipole magnet is an exact rotation at the
+    frequency $h$. The exact map is closed-form, symplectic, and agrees with numerical integration to rounding error.}%
+        \ja{$a = 1 + hx - R$ を用いると，扇型偏向磁石中の水平方向の運動はちょうど周波数 $h$ の回転になる。
+    厳密な写像は閉じた形で，シンプレクティックであり，数値積分と丸め誤差の範囲で一致する。}
+  \item \en{The map has the same cost as the map of \cite{2026-012} (a few trigonometric and square-root evaluations).
+    It is not affine in $\mathbf{u}$, so it has no transfer matrix; the Jacobian is obtained by differentiating the map.}%
+        \ja{写像の計算量は \cite{2026-012} の写像と同程度（三角関数と平方根が数回）である。$\mathbf{u}$ についてアフィンでは
+    ないので転送行列はなく，ヤコビ行列は写像の微分で得る。}
+  \item \en{Open point: a combined-function magnet ($k \ne 0$) has no such closed form. The splitting of
+    \cite{2026-011} can use this exact map for the bend part.}%
+        \ja{未解決の点: 複合機能型磁石（$k \ne 0$）にはこのような閉じた形はない。\cite{2026-011} の分割では，偏向の部分に
+    この厳密な写像を使える。}
+  \item \en{Open point: the end faces are perpendicular to the reference orbit and the fringe field is ignored.
+    Edge angles and the fringe field are not included.}%
+        \ja{未解決の点: 端面は基準軌道に垂直で，漏れ磁場は無視している。端面の角度と漏れ磁場は含めていない。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidepoint{\en{Horizontal motion is a rotation of (a, p_x) at frequency h}\ja{水平運動は (a, p_x) の周波数 h の回転}}
+\slidepoint{\en{Closed-form, symplectic, matches the ODE to 1e-15}\ja{閉じた形でシンプレクティック。ODE と 1e-15 で一致}}
+\slidepoint{\en{Not affine: take the Jacobian of the map}\ja{アフィンではない。写像のヤコビ行列を使う}}
+
+\slidetitle{\en{Open points}\ja{未解決の点}}
+\slidepoint{\en{Combined function (k != 0): no closed form}\ja{複合機能型 (k ≠ 0): 閉じた形なし}}
+\slidepoint{\en{Use the exact bend in the splitting of Memo 2026-011}\ja{メモ 2026-011 の分割で厳密な偏向を使う}}
+\slidepoint{\en{Edge angles and fringe fields are not included}\ja{端面の角度と漏れ磁場は未対応}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}
