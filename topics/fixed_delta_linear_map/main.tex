@@ -1,0 +1,714 @@
+% topics/fixed_delta_linear_map/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-012}
+
+\title{\en{Equations of motion and transfer matrices linearized in the transverse variables at a fixed momentum deviation}%
+       \ja{運動量偏差を固定して横方向の変数について線形化した運動方程式と転送行列}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+% Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
+\slidetitle{\en{Equations of motion and transfer matrices linearized in the transverse variables at a fixed momentum deviation}%
+            \ja{運動量偏差を固定して横方向の変数について線形化した運動方程式と転送行列}}
+\slidepoint{\en{delta is constant, so expand only in x, p_x, y, p_y and keep delta exact}%
+            \ja{δ は定数なので x, p_x, y, p_y だけで展開し，δ は厳密に残す}}
+\slidenote{\en{Starts from Memos 2026-001 and 2026-002. Results are checked with sympy and against the exact equations of motion.}%
+           \ja{メモ 2026-001 と 2026-002 から出発する。結果は sympy と厳密な運動方程式の数値積分で確認している。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{The linearization of \cite[Sec.~12]{2026-001}, used in \cite{2026-002}, expands the Hamiltonian in all the
+deviations $(x, p_x, y, p_y, \delta)$ together. In a static magnetic field $\delta' = 0$, so $\delta$ is a constant of
+motion and can be treated as a parameter instead. This memo expands the Hamiltonian only in the transverse variables
+$(x, p_x, y, p_y)$ and keeps the dependence on $\delta$ exactly. The square root of the Hamiltonian is written as
+$P\sqrt{1 - (p_x^2 + p_y^2)/P^2}$ with $P^2 = 1 + 2\delta + \beta_0^2\delta^2$ and expanded in the transverse momenta.
+The equations of motion (EOM) and the transfer matrices of a drift space, a sector dipole magnet, a quadrupole magnet,
+a skew quadrupole magnet, a steering magnet, and an offset quadrupole magnet are derived in this way. The equations are no longer linear in $\delta$, so the result is a map that is linear
+in the transverse variables and depends on $\delta$ as a parameter. Every result is verified with sympy in the companion
+notebook \texttt{fixed\_delta\_linear\_map.py}, with the matrices of \cite{2026-002} at first order in $\delta$, and
+numerically against the exact (nonlinear) EOM.}%
+\ja{\cite{2026-002} で用いた \cite[第 12 節]{2026-001} の線形化では，ハミルトニアンをすべての偏差
+$(x, p_x, y, p_y, \delta)$ で同時に展開している。静磁場では $\delta' = 0$ であり，$\delta$ は運動の定数なので，
+これをパラメータとして扱うこともできる。本メモではハミルトニアンを横方向の変数 $(x, p_x, y, p_y)$ だけで展開し，
+$\delta$ への依存性は厳密に残す。ハミルトニアンの平方根を $P^2 = 1 + 2\delta + \beta_0^2\delta^2$ として
+$P\sqrt{1 - (p_x^2 + p_y^2)/P^2}$ と書き，横方向の運動量で展開する。このようにして，ドリフトスペース，扇型偏向磁石，四極磁石，スキュー四極磁石，ステアリング磁石，オフセットした四極磁石の
+運動方程式（EOM）と転送行列を導く。方程式は $\delta$ について線形ではなくなるので，得られるのは横方向の変数について線形で，
+$\delta$ をパラメータとして含む写像である。すべての結果は，付随するノートブック \texttt{fixed\_delta\_linear\_map.py} で
+sympy により検証し，\cite{2026-002} の行列との 1 次での一致と，厳密な（非線形の）運動方程式に対する数値的な確認も行っている。}
+
+\en{Conventions. The phase-space vector is $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$ with the conventions
+of \cite{2026-001}: $z = s - \beta_0 c\,t$ and $\delta = (E - E_0)/(\beta_0 cP_0)$. The curvature is $h = 1/\rho$ and
+the normalized quadrupole gradient $k$ is positive for focusing in $x$. The following assumptions hold throughout.}%
+\ja{記号の規約。位相空間ベクトルは $\mathbf{u} = (x, p_x, y, p_y, z, \delta)^\mathsf{T}$ であり，\cite{2026-001} の規約に従う。
+すなわち $z = s - \beta_0 c\,t$，$\delta = (E - E_0)/(\beta_0 cP_0)$ である。曲率は $h = 1/\rho$ で，
+規格化された四極磁場の勾配 $k$ は $x$ 方向に集束するとき正である。以下の仮定を全体で用いる。}
+\begin{itemize}
+  \item \en{Static magnetic field only (no RF), so $\delta' = 0$.}%
+        \ja{静磁場のみ（RF なし）であり，$\delta' = 0$ である。}
+  \item \en{Each element has constant $h$ and $k$ along its length, and the fringe field is ignored (hard-edge model).
+    The sector dipole magnet has end faces perpendicular to the reference orbit.}%
+        \ja{各要素の中で $h$ と $k$ は一定とし，端部の漏れ磁場は無視する（ハードエッジモデル）。
+    扇型偏向磁石の端面は基準軌道に垂直である。}
+  \item \en{There is no sextupole or octupole component. The skew quadrupole component $\grave{k}$ is part of the
+    Hamiltonian of Sec.~\ref{sec:hamiltonian}. Closed forms are given for $\grave{k} = 0$ (Secs.~\ref{sec:solution}
+    to \ref{sec:quad}) and for the skew quadrupole magnet with $h = k = 0$ (Sec.~\ref{sec:skew}). The steering kick and
+    the offset of a quadrupole magnet appear only in Secs.~\ref{sec:steering} and \ref{sec:offset}.}%
+        \ja{六極成分，八極成分はない。スキュー四極成分 $\grave{k}$ は第~\ref{sec:hamiltonian} 節のハミルトニアンに含める。
+    閉じた形は，$\grave{k} = 0$ の場合（第~\ref{sec:solution} 節から第~\ref{sec:quad} 節）と，$h = k = 0$ のスキュー四極磁石
+    （第~\ref{sec:skew} 節）について与える。ステアリングのキックと四極磁石のオフセットは，第~\ref{sec:steering} 節と
+    第~\ref{sec:offset} 節だけに現れる。}
+  \item \en{Terms of second order in the transverse variables are dropped, including the quadratic path-length terms of
+    $z'$ (Sec.~\ref{sec:accuracy}). Nothing is dropped in $\delta$.}%
+        \ja{横方向の変数について 2 次の項は無視する。これには $z'$ の経路長の 2 次の項も含まれる
+    （第~\ref{sec:accuracy} 節）。$\delta$ については何も無視しない。}
+\end{itemize}
+
+% Slides for this section.
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidepoint{\en{In a static field delta is constant: treat it as a parameter}%
+            \ja{静磁場では δ は定数: パラメータとして扱う}}
+\slidepoint{\en{Expand only in x, p_x, y, p_y; keep delta exact}%
+            \ja{x, p_x, y, p_y だけで展開し，δ は厳密に残す}}
+\slidepoint{\en{Elements: drift, bend, quadrupole, skew quadrupole, steering, offset quadrupole}%
+            \ja{対象: ドリフト，偏向，四極，スキュー四極，ステアリング，オフセット四極}}
+\slidepoint{\en{Conventions of Memo 2026-001; no RF, hard edge}%
+            \ja{メモ 2026-001 の規約。RF なし，ハードエッジ}}
+
+\section{\en{Hamiltonian at a fixed momentum deviation}\ja{運動量偏差を固定したハミルトニアン}}
+\label{sec:hamiltonian}
+
+\en{With the skew quadrupole term, and without sextupole and octupole terms, the exact Hamiltonian of
+\cite[Sec.~10]{2026-001} is}%
+\ja{スキュー四極項を含め，六極項と八極項を含めないとき，\cite[第 10 節]{2026-001} の厳密なハミルトニアンは}
+\begin{equation}
+  \begin{aligned}
+    H &= -(1+hx)\sqrt{P^2 - p_x^2 - p_y^2} + \delta \\
+      &\quad + h\big(x + \tfrac{1}{2} h x^2\big) + \tfrac{1}{2} k\,(x^2 - y^2) + \grave{k}\,xy,
+  \end{aligned}
+  \qquad P^2 = 1 + 2\delta + \beta_0^2\delta^2 .
+  \label{eq:H_exact}
+\end{equation}
+\en{Here $P = p/P_0$ is the ratio of the momentum to the reference momentum. It is a constant of motion because
+$\delta$ is. Its expansion in $\delta$ is $P = 1 + \delta - \delta^2/(2\gamma_0^2) + \mathcal{O}(\delta^3)$, and
+$P = 1 + \delta$ exactly for $\beta_0 \to 1$. Its derivative satisfies}%
+\ja{ここで $P = p/P_0$ は運動量と基準運動量の比である。$\delta$ が運動の定数なので $P$ も運動の定数である。
+$\delta$ での展開は $P = 1 + \delta - \delta^2/(2\gamma_0^2) + \mathcal{O}(\delta^3)$ であり，
+$\beta_0 \to 1$ では厳密に $P = 1 + \delta$ である。その微分は}
+\begin{equation}
+  P_\delta \equiv \frac{dP}{d\delta} = \frac{1 + \beta_0^2\delta}{P}, \qquad P\,P_\delta = 1 + \beta_0^2\delta .
+  \label{eq:P_delta}
+\end{equation}
+\en{Write the square root as $P\sqrt{1 - (p_x^2 + p_y^2)/P^2}$ and expand it in the transverse momenta,
+$P - (p_x^2 + p_y^2)/(2P) - \cdots$. Scale $(x, p_x, y, p_y) \to \epsilon\,(x, p_x, y, p_y)$ and keep $\delta$ and
+$P$ unscaled. Then $H = H^{(0)} + H^{(1)} + H^{(2)} + \cdots$ with}%
+\ja{平方根を $P\sqrt{1 - (p_x^2 + p_y^2)/P^2}$ と書き，横方向の運動量で $P - (p_x^2 + p_y^2)/(2P) - \cdots$ と展開する。
+$(x, p_x, y, p_y) \to \epsilon\,(x, p_x, y, p_y)$ とスケールし，$\delta$ と $P$ はスケールしない。
+このとき $H = H^{(0)} + H^{(1)} + H^{(2)} + \cdots$ であり，}
+\begin{equation}
+  \begin{aligned}
+    H^{(0)} &= -P + \delta, \qquad H^{(1)} = h\,(1 - P)\,x, \\
+    H^{(2)} &= \frac{p_x^2 + p_y^2}{2P} + \frac{(h^2 + k)\,x^2}{2} - \frac{k\,y^2}{2} + \grave{k}\,xy .
+  \end{aligned}
+  \label{eq:H_orders}
+\end{equation}
+\en{The truncated Hamiltonian is $H_T = H^{(0)} + H^{(1)} + H^{(2)}$. In contrast to the joint expansion of
+\cite[Sec.~12]{2026-001}, the linear term $H^{(1)}$ does not vanish for $\delta \neq 0$: the origin of the transverse
+variables is not an equilibrium point of an off-momentum particle in a bend. The term $H^{(1)}$ is
+$-h\delta\,x$ at first order in $\delta$, which is the cross term of $H_2$ in \cite{2026-002}. The skew term $\grave{k}\,xy$
+is quadratic in the transverse variables and does not depend on $P$, so it enters $H^{(2)}$ unchanged.}%
+\ja{打ち切ったハミルトニアンは $H_T = H^{(0)} + H^{(1)} + H^{(2)}$ である。\cite[第 12 節]{2026-001} の同時展開と異なり，
+$\delta \neq 0$ では 1 次の項 $H^{(1)}$ は消えない。偏向磁石の中で運動量の異なる粒子にとって，横方向の変数の原点は平衡点ではない。
+$H^{(1)}$ は $\delta$ の 1 次では $-h\delta\,x$ であり，これは \cite{2026-002} の $H_2$ の交差項に当たる。
+スキュー項 $\grave{k}\,xy$ は横方向の変数について 2 次で $P$ に依らないので，そのまま $H^{(2)}$ に入る。}
+
+% Slides for this section.
+\slidetitle{\en{Hamiltonian at a fixed delta}\ja{δ を固定したハミルトニアン}}
+\slidemath{P^2 = 1 + 2\delta + \beta_0^2\delta^2, \qquad P_\delta = \frac{dP}{d\delta} = \frac{1 + \beta_0^2\delta}{P}}
+\slidemath{H^{(0)} = -P + \delta, \qquad H^{(1)} = h\,(1 - P)\,x}
+\slidemath{H^{(2)} = \frac{p_x^2 + p_y^2}{2P} + \frac{(h^2 + k)\,x^2}{2} - \frac{k\,y^2}{2} + \grave{k}\,xy}
+\slidepoint{\en{H^(1) does not vanish for delta != 0}\ja{δ ≠ 0 では H^(1) は消えない}}
+
+\section{\en{Equations of motion}\ja{運動方程式}}
+\label{sec:eom}
+
+\en{Hamilton's equations of $H_T$ with $s$ as the independent variable are}%
+\ja{$s$ を独立変数とする $H_T$ の正準方程式は}
+\begin{equation}
+  \begin{aligned}
+    x' &= \frac{p_x}{P}, & \qquad p_x' &= -(h^2 + k)\,x - \grave{k}\,y + h\,(P - 1), \\
+    y' &= \frac{p_y}{P}, & \qquad p_y' &= k\,y - \grave{k}\,x, \qquad \delta' = 0 ,
+  \end{aligned}
+  \label{eq:eom_T}
+\end{equation}
+\en{and for the longitudinal variable}\ja{であり，縦方向の変数については}
+\begin{equation}
+  z' = \frac{\partial H_T}{\partial\delta}
+     = 1 - P_\delta\,(1 + hx) - \frac{P_\delta}{2P^2}\,(p_x^2 + p_y^2) .
+  \label{eq:z_full}
+\end{equation}
+\en{The last term of \eqref{eq:z_full} is of second order in the transverse variables. It is the path-length change due
+to the slope and is dropped here (Sec.~\ref{sec:accuracy}). The linear equation is}%
+\ja{\eqref{eq:z_full} の最後の項は横方向の変数について 2 次であり，スロープによる経路長の変化に当たる。本メモでは無視する
+（第~\ref{sec:accuracy} 節）。線形の方程式は}
+\begin{equation}
+  z' = (1 - P_\delta) - h\,P_\delta\,x .
+  \label{eq:z_linear}
+\end{equation}
+\en{Equations \eqref{eq:eom_T} and \eqref{eq:z_linear} are the first-order Taylor expansion in
+$(x, p_x, y, p_y)$ of the exact EOM of \cite[Sec.~10]{2026-001} at fixed $\delta$. With $p_x = P x'$ and
+$p_y = P y'$ they are equivalent to}%
+\ja{\eqref{eq:eom_T} と \eqref{eq:z_linear} は，\cite[第 10 節]{2026-001} の厳密な運動方程式を $\delta$ を固定して
+$(x, p_x, y, p_y)$ で 1 次までテイラー展開したものである。$p_x = P x'$，$p_y = P y'$ を用いると，これらは}
+\begin{equation}
+  x'' + \frac{(h^2 + k)\,x + \grave{k}\,y}{P} = \frac{h\,(P - 1)}{P}, \qquad y'' - \frac{k\,y - \grave{k}\,x}{P} = 0 ,
+  \label{eq:hill_P}
+\end{equation}
+\en{to be compared with $x'' + (h^2 + k)\,x + \grave{k}\,y = h\delta$ and $y'' - ky + \grave{k}\,x = 0$ of \cite[Sec.~12]{2026-001}. The exact dependence on
+$\delta$ enters in three ways: the angle is $x' = p_x/P$, the focusing strengths are divided by $P$, and the
+dispersive term $h\delta$ becomes $h(P-1)/P$. At first order in $\delta$, $P - 1 = \delta$ and $1 - P_\delta = \delta/\gamma_0^2$,
+and the Jacobian of the right-hand sides at the origin, including the $\delta$ column, is the matrix $\mathbf{A}$ of
+\cite[Sec.~12]{2026-001}.}%
+\ja{と同等である。これを \cite[第 12 節]{2026-001} の $x'' + (h^2 + k)\,x + \grave{k}\,y = h\delta$，$y'' - ky + \grave{k}\,x = 0$ と比べるとよい。
+$\delta$ への厳密な依存は 3 か所に現れる。角度が $x' = p_x/P$ になること，集束の強さが $P$ で割られること，
+分散の項 $h\delta$ が $h(P-1)/P$ になることである。$\delta$ の 1 次では $P - 1 = \delta$，$1 - P_\delta = \delta/\gamma_0^2$ であり，
+右辺の原点でのヤコビアンは（$\delta$ の列も含めて）\cite[第 12 節]{2026-001} の行列 $\mathbf{A}$ に一致する。}
+
+% Slides for this section.
+\slidetitle{\en{Equations of motion}\ja{運動方程式}}
+\slidemath{x' = \frac{p_x}{P}, \qquad p_x' = -(h^2 + k)\,x - \grave{k}\,y + h\,(P - 1)}
+\slidemath{y' = \frac{p_y}{P}, \qquad p_y' = k\,y - \grave{k}\,x}
+\slidemath{z' = (1 - P_\delta) - h\,P_\delta\,x}
+\slidepoint{\en{At first order in delta: the matrix A of Memo 2026-001}\ja{δ の 1 次では メモ 2026-001 の行列 A に一致}}
+\slidenote{\en{Equivalent second-order form: x'' + (h^2+k)/P x = h(P-1)/P and y'' - k/P y = 0. The quadratic path-length term of z' is dropped.}%
+           \ja{同等な 2 階の形は x'' + (h^2+k)/P x = h(P-1)/P，y'' - k/P y = 0 である。z' の経路長の 2 次の項は無視している。}}
+
+\section{\en{Solution for an element with constant $h$ and $k$}\ja{$h$ と $k$ が一定の要素の解}}
+\label{sec:solution}
+
+\en{Let $\grave{k} = 0$, so that the planes decouple, let $\Omega^2 = h^2 + k > 0$, and define}%
+\ja{$\grave{k} = 0$ として両方の面を分離させ，$\Omega^2 = h^2 + k > 0$ とし，}
+\begin{equation}
+  \omega = \sqrt{\frac{\Omega^2}{P}}, \qquad x_c = \frac{h\,(P - 1)}{\Omega^2} .
+  \label{eq:omega_xc}
+\end{equation}
+\en{Then \eqref{eq:hill_P} reads $x'' + \omega^2 (x - x_c) = 0$, and the solution with the entrance values $(x_0, p_{x0})$ is}%
+\ja{と定義する。このとき \eqref{eq:hill_P} は $x'' + \omega^2 (x - x_c) = 0$ となり，入口の値 $(x_0, p_{x0})$ に対する解は}
+\begin{equation}
+  \begin{aligned}
+    x(L) &= x_c + \cos(\omega L)\,(x_0 - x_c) + \frac{\sin(\omega L)}{P\omega}\,p_{x0}, \\
+    p_x(L) &= -P\omega\,\sin(\omega L)\,(x_0 - x_c) + \cos(\omega L)\,p_{x0} .
+  \end{aligned}
+  \label{eq:x_solution}
+\end{equation}
+\en{Integrating \eqref{eq:z_linear} along the element gives}%
+\ja{である。\eqref{eq:z_linear} を要素に沿って積分すると}
+\begin{equation}
+  z(L) = z_0 + \big(1 - P_\delta - hP_\delta x_c\big) L
+         - hP_\delta\Big[(x_0 - x_c)\,\frac{\sin\omega L}{\omega} + p_{x0}\,\frac{1 - \cos\omega L}{P\omega^2}\Big] .
+  \label{eq:z_solution}
+\end{equation}
+\en{For $\Omega^2 < 0$ the trigonometric functions become hyperbolic ones. The vertical plane has
+$y'' = (k/P)\,y$, and its solution is \eqref{eq:x_solution} with $h = 0$ and $\Omega^2 \to -k$.}%
+\ja{$\Omega^2 < 0$ では三角関数が双曲線関数になる。鉛直面は $y'' = (k/P)\,y$ であり，その解は
+\eqref{eq:x_solution} で $h = 0$，$\Omega^2 \to -k$ としたものである。}
+
+\en{\textbf{Affine map.} Because $\delta$ is constant, the solution is an affine map of the transverse entrance vector
+$\mathbf{u}_T = (x, p_x, y, p_y)^\mathsf{T}$,}%
+\ja{\textbf{アフィン写像。} $\delta$ は定数なので，解は横方向の入口のベクトル $\mathbf{u}_T = (x, p_x, y, p_y)^\mathsf{T}$ の
+アフィン写像であり，}
+\begin{equation}
+  \mathbf{u}_T(L) = \mathbf{M}_T(\delta)\,\mathbf{u}_T(0) + \mathbf{d}(\delta), \qquad
+  z(L) = z_0 + \mathbf{r}(\delta)^\mathsf{T}\mathbf{u}_T(0) + \zeta(\delta) ,
+  \label{eq:affine}
+\end{equation}
+\en{or, as one matrix acting on $(x, p_x, y, p_y, z, 1)^\mathsf{T}$ at a given $\delta$,}%
+\ja{あるいは，与えられた $\delta$ で $(x, p_x, y, p_y, z, 1)^\mathsf{T}$ に作用する一つの行列として}
+\begin{equation}
+  \mathbf{M}(\delta) = \begin{pmatrix}
+    \mathbf{M}_T & \mathbf{0} & \mathbf{d} \\
+    \mathbf{r}^\mathsf{T} & 1 & \zeta \\
+    \mathbf{0}^\mathsf{T} & 0 & 1
+  \end{pmatrix}.
+  \label{eq:M_affine}
+\end{equation}
+\en{For the horizontal plane, \eqref{eq:x_solution} and \eqref{eq:z_solution} give}%
+\ja{水平面については，\eqref{eq:x_solution} と \eqref{eq:z_solution} から}
+\begin{equation}
+  \begin{aligned}
+    \mathbf{M}_{T,x} &= \begin{pmatrix}
+      \cos\omega L & \dfrac{\sin\omega L}{P\omega} \\[1ex]
+      -P\omega\sin\omega L & \cos\omega L
+    \end{pmatrix}, \qquad
+    \mathbf{d}_x = x_c \begin{pmatrix} 1 - \cos\omega L \\ P\omega\sin\omega L \end{pmatrix}, \\[1ex]
+    \mathbf{r}_x &= -hP_\delta \begin{pmatrix} \dfrac{\sin\omega L}{\omega} \\[1ex]
+      \dfrac{1 - \cos\omega L}{P\omega^2} \end{pmatrix}, \\[1ex]
+    \zeta &= \big(1 - P_\delta - hP_\delta x_c\big) L + hP_\delta x_c\,\frac{\sin\omega L}{\omega} .
+  \end{aligned}
+  \label{eq:blocks}
+\end{equation}
+\en{Three properties follow. (i) The determinant of each $2\times 2$ block of $\mathbf{M}_T$ is
+$\cos^2\omega L + \sin^2\omega L = 1$, so $\mathbf{M}_T$ is symplectic for every $\delta$. (ii) $\mathbf{M}_{T,x}$
+is the standard matrix of $x'' + \omega^2 x = 0$ in the variables $(x, x')$, with the strength divided by $P$, converted
+to $(x, p_x)$ by $x' = p_x/P$. (iii) Elements with the same $\delta$ are chained by the product in the reverse order, as in
+\cite{2026-002}, because $\delta' = 0$.}%
+\ja{次の 3 点が成り立つ。(i) $\mathbf{M}_T$ の各 $2\times 2$ ブロックの行列式は
+$\cos^2\omega L + \sin^2\omega L = 1$ であり，$\mathbf{M}_T$ は任意の $\delta$ でシンプレクティックである。
+(ii) $\mathbf{M}_{T,x}$ は，$x'' + \omega^2 x = 0$ の $(x, x')$ に対する標準的な行列で，強さを $P$ で割ったものを
+$x' = p_x/P$ により $(x, p_x)$ に変換したものである。(iii) $\delta' = 0$ なので，同じ $\delta$ の要素は
+\cite{2026-002} と同様に逆順の積でつなげられる。}
+
+% Slides for this section.
+\slidetitle{\en{Solution for constant h and k}\ja{h と k が一定の場合の解}}
+\slidemath{\omega = \sqrt{\frac{h^2 + k}{P}}, \qquad x_c = \frac{h\,(P - 1)}{h^2 + k}}
+\slidemath{x(L) = x_c + \cos(\omega L)\,(x_0 - x_c) + \frac{\sin(\omega L)}{P\omega}\,p_{x0}}
+\slidemath{p_x(L) = -P\omega\,\sin(\omega L)\,(x_0 - x_c) + \cos(\omega L)\,p_{x0}}
+\slidepoint{\en{Strengths divided by P; x_c is the shift due to the bend}\ja{強さを P で割る。x_c は偏向によるずれ}}
+
+\slidetitle{\en{Affine map at a fixed delta}\ja{δ を固定したアフィン写像}}
+\slidemath{\mathbf{u}_T(L) = \mathbf{M}_T(\delta)\,\mathbf{u}_T(0) + \mathbf{d}(\delta)}
+\slidemath{z(L) = z_0 + \mathbf{r}(\delta)^\mathsf{T}\mathbf{u}_T(0) + \zeta(\delta)}
+\slidepoint{\en{M_T is symplectic for every delta (determinant 1)}\ja{M_T は任意の δ でシンプレクティック}}
+\slidepoint{\en{Elements with the same delta chain in the reverse order}\ja{同じ δ の要素は逆順の積でつなぐ}}
+
+\section{\en{Drift space}\ja{ドリフトスペース}}
+\label{sec:drift}
+
+\en{For $h = k = 0$ the EOM \eqref{eq:eom_T} and \eqref{eq:z_linear} have constant right-hand sides, and}%
+\ja{$h = k = 0$ では \eqref{eq:eom_T} と \eqref{eq:z_linear} の右辺は定数であり，}
+\begin{equation}
+  \begin{aligned}
+    x(L) &= x_0 + \frac{L}{P}\,p_{x0}, & \quad p_x(L) &= p_{x0}, \\
+    y(L) &= y_0 + \frac{L}{P}\,p_{y0}, & \quad p_y(L) &= p_{y0}, \\
+    z(L) &= z_0 + L\,(1 - P_\delta) . &&
+  \end{aligned}
+  \label{eq:drift_P}
+\end{equation}
+\en{The first two lines differ from the exact drift map of \cite[Sec.~11]{2026-001}, $x(L) = x_0 + L\,p_{x0}/R_0$ with
+$R_0 = \sqrt{P^2 - p_{x0}^2 - p_{y0}^2}$, only in $R_0 \to P$, which is a second-order change in the transverse momenta. The
+slip is $1 - P_\delta = 1 - (1 + \beta_0^2\delta)/P$. It reduces to $\delta/\gamma_0^2$ at first order in $\delta$ and
+vanishes for $\beta_0 \to 1$.}%
+\ja{最初の 2 行は，\cite[第 11 節]{2026-001} の厳密なドリフトスペースの写像 $x(L) = x_0 + L\,p_{x0}/R_0$
+（$R_0 = \sqrt{P^2 - p_{x0}^2 - p_{y0}^2}$）と $R_0 \to P$ だけが異なり，これは横方向の運動量について 2 次の違いである。
+スリップは $1 - P_\delta = 1 - (1 + \beta_0^2\delta)/P$ であり，$\delta$ の 1 次では $\delta/\gamma_0^2$ になり，
+$\beta_0 \to 1$ で消える。}
+
+% Slides for this section.
+\slidetitle{\en{Drift space}\ja{ドリフトスペース}}
+\slidemath{x(L) = x_0 + \frac{L}{P}\,p_{x0}, \qquad y(L) = y_0 + \frac{L}{P}\,p_{y0}}
+\slidemath{z(L) = z_0 + L\,(1 - P_\delta), \qquad 1 - P_\delta = 1 - \frac{1 + \beta_0^2\delta}{P}}
+\slidepoint{\en{Differs from the exact drift only in R_0 -> P (second order)}\ja{厳密な式との差は R_0 → P だけ（2 次）}}
+
+\section{\en{Sector dipole magnet}\ja{扇型偏向磁石}}
+\label{sec:bend}
+
+\en{For $k = 0$, $\Omega^2 = h^2$ and \eqref{eq:omega_xc} gives $\omega = h/\sqrt{P}$, $x_c = (P - 1)/h$,
+$P\omega = h\sqrt{P}$, and $P\omega^2 = h^2$. With the phase $\varphi = \omega L = hL/\sqrt{P} = \theta/\sqrt{P}$ and the
+bend angle $\theta = hL$, the solution is}%
+\ja{$k = 0$ では $\Omega^2 = h^2$ であり，\eqref{eq:omega_xc} から $\omega = h/\sqrt{P}$，$x_c = (P - 1)/h$，
+$P\omega = h\sqrt{P}$，$P\omega^2 = h^2$ である。位相を $\varphi = \omega L = hL/\sqrt{P} = \theta/\sqrt{P}$，偏向角を
+$\theta = hL$ とすると，解は}
+\begin{equation}
+  \begin{aligned}
+    x(L) &= \cos\varphi\,x_0 + \frac{\sin\varphi}{h\sqrt{P}}\,p_{x0} + \frac{(P-1)(1 - \cos\varphi)}{h}, \\
+    p_x(L) &= -h\sqrt{P}\,\sin\varphi\,x_0 + \cos\varphi\,p_{x0} + \sqrt{P}\,(P-1)\sin\varphi, \\
+    z(L) &= z_0 - P_\delta\sqrt{P}\,\sin\varphi\,x_0 - \frac{P_\delta\,(1 - \cos\varphi)}{h}\,p_{x0} \\
+         &\quad - \beta_0^2\delta\,L + \frac{P_\delta\sqrt{P}\,(P-1)\sin\varphi}{h} ,
+  \end{aligned}
+  \label{eq:bend_P}
+\end{equation}
+\en{where $1 - P_\delta - hP_\delta x_c = 1 - P P_\delta = -\beta_0^2\delta$ was used. The vertical plane is the drift
+\eqref{eq:drift_P}. In the matrix form \eqref{eq:M_affine}, the horizontal part acts on $(x, p_x, z, 1)^\mathsf{T}$ as}%
+\ja{ここで $1 - P_\delta - hP_\delta x_c = 1 - P P_\delta = -\beta_0^2\delta$ を用いた。鉛直面は
+\eqref{eq:drift_P} のドリフトスペースである。行列の形 \eqref{eq:M_affine} では，水平方向の部分は
+$(x, p_x, z, 1)^\mathsf{T}$ に次のように作用する。}
+\begin{equation}
+  \setlength{\arraycolsep}{3pt}
+  \begin{pmatrix}
+    \cos\varphi & \dfrac{\sin\varphi}{h\sqrt{P}} & 0 & \dfrac{(P-1)(1 - \cos\varphi)}{h} \\[1.5ex]
+    -h\sqrt{P}\sin\varphi & \cos\varphi & 0 & \sqrt{P}\,(P-1)\sin\varphi \\[1ex]
+    -P_\delta\sqrt{P}\sin\varphi & -\dfrac{P_\delta(1 - \cos\varphi)}{h} & 1 &
+      -\beta_0^2\delta\,L + \dfrac{P_\delta\sqrt{P}\,(P-1)\sin\varphi}{h} \\[1.5ex]
+    0 & 0 & 0 & 1
+  \end{pmatrix}.
+  \label{eq:M_bend_P}
+\end{equation}
+\en{At first order in $\delta$ the Jacobian of this map at the origin is the matrix $\mathbf{M}_\mathrm{bend}$ of
+\cite[Sec.~5]{2026-002}, with $\varphi \to \theta$, $R_{16} = \rho(1 - \cos\theta)$, $R_{26} = \sin\theta$, and
+$R_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$. The new feature is that the bending frequency is $h/\sqrt{P}$
+instead of $h$, and that the dispersive terms $P - 1$ and $P_\delta$ are exact in $\delta$.}%
+\ja{$\delta$ の 1 次では，この写像の原点でのヤコビアンは \cite[第 5 節]{2026-002} の行列 $\mathbf{M}_\mathrm{bend}$ に一致し，
+$\varphi \to \theta$，$R_{16} = \rho(1 - \cos\theta)$，$R_{26} = \sin\theta$，
+$R_{56} = L/\gamma_0^2 - \rho(\theta - \sin\theta)$ となる。新しい点は，偏向の振動数が $h$ ではなく $h/\sqrt{P}$ になることと，
+分散の項 $P - 1$，$P_\delta$ が $\delta$ について厳密であることである。}
+
+% Slides for this section.
+\slidetitle{\en{Sector dipole magnet: horizontal plane}\ja{扇型偏向磁石: 水平面}}
+\slidemath{\varphi = \frac{hL}{\sqrt{P}}, \qquad x_c = \frac{P - 1}{h}}
+\slidemath{x(L) = \cos\varphi\,x_0 + \frac{\sin\varphi}{h\sqrt{P}}\,p_{x0} + \frac{(P-1)(1 - \cos\varphi)}{h}}
+\slidemath{p_x(L) = -h\sqrt{P}\,\sin\varphi\,x_0 + \cos\varphi\,p_{x0} + \sqrt{P}\,(P-1)\sin\varphi}
+\slidepoint{\en{The bending frequency is h / sqrt(P), not h}\ja{偏向の振動数は h ではなく h / √P}}
+
+\slidetitle{\en{Sector dipole magnet: path length}\ja{扇型偏向磁石: 経路長}}
+\slidemath{z(L) = z_0 - P_\delta\sqrt{P}\,\sin\varphi\,x_0 - \frac{P_\delta(1 - \cos\varphi)}{h}\,p_{x0}}
+\slidemath{\qquad - \beta_0^2\delta\,L + \frac{P_\delta\sqrt{P}\,(P-1)\sin\varphi}{h}}
+\slidepoint{\en{The vertical plane is the drift of the previous section}\ja{鉛直面は前節のドリフトスペース}}
+\slidepoint{\en{First order in delta: the matrix of Memo 2026-002}\ja{δ の 1 次では メモ 2026-002 の行列}}
+
+\section{\en{Quadrupole magnet}\ja{四極磁石}}
+\label{sec:quad}
+
+\en{For $h = 0$ and $k = g^2 > 0$ there is no dispersive term, $x_c = 0$, and the planes decouple. With
+$\omega = g/\sqrt{P}$ and $P\omega = g\sqrt{P}$,}%
+\ja{$h = 0$，$k = g^2 > 0$ では分散の項はなく $x_c = 0$ であり，両方の面は分離する。$\omega = g/\sqrt{P}$，
+$P\omega = g\sqrt{P}$ として，}
+\begin{equation}
+  \begin{aligned}
+    \begin{pmatrix} x \\ p_x \end{pmatrix}(L) &= \begin{pmatrix}
+      \cos\omega L & \dfrac{\sin\omega L}{g\sqrt{P}} \\[1ex]
+      -g\sqrt{P}\sin\omega L & \cos\omega L
+    \end{pmatrix}\begin{pmatrix} x_0 \\ p_{x0} \end{pmatrix}, \\[1ex]
+    \begin{pmatrix} y \\ p_y \end{pmatrix}(L) &= \begin{pmatrix}
+      \cosh\omega L & \dfrac{\sinh\omega L}{g\sqrt{P}} \\[1ex]
+      g\sqrt{P}\sinh\omega L & \cosh\omega L
+    \end{pmatrix}\begin{pmatrix} y_0 \\ p_{y0} \end{pmatrix}, \qquad
+    z(L) = z_0 + L\,(1 - P_\delta) .
+  \end{aligned}
+  \label{eq:quad_P}
+\end{equation}
+\en{For $k = -g^2 < 0$ the two planes are exchanged. Compared with \cite[Sec.~6]{2026-002}, the strength is $k/P$
+and the momentum is $p = Px'$, which is exact in $\delta$.}%
+\ja{$k = -g^2 < 0$ では二つの面が入れ替わる。\cite[第 6 節]{2026-002} と比べると，強さが $k/P$ になり，運動量は
+$p = Px'$ である。これは $\delta$ について厳密である。}
+
+\en{In the thin-lens limit ($L \to 0$ with $q = kL$ fixed), $P\omega\sin\omega L \to P\omega^2 L = q$, so the kick of
+the canonical momentum, $\Delta p_x = -q\,x$, does not depend on $\delta$. The momentum dependence appears only in the
+angle $x' = p_x/P$ through the following drift.}%
+\ja{薄肉レンズ近似（$q = kL$ を一定にして $L \to 0$）では $P\omega\sin\omega L \to P\omega^2 L = q$ となり，
+正準運動量のキック $\Delta p_x = -q\,x$ は $\delta$ に依らない。運動量依存性は，続くドリフトスペースの中で
+角度 $x' = p_x/P$ を通してだけ現れる。}
+
+% Slides for this section.
+\slidetitle{\en{Quadrupole magnet}\ja{四極磁石}}
+\slidepoint{\en{h = 0, k = g^2 > 0: no dispersive term; strength divided by P}\ja{h = 0，k = g^2 > 0: 分散の項なし，強さは P で割る}}
+\slidemath{\begin{pmatrix} x \\ p_x \end{pmatrix}(L) = \begin{pmatrix} \cos\omega L & \dfrac{\sin\omega L}{g\sqrt{P}} \\ -g\sqrt{P}\sin\omega L & \cos\omega L \end{pmatrix}\begin{pmatrix} x_0 \\ p_{x0} \end{pmatrix}}
+\slidemath{\omega = \frac{g}{\sqrt{P}}, \qquad z(L) = z_0 + L\,(1 - P_\delta)}
+\slidepoint{\en{Thin lens: the kick of p_x does not depend on delta}\ja{薄肉レンズ: p_x のキックは δ に依らない}}
+
+\section{\en{Skew quadrupole magnet}\ja{スキュー四極磁石}}
+\label{sec:skew}
+
+\en{A skew quadrupole magnet has $h = k = 0$ and $\grave{k} \neq 0$. The term $\grave{k}\,xy$ of
+\cite[Sec.~7]{2026-001} is already contained in $H^{(2)}$ of \eqref{eq:H_orders} and in the EOM \eqref{eq:eom_T}, and
+with $h = k = 0$ the EOM are}%
+\ja{スキュー四極磁石では $h = k = 0$，$\grave{k} \neq 0$ である。\cite[第 7 節]{2026-001} の項 $\grave{k}\,xy$ は
+\eqref{eq:H_orders} の $H^{(2)}$ と運動方程式 \eqref{eq:eom_T} にすでに含まれており，$h = k = 0$ のとき運動方程式は}
+\begin{equation}
+  x' = \frac{p_x}{P}, \quad p_x' = -\grave{k}\,y, \quad y' = \frac{p_y}{P}, \quad p_y' = -\grave{k}\,x, \quad
+  z' = 1 - P_\delta .
+  \label{eq:eom_skew}
+\end{equation}
+\en{The sum and the difference of the coordinates decouple,
+$(x \pm y)'' = \mp(\grave{k}/P)\,(x \pm y)$. For $\grave{k} = g^2 > 0$ and $\omega = g/\sqrt{P}$ the sum follows the
+focusing block and the difference the defocusing block of the quadrupole magnet \eqref{eq:quad_P},}%
+\ja{座標の和と差は分離し，$(x \pm y)'' = \mp(\grave{k}/P)\,(x \pm y)$ である。$\grave{k} = g^2 > 0$，
+$\omega = g/\sqrt{P}$ では，和は四極磁石 \eqref{eq:quad_P} の集束のブロック，差は発散のブロックに従い，}
+\begin{equation}
+  \mathbf{T} = \begin{pmatrix} \cos\omega L & \dfrac{\sin\omega L}{g\sqrt{P}} \\[1ex]
+    -g\sqrt{P}\sin\omega L & \cos\omega L \end{pmatrix}, \qquad
+  \mathbf{H} = \begin{pmatrix} \cosh\omega L & \dfrac{\sinh\omega L}{g\sqrt{P}} \\[1ex]
+    g\sqrt{P}\sinh\omega L & \cosh\omega L \end{pmatrix} .
+  \label{eq:TH_P}
+\end{equation}
+\en{Returning to $x$ and $y$, the transverse matrix in the order $(x, p_x, y, p_y)$ is}%
+\ja{$x$，$y$ に戻すと，$(x, p_x, y, p_y)$ の順序での横方向の行列は}
+\begin{equation}
+  \mathbf{M}_{T,\mathrm{skew}} = \begin{pmatrix}
+    \tfrac{1}{2}(\mathbf{T} + \mathbf{H}) & \tfrac{1}{2}(\mathbf{T} - \mathbf{H}) \\
+    \tfrac{1}{2}(\mathbf{T} - \mathbf{H}) & \tfrac{1}{2}(\mathbf{T} + \mathbf{H})
+  \end{pmatrix}, \qquad \mathbf{d} = \mathbf{0}, \quad \mathbf{r} = \mathbf{0}, \quad
+  \zeta = L\,(1 - P_\delta) .
+  \label{eq:M_skew_P}
+\end{equation}
+\en{For $\grave{k} = -g^2 < 0$ the roles of $\mathbf{T}$ and $\mathbf{H}$ are exchanged and $g = \sqrt{-\grave{k}}$. The
+matrix is the matrix of the normal quadrupole magnet with $k = \grave{k}$ rotated by $45^\circ$ about the $s$ axis. Since
+$\mathbf{T}$ and $\mathbf{H}$ have determinant one and the rotation is orthogonal in both $(x, y)$ and $(p_x, p_y)$,
+$\mathbf{M}_{T,\mathrm{skew}}$ is symplectic for every $\delta$. In the thin-lens limit ($L \to 0$ with
+$\grave{q} = \grave{k}L$ fixed) the map is the coupled kick $\Delta p_x = -\grave{q}\,y$, $\Delta p_y = -\grave{q}\,x$,
+which does not depend on $\delta$.}%
+\ja{$\grave{k} = -g^2 < 0$ では $\mathbf{T}$ と $\mathbf{H}$ の役割が入れ替わり，$g = \sqrt{-\grave{k}}$ である。この行列は，
+$k = \grave{k}$ のノーマル四極磁石を $s$ 軸まわりに $45^\circ$ 回転したものである。$\mathbf{T}$ と $\mathbf{H}$ の行列式は 1 であり，
+回転は $(x, y)$ と $(p_x, p_y)$ の両方で直交なので，$\mathbf{M}_{T,\mathrm{skew}}$ は任意の $\delta$ でシンプレクティックである。
+薄肉レンズ近似（$\grave{q} = \grave{k}L$ を一定にして $L \to 0$）では，写像は結合したキック
+$\Delta p_x = -\grave{q}\,y$，$\Delta p_y = -\grave{q}\,x$ になり，これは $\delta$ に依らない。}
+
+% Slides for this section.
+\slidetitle{\en{Skew quadrupole magnet}\ja{スキュー四極磁石}}
+\slidepoint{\en{h = k = 0: the term k̀ xy of H^(2) couples the planes}\ja{h = k = 0: H^(2) の項 k̀ xy が面を結合する}}
+\slidemath{p_x' = -\grave{k}\,y, \qquad p_y' = -\grave{k}\,x, \qquad x' = \frac{p_x}{P}, \qquad y' = \frac{p_y}{P}}
+\slidemath{\omega = \frac{g}{\sqrt{P}}, \qquad \grave{k} = g^2, \qquad (x \pm y)'' = \mp\frac{\grave{k}}{P}\,(x \pm y)}
+\slidepoint{\en{M_T: quadrupole blocks T, H rotated by 45 degrees; thin-lens kick is independent of delta}%
+            \ja{M_T: 四極磁石のブロック T，H を 45° 回転したもの。薄肉キックは δ に依らない}}
+
+\section{\en{Steering magnet}\ja{ステアリング磁石}}
+\label{sec:steering}
+
+\en{The steering magnet is a straight element ($h = k = 0$) with a uniform field. As in \cite[Sec.~8]{2026-002}, the kick
+angles $\theta_x$ and $\theta_y$ are the changes of the canonical momenta $p_x$ and $p_y$ over the element of length $L$,
+and the potential is $-(\theta_x\,x + \theta_y\,y)/L$. It is linear in $x$ and $y$, so it enters only $H^{(1)}$ and
+nothing is dropped:}%
+\ja{ステアリング磁石は，一様な磁場を持つ直線要素（$h = k = 0$）である。\cite[第 8 節]{2026-002} と同様に，キック角
+$\theta_x$，$\theta_y$ は長さ $L$ の要素全体での正準運動量 $p_x$，$p_y$ の変化量であり，ポテンシャルは
+$-(\theta_x\,x + \theta_y\,y)/L$ である。これは $x$，$y$ について線形なので $H^{(1)}$ にだけ入り，何も無視されない。}
+\begin{equation}
+  \begin{aligned}
+    H^{(1)} &= -\frac{\theta_x\,x + \theta_y\,y}{L}, \qquad z' = 1 - P_\delta , \\
+    x' &= \frac{p_x}{P}, \quad p_x' = \frac{\theta_x}{L}, \quad y' = \frac{p_y}{P}, \quad p_y' = \frac{\theta_y}{L} .
+  \end{aligned}
+  \label{eq:eom_steer}
+\end{equation}
+\en{The right-hand sides are constant in $s$ except for $x' = p_x/P$, so the solution is}%
+\ja{右辺は $x' = p_x/P$ を除いて $s$ に依らないので，解は}
+\begin{equation}
+  \begin{aligned}
+    x(L) &= x_0 + \frac{L}{P}\,p_{x0} + \frac{\theta_x L}{2P}, & \qquad p_x(L) &= p_{x0} + \theta_x, \\
+    y(L) &= y_0 + \frac{L}{P}\,p_{y0} + \frac{\theta_y L}{2P}, & \qquad p_y(L) &= p_{y0} + \theta_y, \\
+    z(L) &= z_0 + L\,(1 - P_\delta) . &&
+  \end{aligned}
+  \label{eq:steer_P}
+\end{equation}
+\en{In the form \eqref{eq:affine}, $\mathbf{M}_T$ is the drift matrix of \eqref{eq:drift_P}, $\mathbf{r} = \mathbf{0}$,
+$\zeta = L(1 - P_\delta)$, and}%
+\ja{\eqref{eq:affine} の形では，$\mathbf{M}_T$ は \eqref{eq:drift_P} のドリフトスペースの行列，$\mathbf{r} = \mathbf{0}$，
+$\zeta = L(1 - P_\delta)$ であり，}
+\begin{equation}
+  \mathbf{d} = \Big(\frac{\theta_x L}{2P},\ \theta_x,\ \frac{\theta_y L}{2P},\ \theta_y\Big)^\mathsf{T} .
+  \label{eq:d_steer}
+\end{equation}
+\en{The map is a drift of length $L/2$, a kick $(\Delta p_x, \Delta p_y) = (\theta_x, \theta_y)$,
+and a drift of length $L/2$. The kick of the canonical momentum does not depend on $\delta$, but the kick of the angle is
+$\Delta x' = \theta_x/P$: a particle with a larger momentum is deflected less by the same field. At $\delta = 0$ the map
+is the affine map of \cite[Sec.~8]{2026-002}. Its $\delta$ column at the origin is $\partial x/\partial\delta = -\theta_x L/2$,
+$\partial y/\partial\delta = -\theta_y L/2$, and $\partial z/\partial\delta = L/\gamma_0^2$, whereas \cite{2026-002}
+takes the kick angle independent of $\delta$.}%
+\ja{この写像は，長さ $L/2$ のドリフトスペース，キック $(\Delta p_x, \Delta p_y) = (\theta_x, \theta_y)$，
+長さ $L/2$ のドリフトスペースを並べたものである。正準運動量のキックは $\delta$ に依らないが，角度のキックは
+$\Delta x' = \theta_x/P$ であり，運動量の大きい粒子は同じ磁場で曲げられにくい。$\delta = 0$ では写像は
+\cite[第 8 節]{2026-002} のアフィン写像に一致する。原点での $\delta$ の列は $\partial x/\partial\delta = -\theta_x L/2$，
+$\partial y/\partial\delta = -\theta_y L/2$，$\partial z/\partial\delta = L/\gamma_0^2$ であり，\cite{2026-002} は
+キック角が $\delta$ に依らないとしている点が異なる。}
+
+% Slides for this section.
+\slidetitle{\en{Steering magnet}\ja{ステアリング磁石}}
+\slidepoint{\en{Kick angles are changes of p_x, p_y; the potential enters only H^(1)}%
+            \ja{キック角は p_x, p_y の変化量。ポテンシャルは H^(1) にだけ入る}}
+\slidemath{p_x' = \frac{\theta_x}{L}, \qquad p_y' = \frac{\theta_y}{L}, \qquad x' = \frac{p_x}{P}, \qquad y' = \frac{p_y}{P}}
+\slidemath{x(L) = x_0 + \frac{L}{P}\,p_{x0} + \frac{\theta_x L}{2P}, \qquad p_x(L) = p_{x0} + \theta_x}
+\slidepoint{\en{Drift L/2, kick, drift L/2; the angle kick is theta/P}\ja{ドリフト L/2，キック，ドリフト L/2。角度のキックは θ/P}}
+
+\section{\en{Offset quadrupole magnet}\ja{オフセットした四極磁石}}
+\label{sec:offset}
+
+\en{A quadrupole magnet ($h = 0$, $k = g^2 > 0$) whose center is displaced from the reference orbit by
+$(\Delta_x, \Delta_y)$ has the potential $\tfrac{1}{2}k\,[(x - \Delta_x)^2 - (y - \Delta_y)^2]$. Up to a constant it adds
+the linear term $H^{(1)} = -k\,(\Delta_x\,x - \Delta_y\,y)$ and leaves $H^{(2)}$ unchanged, so, as for the steering magnet,
+nothing is dropped. The EOM are those of the quadrupole magnet in the shifted variables $(x - \Delta_x,\ y - \Delta_y)$,}%
+\ja{中心が基準軌道から $(\Delta_x, \Delta_y)$ だけずれた四極磁石（$h = 0$，$k = g^2 > 0$）のポテンシャルは
+$\tfrac{1}{2}k\,[(x - \Delta_x)^2 - (y - \Delta_y)^2]$ である。定数を除くと，線形の項
+$H^{(1)} = -k\,(\Delta_x\,x - \Delta_y\,y)$ が加わり，$H^{(2)}$ は変わらないので，ステアリング磁石と同様に何も無視されない。
+運動方程式は，ずらした変数 $(x - \Delta_x,\ y - \Delta_y)$ に対する四極磁石のものであり，}
+\begin{equation}
+  x' = \frac{p_x}{P}, \quad p_x' = -k\,(x - \Delta_x), \quad y' = \frac{p_y}{P}, \quad p_y' = k\,(y - \Delta_y), \quad
+  z' = 1 - P_\delta .
+  \label{eq:eom_offset}
+\end{equation}
+\en{Let $\mathbf{c} = (\Delta_x, 0, \Delta_y, 0)^\mathsf{T}$. Since $\mathbf{c}$ is constant,
+$\mathbf{u}_T - \mathbf{c}$ evolves with the quadrupole matrix $\mathbf{M}_{T,\mathrm{quad}}$ of \eqref{eq:quad_P}, and}%
+\ja{$\mathbf{c} = (\Delta_x, 0, \Delta_y, 0)^\mathsf{T}$ とする。$\mathbf{c}$ は定数なので $\mathbf{u}_T - \mathbf{c}$ は
+\eqref{eq:quad_P} の四極磁石の行列 $\mathbf{M}_{T,\mathrm{quad}}$ で発展し，}
+\begin{equation}
+  \begin{aligned}
+    \mathbf{u}_T(L) &= \mathbf{M}_{T,\mathrm{quad}}\,\mathbf{u}_T(0) + \mathbf{d}, \qquad
+    \mathbf{d} = \big(\mathbf{I} - \mathbf{M}_{T,\mathrm{quad}}\big)\,\mathbf{c}, \\
+    \mathbf{r} &= \mathbf{0}, \qquad \zeta = L\,(1 - P_\delta) .
+  \end{aligned}
+  \label{eq:offset_P}
+\end{equation}
+\en{Explicitly, with $\omega = g/\sqrt{P}$,}\ja{具体的には，$\omega = g/\sqrt{P}$ として，}
+\begin{equation}
+  \mathbf{d} = \begin{pmatrix}
+    (1 - \cos\omega L)\,\Delta_x \\ g\sqrt{P}\,\sin\omega L\,\Delta_x \\
+    (1 - \cosh\omega L)\,\Delta_y \\ -g\sqrt{P}\,\sinh\omega L\,\Delta_y
+  \end{pmatrix}.
+  \label{eq:d_offset}
+\end{equation}
+\en{For $k < 0$ the two planes are exchanged. At $\delta = 0$ the map is the affine map of \cite[Sec.~9]{2026-002}. The
+$\delta$ column at the origin does not vanish, for example $\partial x/\partial\delta = -\tfrac{1}{2}\,gL\sin(gL)\,\Delta_x$,
+because $\mathbf{d}$ depends on $\delta$ through $\omega$ and $P$, whereas the standard map has none. In the thin-lens
+limit ($L \to 0$ with $q = kL$ fixed) the map is the kick $\Delta p_x = q\,(\Delta_x - x)$,
+$\Delta p_y = -q\,(\Delta_y - y)$, which does not depend on $\delta$. The term $q\,\Delta_x$ is a steering kick of the
+form of Sec.~\ref{sec:steering}.}%
+\ja{$k < 0$ では二つの面が入れ替わる。$\delta = 0$ では写像は \cite[第 9 節]{2026-002} のアフィン写像に一致する。
+原点での $\delta$ の列は消えず，たとえば $\partial x/\partial\delta = -\tfrac{1}{2}\,gL\sin(gL)\,\Delta_x$ である。
+$\mathbf{d}$ が $\omega$ と $P$ を通して $\delta$ に依存するためであり，標準的な写像にはこの依存性がない。
+薄肉レンズ近似（$q = kL$ を一定にして $L \to 0$）では，写像はキック $\Delta p_x = q\,(\Delta_x - x)$，
+$\Delta p_y = -q\,(\Delta_y - y)$ になり，これは $\delta$ に依らない。$q\,\Delta_x$ の項は
+第~\ref{sec:steering} 節の形のステアリングのキックである。}
+
+% Slides for this section.
+\slidetitle{\en{Offset quadrupole magnet}\ja{オフセットした四極磁石}}
+\slidepoint{\en{The offset adds H^(1) = -k (Delta_x x - Delta_y y); nothing is dropped}%
+            \ja{オフセットは H^(1) = -k (Δ_x x - Δ_y y) を加える。無視する項はない}}
+\slidemath{p_x' = -k\,(x - \Delta_x), \qquad p_y' = k\,(y - \Delta_y), \qquad x' = \frac{p_x}{P}, \qquad y' = \frac{p_y}{P}}
+\slidemath{\mathbf{u}_T(L) = \mathbf{M}_{T,\mathrm{quad}}\,\mathbf{u}_T(0) + \big(\mathbf{I} - \mathbf{M}_{T,\mathrm{quad}}\big)\,\mathbf{c}}
+\slidepoint{\en{c = (Delta_x, 0, Delta_y, 0); thin lens: the kick is independent of delta}%
+            \ja{c = (Δ_x, 0, Δ_y, 0)。薄肉レンズ: キックは δ に依らない}}
+
+\section{\en{Accuracy and the dropped terms}\ja{精度と無視した項}}
+\label{sec:accuracy}
+
+\en{The maps were compared with the exact EOM of \cite[Sec.~10]{2026-001}, integrated numerically, for $\beta_0 = 0.9$
+and the transverse entrance vector $a\,(1, -0.7, 0.5, 0.3)$ with $z_0 = 0$. The elements are a drift of $L = 2$, a
+quadrupole with $k = 2$ and $L = 0.5$, a sector dipole magnet with $h = 1$ and $L = 0.5$, a skew quadrupole magnet with
+$\grave{k} = 2$ and $L = 0.5$, an offset quadrupole magnet with $k = 2$, $L = 0.5$, $\Delta_x = 2\times 10^{-3}$, and
+$\Delta_y = -10^{-3}$, and a steering magnet with $L = 0.5$, $\theta_x = 10^{-3}$, and $\theta_y = -5\times 10^{-4}$
+(the standard maps of the steering magnet and the offset quadrupole magnet are those of \cite{2026-002}). The table gives the largest
+error in $(x, p_x, y, p_y)$ for the maps of this memo and for the standard matrix of \cite{2026-002} at the same $\delta$.}%
+\ja{これらの写像を，\cite[第 10 節]{2026-001} の厳密な運動方程式の数値積分と比べた。条件は $\beta_0 = 0.9$，
+横方向の入口のベクトル $a\,(1, -0.7, 0.5, 0.3)$，$z_0 = 0$ である。要素は，長さ $L = 2$ のドリフトスペース，
+$k = 2$，$L = 0.5$ の四極磁石，$h = 1$，$L = 0.5$ の扇型偏向磁石，$\grave{k} = 2$，$L = 0.5$ のスキュー四極磁石，
+$k = 2$，$L = 0.5$，$\Delta_x = 2\times 10^{-3}$，$\Delta_y = -10^{-3}$ のオフセットした四極磁石，
+$L = 0.5$，$\theta_x = 10^{-3}$，$\theta_y = -5\times 10^{-4}$ のステアリング磁石である（ステアリング磁石とオフセットした四極磁石の標準的な写像は \cite{2026-002} のものである）。表は，本メモの写像と，同じ $\delta$ での
+\cite{2026-002} の標準的な行列について，$(x, p_x, y, p_y)$ の最大誤差を示す。}
+\begin{center}
+\begin{tabular}{llccc}
+  \hline
+  \en{Element}\ja{要素} & $a$ & $\delta$ & \en{this memo}\ja{本メモ} & \en{standard}\ja{標準} \\
+  \hline
+  \en{drift}\ja{ドリフトスペース} & $10^{-3}$ & $10^{-3}$ & $4.1\times 10^{-10}$ & $1.4\times 10^{-6}$ \\
+   & $10^{-3}$ & $10^{-2}$ & $3.9\times 10^{-10}$ & $1.4\times 10^{-5}$ \\
+   & $10^{-3}$ & $3\times 10^{-2}$ & $3.7\times 10^{-10}$ & $4.1\times 10^{-5}$ \\
+  \en{quadrupole}\ja{四極磁石} & $10^{-3}$ & $10^{-3}$ & $4.9\times 10^{-10}$ & $5.2\times 10^{-7}$ \\
+   & $10^{-3}$ & $10^{-2}$ & $4.8\times 10^{-10}$ & $5.2\times 10^{-6}$ \\
+   & $10^{-3}$ & $3\times 10^{-2}$ & $4.5\times 10^{-10}$ & $1.5\times 10^{-5}$ \\
+  \en{skew quadrupole}\ja{スキュー四極磁石} & $10^{-3}$ & $10^{-3}$ & $2.5\times 10^{-10}$ & $4.8\times 10^{-7}$ \\
+   & $10^{-3}$ & $10^{-2}$ & $2.5\times 10^{-10}$ & $4.8\times 10^{-6}$ \\
+   & $10^{-3}$ & $3\times 10^{-2}$ & $2.3\times 10^{-10}$ & $1.4\times 10^{-5}$ \\
+  \en{offset quadrupole}\ja{オフセットした四極磁石} & $10^{-3}$ & $10^{-3}$ & $5.8\times 10^{-10}$ & $5.8\times 10^{-7}$ \\
+   & $10^{-3}$ & $10^{-2}$ & $5.6\times 10^{-10}$ & $5.8\times 10^{-6}$ \\
+   & $10^{-3}$ & $3\times 10^{-2}$ & $5.3\times 10^{-10}$ & $1.7\times 10^{-5}$ \\
+  \en{steering}\ja{ステアリング磁石} & $10^{-3}$ & $10^{-3}$ & $1.7\times 10^{-11}$ & $1.0\times 10^{-7}$ \\
+   & $10^{-3}$ & $10^{-2}$ & $1.6\times 10^{-11}$ & $9.9\times 10^{-7}$ \\
+   & $10^{-3}$ & $3\times 10^{-2}$ & $1.5\times 10^{-11}$ & $2.9\times 10^{-6}$ \\
+  \en{sector dipole}\ja{扇型偏向磁石} & $10^{-6}$ & $10^{-3}$ & $2.0\times 10^{-8}$ & $1.3\times 10^{-7}$ \\
+   & $10^{-6}$ & $10^{-2}$ & $2.0\times 10^{-6}$ & $1.3\times 10^{-5}$ \\
+   & $10^{-6}$ & $3\times 10^{-2}$ & $1.8\times 10^{-5}$ & $1.1\times 10^{-4}$ \\
+  \hline
+\end{tabular}
+\end{center}
+\en{For the drift space, the quadrupole magnet, the skew quadrupole magnet, the offset quadrupole magnet, and the steering magnet the error is of third order in $a$ and does not depend on $\delta$, as
+expected for a map that is exact to first order in the transverse variables. The standard map has an error proportional
+to $\delta\,a$. For the sector dipole magnet an error of order $\delta^2$ remains in the limit $a \to 0$: it grows by
+a factor $8.8$ from $\delta = 10^{-2}$ to $3\times 10^{-2}$, close to $9$. It is about six times smaller than that of the
+standard map but has the same order. The reason is that the dispersive orbit is displaced by $x_c \sim \delta$ from
+the origin of the expansion. Along this orbit the dropped cubic term $h\,x\,(p_x^2 + p_y^2)/(2P)$ of the Hamiltonian,
+which comes from the metric factor $1 + hx$, is not negligible. Adding this single term to $H_T$ reduces the error at
+$a = 10^{-6}$ to $7\times 10^{-12}$, $7\times 10^{-9}$, and $1.8\times 10^{-7}$ for the three values of $\delta$, that
+is, to order $\delta^3$. The equations are then no longer linear in the transverse variables.}%
+\ja{ドリフトスペース，四極磁石，スキュー四極磁石，オフセットした四極磁石，ステアリング磁石では，誤差は $a$ の 3 次であり $\delta$ に依らない。これは，横方向の変数について 1 次まで厳密な
+写像から期待される結果である。標準的な写像の誤差は $\delta\,a$ に比例する。扇型偏向磁石では，$a \to 0$ の極限でも
+$\delta^2$ のオーダーの誤差が残る。誤差は $\delta = 10^{-2}$ から $3\times 10^{-2}$ で $8.8$ 倍になり，$9$ に近い。
+標準的な写像の誤差より約 6 分の 1 になるが，オーダーは同じである。理由は，分散軌道が展開の原点から $x_c \sim \delta$ だけずれていることである。
+この軌道に沿っては，計量因子 $1 + hx$ に由来する，無視したハミルトニアンの 3 次の項 $h\,x\,(p_x^2 + p_y^2)/(2P)$ が無視できない。
+この 1 項を $H_T$ に加えると，$a = 10^{-6}$ での誤差は三つの $\delta$ について $7\times 10^{-12}$，$7\times 10^{-9}$，
+$1.8\times 10^{-7}$ に下がり，$\delta^3$ のオーダーになる。ただしその場合，方程式は横方向の変数について線形ではなくなる。}
+
+\en{\textbf{Path length.} The drift is exactly solvable, and expanding the exact result
+$z(L) = z_0 + L\,[1 - (1 + \beta_0^2\delta)/R_0]$ of \cite[Sec.~11]{2026-001} in the transverse momenta gives}%
+\ja{\textbf{経路長。} ドリフトスペースは厳密に解ける。\cite[第 11 節]{2026-001} の厳密な結果
+$z(L) = z_0 + L\,[1 - (1 + \beta_0^2\delta)/R_0]$ を横方向の運動量で展開すると，}
+\begin{equation}
+  z(L) = z_0 + L\Big[1 - P_\delta - \frac{P_\delta}{2P^2}\,(p_{x0}^2 + p_{y0}^2)\Big] + \mathcal{O}(p^4) ,
+\end{equation}
+\en{which is \eqref{eq:z_full} integrated. The linear map \eqref{eq:drift_P} drops the quadratic term. For
+$a = 10^{-3}$ and $\delta = 10^{-2}$ the error of $z$ is $5.7\times 10^{-7}$ without the term and $2.4\times 10^{-13}$
+with it. The full map of $H_T$, including this term, is the flow of a Hamiltonian and is symplectic. The linear map
+without it keeps the symplectic property only in the transverse blocks $\mathbf{M}_T$.}%
+\ja{となり，これは \eqref{eq:z_full} を積分したものである。線形の写像 \eqref{eq:drift_P} は 2 次の項を無視している。
+$a = 10^{-3}$，$\delta = 10^{-2}$ では，$z$ の誤差は，この項がないと $5.7\times 10^{-7}$，加えると
+$2.4\times 10^{-13}$ である。この項も含む $H_T$ の完全な写像はハミルトニアンのフローなのでシンプレクティックである。
+この項を落とした線形の写像がシンプレクティック性を保つのは，横方向のブロック $\mathbf{M}_T$ だけである。}
+
+% Slides for this section.
+\slidetitle{\en{Accuracy against the exact EOM}\ja{厳密な運動方程式との比較}}
+\slidepoint{\en{Drift, quad, skew, offset quad, steering: error ~ a^3, independent of delta}\ja{ドリフト，四極，スキュー，オフセット四極，ステアリング: 誤差は a^3 で δ に依らない}}
+\slidepoint{\en{The standard map has an error ~ delta a}\ja{標準的な写像の誤差は δ a に比例}}
+\slidepoint{\en{Sector dipole: error ~ delta^2 remains, about 6 times smaller}\ja{扇型偏向磁石: δ^2 の誤差が残る（約 1/6）}}
+\slidenote{\en{The dispersive orbit is displaced by x_c ~ delta from the origin. The dropped cubic term h x (p_x^2+p_y^2)/(2P) causes the error; adding it gives order delta^3.}%
+           \ja{分散軌道は展開の原点から x_c ~ δ だけずれている。無視した 3 次の項 h x (p_x^2+p_y^2)/(2P) が誤差の原因で，加えると δ^3 のオーダーになる。}}
+
+\slidetitle{\en{Path length: the dropped quadratic term}\ja{経路長: 無視した 2 次の項}}
+\slidemath{z(L) = z_0 + L\Big[1 - P_\delta - \frac{P_\delta}{2P^2}\,(p_{x0}^2 + p_{y0}^2)\Big]}
+\slidepoint{\en{The linear map drops the quadratic term}\ja{線形の写像は 2 次の項を落としている}}
+\slidepoint{\en{Only the transverse blocks M_T stay symplectic}\ja{シンプレクティックなのは横方向のブロック M_T だけ}}
+
+\section{\en{Summary and open points}\ja{まとめと未解決の点}}
+
+\begin{enumerate}
+  \item \en{Treating $\delta$ as a parameter, the Hamiltonian is expanded only in the transverse variables. The linear
+    term $H^{(1)} = h(1 - P)x$ does not vanish, and the EOM are}%
+    \ja{$\delta$ をパラメータとして扱い，ハミルトニアンを横方向の変数だけで展開する。1 次の項 $H^{(1)} = h(1 - P)x$ は消えず，
+    運動方程式は}
+    \begin{equation*}
+      x' = \frac{p_x}{P}, \quad p_x' = -(h^2 + k)\,x + h\,(P - 1), \quad y' = \frac{p_y}{P}, \quad p_y' = k\,y .
+    \end{equation*}
+  \item \en{The solution is an affine map of $(x, p_x, y, p_y)$ with $\omega = \sqrt{(h^2 + k)/P}$. The $2\times 2$
+    blocks are symplectic for every $\delta$.}%
+    \ja{解は $\omega = \sqrt{(h^2 + k)/P}$ による $(x, p_x, y, p_y)$ のアフィン写像である。$2\times 2$ のブロックは
+    任意の $\delta$ でシンプレクティックである。}
+  \item \en{Drift space, quadrupole magnet, skew quadrupole magnet, offset quadrupole magnet, and steering magnet are exact to
+    first order in the transverse variables for any $\delta$. The skew quadrupole magnet is the quadrupole magnet rotated by $45^\circ$. The
+    steering kick of the canonical momentum does not depend on $\delta$, and the angle kick is $\theta/P$. At first order
+    in $\delta$ the maps reduce to the matrices of \cite{2026-002}, except for the $\delta$ column of the steering magnet and the offset quadrupole magnet.}%
+    \ja{ドリフトスペース，四極磁石，スキュー四極磁石，オフセットした四極磁石，ステアリング磁石は，任意の $\delta$ で横方向の
+    変数について 1 次まで厳密である。スキュー四極磁石は四極磁石を $45^\circ$ 回転したものである。ステアリングの正準運動量のキックは $\delta$ に
+    依らず，角度のキックは $\theta/P$ である。$\delta$ の 1 次では，ステアリング磁石とオフセットした四極磁石の $\delta$ の列を除いて
+    \cite{2026-002} の行列に一致する。}
+  \item \en{Open point: the sector dipole magnet keeps an error of order $\delta^2$, caused by the cubic term
+    $h\,x\,(p_x^2 + p_y^2)/(2P)$. Removing it needs an expansion about the dispersive orbit instead of the origin, or the
+    exact bend map.}%
+    \ja{未解決の点: 扇型偏向磁石には $\delta^2$ のオーダーの誤差が残る。原因は 3 次の項 $h\,x\,(p_x^2 + p_y^2)/(2P)$ である。
+    これを除くには，原点ではなく分散軌道のまわりで展開するか，厳密な偏向磁石の写像を用いる必要がある。}
+  \item \en{Open point: the quadratic path-length terms are dropped, so the $(z, \delta)$ sector is not symplectic.}%
+    \ja{未解決の点: 経路長の 2 次の項を無視しているので，$(z, \delta)$ の部分はシンプレクティックではない。}
+  \item \en{Not covered: offset of other elements, combined skew and bend ($h \neq 0$ with $\grave{k} \neq 0$), sextupole, octupole,
+    and RF.}%
+    \ja{扱っていない要素: 四極磁石以外のオフセット，$h \neq 0$ とスキュー成分 $\grave{k} \neq 0$ の組合せ，六極磁石，八極磁石，RF。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidepoint{\en{Expand only in the transverse variables; delta stays exact}\ja{横方向の変数だけで展開し，δ は厳密}}
+\slidemath{x'' + \frac{(h^2 + k)\,x + \grave{k}\,y}{P} = \frac{h\,(P - 1)}{P}, \qquad y'' - \frac{k\,y - \grave{k}\,x}{P} = 0}
+\slidepoint{\en{Drift, quad, skew, offset, steering: exact to first order in x, p_x, y, p_y}\ja{ドリフト，四極，スキュー，オフセット，ステアリング: x, p_x, y, p_y の 1 次まで厳密}}
+\slidepoint{\en{First order in delta: the matrices of Memo 2026-002}\ja{δ の 1 次では メモ 2026-002 の行列}}
+
+\slidetitle{\en{Open points}\ja{未解決の点}}
+\slidepoint{\en{Sector dipole: an error of order delta^2 remains}\ja{扇型偏向磁石: δ^2 のオーダーの誤差が残る}}
+\slidepoint{\en{Quadratic path-length terms are dropped}\ja{経路長の 2 次の項は無視している}}
+\slidepoint{\en{Offsets of other elements, skew with a bend, multipoles, and RF are not covered}\ja{他の要素のオフセット，偏向付きスキュー，多極，RF は未対応}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}

@@ -72,3 +72,8 @@ status = "active"
 slug = "combined_function_splitting"
 title = "Symplectic perturbative solution for the combined-function magnet"
 status = "active"
+
+[documents."2026-012"]
+slug = "fixed_delta_linear_map"
+title = "Equations of motion and transfer matrices linearized in the transverse variables at a fixed momentum deviation"
+status = "active"
