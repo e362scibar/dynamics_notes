@@ -1,0 +1,415 @@
+% topics/courant_snyder/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-014}
+
+\title{\en{Courant-Snyder parametrization of the linear betatron motion in a periodic lattice: beta function and envelope}%
+       \ja{周期的なラティスにおける線形ベータトロン運動のクーラン・スナイダーパラメータ表示: ベータ関数と包絡線}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+% Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
+\slidetitle{\en{Courant-Snyder parametrization of the linear betatron motion in a periodic lattice: beta function and envelope}%
+            \ja{周期的なラティスにおける線形ベータトロン運動のクーラン・スナイダーパラメータ表示: ベータ関数と包絡線}}
+\slidepoint{\en{Stable periodic lattice of linear elements: the orbit envelope is given by the beta function}%
+            \ja{線形要素だけの安定な周期ラティス: 軌道の包絡線はベータ関数で与えられる}}
+\slidenote{\en{Starts from Hill's equation and the one-turn matrix. Results are checked with sympy and by tracking.}%
+           \ja{ヒル方程式と一周転送行列から出発する。結果は sympy と追跡計算で確認している。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{This memo shows that, in a periodic lattice made only of linear elements (drift spaces, sector dipole magnets,
+quadrupole magnets, and the combined-function magnets that combine the last two), a particle with a constant action $J$
+has an orbit whose envelope over all betatron phases is $\sqrt{2J\beta(s)}$, where $\beta(s)$ is the beta function of the
+Courant-Snyder parametrization \cite{courant1958}. The result is classic (see also \cite{lee2019,wiedemann2015}; the
+page-level content of those references has not been re-checked against this memo). The derivation starts from Hill's
+equation and the one-turn matrix and uses only Floquet theory and linear algebra, so the form of the solution is
+derived and not assumed. Every result is verified with sympy in the companion notebook \texttt{courant\_snyder.py}, and
+numerically by tracking.}%
+\ja{本メモでは，線形要素（ドリフトスペース，扇型偏向磁石，四極磁石，および後二者を合わせた複合型磁石）だけでできた周期的な
+ラティスにおいて，一定のアクション $J$ を持つ粒子の軌道の，すべてのベータトロン位相にわたる包絡線が $\sqrt{2J\beta(s)}$ で
+与えられることを示す。ここで $\beta(s)$ はクーラン・スナイダーパラメータ表示のベータ関数である \cite{courant1958}。
+結果は古典的である（\cite{lee2019,wiedemann2015} も参照。それらの文献の該当ページの内容は本メモ執筆時に再確認していない）。
+導出はヒル方程式と一周転送行列から出発し，フロケの定理と線形代数だけを用いるので，解の形は仮定せずに導かれる。
+すべての結果は，付随するノートブック \texttt{courant\_snyder.py} で sympy により検証し，追跡計算でも数値的に確認している。}
+
+\en{Assumptions. Only one transverse plane $u$ ($= x$ or $y$) is considered at a time, because the planes are
+uncoupled when there is no skew component. The momentum deviation is $\delta = 0$ (dispersion is treated in
+\cite{2026-005}). The fields are static, the elements are hard-edge with constant $h$ and $k$, and the sector dipole
+magnets have no edge focusing \cite{2026-002}. The lattice is periodic with period $L$. To first order $u' = p_u$
+\cite{2026-001}. The prime is $d/ds$, the transfer matrix of one plane is $\mathbf{M}$ with elements $R_{ij}$, $h$ is the
+curvature, and $k$ is the normalized quadrupole gradient, positive for focusing in $x$.}%
+\ja{仮定。スキュー成分がなければ両平面は独立なので，一度に 1 つの横方向 $u$（$= x$ または $y$）だけを扱う。運動量偏差は
+$\delta = 0$ とする（分散は \cite{2026-005} で扱う）。磁場は静的で，要素はハードエッジで $h$，$k$ 一定とし，
+扇型偏向磁石のエッジ集束はない \cite{2026-002}。ラティスは周期 $L$ で周期的である。1 次の範囲で $u' = p_u$ である
+\cite{2026-001}。プライムは $d/ds$ を表し，1 平面の転送行列を要素 $R_{ij}$ の $\mathbf{M}$ で書く。$h$ は曲率，$k$ は
+規格化された四極磁場の勾配で，$x$ 方向に集束するとき正である。}
+
+% Slides for this section.
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidepoint{\en{Drift, sector dipole, quadrupole, combined-function magnet}%
+            \ja{ドリフト，扇型偏向磁石，四極磁石，複合型磁石}}
+\slidepoint{\en{One plane at a time, delta = 0, periodic with period L}%
+            \ja{一度に 1 平面，δ = 0，周期 L の周期ラティス}}
+\slidepoint{\en{Hard edge, no edge focusing; u' = p_u to first order}%
+            \ja{ハードエッジ，エッジ集束なし，1 次で u' = p_u}}
+
+\section{\en{Hill's equation}\ja{ヒル方程式}}
+
+\en{At $\delta = 0$ and without skew components, the linearized equations of motion of \cite[Sec.~2]{2026-002} for the
+two planes are $x'' + (h^2 + k)\,x = 0$ and $y'' - k\,y = 0$. Both are Hill's equation}%
+\ja{$\delta = 0$ でスキュー成分がなければ，\cite[第 2 節]{2026-002} の線形化された運動方程式は，2 つの平面について
+$x'' + (h^2 + k)\,x = 0$ と $y'' - k\,y = 0$ である。どちらもヒル方程式}
+\begin{equation}
+  u'' + K(s)\,u = 0, \qquad K_x = h^2 + k, \quad K_y = -k, \qquad K(s + L) = K(s).
+  \label{eq:hill}
+\end{equation}
+\en{Here $K(s)$ is piecewise constant. A drift space has $K = 0$, a sector dipole magnet $K_x = h^2$ and $K_y = 0$, a
+quadrupole magnet $K_x = k$ and $K_y = -k$, and a combined-function magnet $K_x = h^2 + k$ and $K_y = -k$. Only $K(s)$
+enters in what follows, so every statement holds for all of these elements.}%
+\ja{$K(s)$ は区分的に一定である。ドリフトスペースは $K = 0$，扇型偏向磁石は $K_x = h^2$，$K_y = 0$，四極磁石は
+$K_x = k$，$K_y = -k$，複合型磁石は $K_x = h^2 + k$，$K_y = -k$ である。以下では $K(s)$ だけが現れるので，
+どの記述もこれらすべての要素に当てはまる。}
+
+% Slides for this section.
+\slidetitle{\en{Hill's equation}\ja{ヒル方程式}}
+\slidemath{u'' + K(s)\,u = 0, \qquad K(s + L) = K(s)}
+\slidemath{K_x = h^2 + k, \qquad K_y = -k}
+\slidepoint{\en{Drift K = 0; dipole K_x = h^2; quadrupole K_x = k; combined h^2 + k}%
+            \ja{ドリフト K = 0，偏向 K_x = h^2，四極 K_x = k，複合型 h^2 + k}}
+
+\section{\en{Transfer matrix and symplectic property}\ja{転送行列とシンプレクティック性}}
+
+\en{Let $u_1$ and $u_2$ be the solutions of \eqref{eq:hill} with $(u_1, u_1') = (1, 0)$ and $(u_2, u_2') = (0, 1)$ at
+$s_0$. The transfer matrix from $s_0$ to $s$ is $\mathbf{M}(s, s_0) = \begin{pmatrix} u_1 & u_2 \\ u_1' & u_2'
+\end{pmatrix}$. Its determinant is the Wronskian $W = u_1u_2' - u_1'u_2$, and $W' = u_1u_2'' - u_1''u_2 = -Ku_1u_2 + Ku_1u_2 = 0$, so}%
+\ja{$u_1$，$u_2$ を，$s_0$ で $(u_1, u_1') = (1, 0)$，$(u_2, u_2') = (0, 1)$ を満たす \eqref{eq:hill} の解とする。
+$s_0$ から $s$ までの転送行列は $\mathbf{M}(s, s_0) = \begin{pmatrix} u_1 & u_2 \\ u_1' & u_2'
+\end{pmatrix}$ である。その行列式はロンスキアン $W = u_1u_2' - u_1'u_2$ であり，
+$W' = u_1u_2'' - u_1''u_2 = -Ku_1u_2 + Ku_1u_2 = 0$ なので}
+\begin{equation}
+  \det\mathbf{M}(s, s_0) = 1 .
+  \label{eq:det}
+\end{equation}
+\en{In a segment of constant $K = g^2 > 0$ of length $\ell$ the matrix is
+$\begin{pmatrix} \cos g\ell & \sin(g\ell)/g \\ -g\sin g\ell & \cos g\ell \end{pmatrix}$, for $K = -g^2 < 0$ the
+trigonometric functions become hyperbolic ($\cosh g\ell$, $\sinh(g\ell)/g$, $g\sinh g\ell$), and for $K = 0$ it is
+$\begin{pmatrix} 1 & \ell \\ 0 & 1 \end{pmatrix}$.}%
+\ja{一定の $K = g^2 > 0$ で長さ $\ell$ の区間では，行列は
+$\begin{pmatrix} \cos g\ell & \sin(g\ell)/g \\ -g\sin g\ell & \cos g\ell \end{pmatrix}$ である。$K = -g^2 < 0$ では
+三角関数が双曲線関数（$\cosh g\ell$，$\sinh(g\ell)/g$，$g\sinh g\ell$）になり，$K = 0$ では
+$\begin{pmatrix} 1 & \ell \\ 0 & 1 \end{pmatrix}$ である。}
+
+\en{The \emph{one-turn matrix} at $s_0$ is $\mathbf{M}_0 = \mathbf{M}(s_0 + L, s_0)$. Because $K$ is periodic, the
+one-turn matrix at another point is the similar matrix $\mathbf{R}\,\mathbf{M}_0\,\mathbf{R}^{-1}$ with
+$\mathbf{R} = \mathbf{M}(s, s_0)$, so its trace does not depend on $s_0$.}%
+\ja{$s_0$ での\emph{一周転送行列}を $\mathbf{M}_0 = \mathbf{M}(s_0 + L, s_0)$ とする。$K$ が周期的なので，別の点での
+一周転送行列は $\mathbf{R} = \mathbf{M}(s, s_0)$ による相似な行列 $\mathbf{R}\,\mathbf{M}_0\,\mathbf{R}^{-1}$ であり，
+そのトレースは $s_0$ によらない。}
+
+% Slides for this section.
+\slidetitle{\en{Transfer matrix and one-turn matrix}\ja{転送行列と一周転送行列}}
+\slidemath{\mathbf{M}(s, s_0) = \begin{pmatrix} u_1 & u_2 \\ u_1' & u_2' \end{pmatrix}, \qquad \det\mathbf{M} = 1}
+\slidepoint{\en{det = 1 because the Wronskian is constant}%
+            \ja{ロンスキアンが一定なので det = 1}}
+\slidepoint{\en{One-turn matrix M_0 = M(s_0 + L, s_0); its trace is independent of s_0}%
+            \ja{一周転送行列 M_0 = M(s_0 + L, s_0)。トレースは s_0 によらない}}
+
+\section{\en{Stability}\ja{安定性}}
+
+\en{Let $t = \operatorname{tr}\mathbf{M}_0$. Since $\det\mathbf{M}_0 = 1$, the eigenvalues solve
+$\lambda^2 - t\lambda + 1 = 0$, so $\lambda_\pm = \big(t \pm \sqrt{t^2 - 4}\big)/2$ and $\lambda_+\lambda_- = 1$.}%
+\ja{$t = \operatorname{tr}\mathbf{M}_0$ とする。$\det\mathbf{M}_0 = 1$ なので固有値は $\lambda^2 - t\lambda + 1 = 0$ の解
+$\lambda_\pm = \big(t \pm \sqrt{t^2 - 4}\big)/2$ であり，$\lambda_+\lambda_- = 1$ である。}
+\begin{itemize}
+  \item \en{$|t| < 2$: the eigenvalues are $e^{\pm i\mu}$ with $\cos\mu = t/2$ and $\sin\mu \neq 0$. By the
+    Cayley-Hamilton theorem $\mathbf{M}_0^n = U_{n-1}(t/2)\,\mathbf{M}_0 - U_{n-2}(t/2)\,\mathbf{I}$ with the Chebyshev
+    polynomials $U_n$, and $U_{n-1}(\cos\mu) = \sin n\mu/\sin\mu$ is bounded, so $\mathbf{M}_0^n$ is bounded.}%
+        \ja{$|t| < 2$: 固有値は $e^{\pm i\mu}$（$\cos\mu = t/2$，$\sin\mu \neq 0$）である。ケーリー・ハミルトンの定理により
+    $\mathbf{M}_0^n = U_{n-1}(t/2)\,\mathbf{M}_0 - U_{n-2}(t/2)\,\mathbf{I}$（$U_n$ はチェビシェフ多項式）であり，
+    $U_{n-1}(\cos\mu) = \sin n\mu/\sin\mu$ は有界なので，$\mathbf{M}_0^n$ は有界である。}
+  \item \en{$|t| > 2$: the eigenvalues are real with $|\lambda_+| > 1$, and a solution grows like $|\lambda_+|^n$.}%
+        \ja{$|t| > 2$: 固有値は実数で $|\lambda_+| > 1$ であり，解は $|\lambda_+|^n$ のように増大する。}
+  \item \en{$|t| = 2$: marginal. $\mathbf{M}_0 = \pm\mathbf{I}$, or a Jordan block whose powers grow linearly.}%
+        \ja{$|t| = 2$: 限界の場合。$\mathbf{M}_0 = \pm\mathbf{I}$ か，累乗が線形に増大するジョルダンブロック である。}
+\end{itemize}
+\en{A stable orbit therefore exists, in the sense that all solutions are bounded and the Floquet solution of the next
+section exists, if and only if $|t| < 2$. The marginal case $\mathbf{M}_0 = \pm\mathbf{I}$ is also bounded but has
+$\sin\mu = 0$ and is excluded here. From now on $|t| < 2$.}%
+\ja{したがって，すべての解が有界で次節のフロケ解が存在するという意味での安定な軌道は，$|t| < 2$ のときに限って存在する。
+限界の場合のうち $\mathbf{M}_0 = \pm\mathbf{I}$ も有界であるが $\sin\mu = 0$ であるので，ここでは除外する。
+以降は $|t| < 2$ とする。}
+
+% Slides for this section.
+\slidetitle{\en{Stability condition}\ja{安定条件}}
+\slidemath{\lambda^2 - t\lambda + 1 = 0, \qquad t = \operatorname{tr}\mathbf{M}_0}
+\slidepoint{\en{|t| < 2: eigenvalues exp(+-i mu), cos mu = t/2, bounded}%
+            \ja{|t| < 2: 固有値 exp(±iμ)，cos μ = t/2，有界}}
+\slidepoint{\en{|t| > 2: exponential growth; |t| = 2: marginal, excluded}%
+            \ja{|t| > 2: 指数的に増大。|t| = 2: 限界，除外}}
+
+\section{\en{Floquet solution and the beta function}\ja{フロケ解とベータ関数}}
+
+\en{Let $e^{i\mu}$ be an eigenvalue of $\mathbf{M}_0$, $\mathbf{v} = (w_0, w_0')^\mathsf{T}$ a complex eigenvector, and
+$w(s)$ the solution of \eqref{eq:hill} with these data at $s_0$. The function $w(s + L)$ is also a solution because $K$
+is periodic, and its data at $s_0$ are $\mathbf{M}_0\mathbf{v} = e^{i\mu}\mathbf{v}$. By uniqueness we obtain the
+\emph{Floquet property}}%
+\ja{$e^{i\mu}$ を $\mathbf{M}_0$ の固有値，$\mathbf{v} = (w_0, w_0')^\mathsf{T}$ をその複素固有ベクトル，$w(s)$ を
+$s_0$ でこのデータを持つ \eqref{eq:hill} の解とする。$K$ は周期的なので $w(s + L)$ も解であり，その $s_0$ でのデータは
+$\mathbf{M}_0\mathbf{v} = e^{i\mu}\mathbf{v}$ である。解の一意性から\emph{フロケ性}}
+\begin{equation}
+  w(s + L) = e^{i\mu}\,w(s)
+  \label{eq:floquet}
+\end{equation}
+\en{follows. The Wronskian of $w$ and $w^*$ is constant, so $\operatorname{Im}(w^*w')$ is constant. It is not zero: if
+it vanished, $w_0'/w_0$ would be real, $\mathbf{v}$ would be proportional to a real vector, and the eigenvalue would be
+real, which contradicts $\sin\mu \neq 0$. More precisely, $w_0'/w_0 = (e^{i\mu} - R_{11})/R_{12}$ (here $R_{12} \neq
+0$, since $R_{12} = 0$ would give $|t| \geq 2$), so $\operatorname{Im}(w_0^*w_0') = |w_0|^2\sin\mu/R_{12}$. Of the two
+eigenvalues $e^{\pm i\mu}$ we take the one whose $\sin\mu$ has the sign of $R_{12}$, so that this quantity is positive,
+and scale $\mathbf{v}$ so that it equals one. Then $w$ does not vanish, and}%
+\ja{が成り立つ。$w$ と $w^*$ のロンスキアンは一定なので，$\operatorname{Im}(w^*w')$ は一定である。これはゼロでない。
+ゼロならば $w_0'/w_0$ は実数となり，$\mathbf{v}$ は実ベクトルに比例して固有値が実数になり，$\sin\mu \neq 0$ に矛盾する。
+より正確には $w_0'/w_0 = (e^{i\mu} - R_{11})/R_{12}$（$R_{12} = 0$ なら $|t| \geq 2$ となるので $R_{12} \neq 0$）であり，
+$\operatorname{Im}(w_0^*w_0') = |w_0|^2\sin\mu/R_{12}$ である。2 つの固有値 $e^{\pm i\mu}$ のうち，$\sin\mu$ が $R_{12}$ と
+同符号のものを選ぶと，この量は正になる。さらに $\mathbf{v}$ のスケールでこの量を 1 にする。すると $w$ は消えず，}
+\begin{equation}
+  w(s) = a(s)\,e^{i\psi(s)}, \qquad a > 0, \qquad \operatorname{Im}(w^*w') = a^2\psi' = 1 .
+  \label{eq:amplitude_phase}
+\end{equation}
+\en{Define the \emph{beta function} $\beta = a^2$, and $\alpha = -\beta'/2$ and $\gamma = (1 + \alpha^2)/\beta$. The
+Floquet property \eqref{eq:floquet} gives that $\beta$ is periodic, $\beta(s + L) = \beta(s)$, and $\psi' = 1/\beta > 0$
+is periodic, so $\psi(s + L) - \psi(s) = \mu$ (mod $2\pi$); the multiple of $2\pi$ is fixed in
+Sec.~\ref{sec:closed}. Substituting \eqref{eq:amplitude_phase} into $w'' + Kw = 0$, the imaginary part is $(a^2\psi')' =
+0$, which is the normalization, and the real part is $a'' - a\psi'^2 + Ka = 0$, that is $a'' + Ka = 1/a^3$. In terms of
+$\beta$ this is}%
+\ja{\emph{ベータ関数}を $\beta = a^2$，また $\alpha = -\beta'/2$，$\gamma = (1 + \alpha^2)/\beta$ と定義する。
+フロケ性 \eqref{eq:floquet} から $\beta$ は周期的，$\beta(s + L) = \beta(s)$ であり，$\psi' = 1/\beta > 0$ も周期的なので
+$\psi(s + L) - \psi(s) = \mu$（mod $2\pi$）である。$2\pi$ の整数倍は第~\ref{sec:closed} 節で決まる。
+\eqref{eq:amplitude_phase} を $w'' + Kw = 0$ に代入すると，虚部は $(a^2\psi')' = 0$ で規格化条件そのものであり，
+実部は $a'' - a\psi'^2 + Ka = 0$，すなわち $a'' + Ka = 1/a^3$ である。$\beta$ で書くと}
+\begin{equation}
+  \tfrac{1}{2}\beta\beta'' - \tfrac{1}{4}\beta'^2 + K\beta^2 = 1 ,
+  \label{eq:beta_ode}
+\end{equation}
+\en{or, as first-order equations,}\ja{あるいは 1 階の方程式として}
+\begin{equation}
+  \beta' = -2\alpha, \qquad \alpha' = K\beta - \gamma, \qquad \gamma' = 2K\alpha .
+  \label{eq:twiss_ode}
+\end{equation}
+
+% Slides for this section.
+\slidetitle{\en{Floquet solution}\ja{フロケ解}}
+\slidemath{w(s + L) = e^{i\mu}\,w(s)}
+\slidemath{w = \sqrt{\beta}\,e^{i\psi}, \qquad \psi' = 1/\beta}
+\slidepoint{\en{Im(w* w') is constant and nonzero because sin mu is not 0}%
+            \ja{Im(w* w') は一定で，sin μ ≠ 0 よりゼロでない}}
+\slidetitle{\en{Beta function}\ja{ベータ関数}}
+\slidemath{\tfrac{1}{2}\beta\beta'' - \tfrac{1}{4}\beta'^2 + K\beta^2 = 1}
+\slidemath{\beta' = -2\alpha, \quad \alpha' = K\beta - \gamma, \quad \gamma = \frac{1 + \alpha^2}{\beta}}
+\slidepoint{\en{beta is periodic and positive; the phase advance per turn is mu}%
+            \ja{β は周期的で正，1 周あたりの位相進みは μ}}
+
+\section{\en{General solution and the Courant-Snyder invariant}\ja{一般解とクーラン・スナイダー不変量}}
+
+\en{Every real solution is $u = \operatorname{Re}(c\,w)$ with a complex constant $c = \sqrt{2J}\,e^{i\phi_0}$. With
+$w' = (a' + i/a)\,e^{i\psi}$ and $a' = \beta'/(2a) = -\alpha/\sqrt\beta$,}%
+\ja{実数解はすべて，複素定数 $c = \sqrt{2J}\,e^{i\phi_0}$ を用いて $u = \operatorname{Re}(c\,w)$ と書ける。
+$w' = (a' + i/a)\,e^{i\psi}$，$a' = \beta'/(2a) = -\alpha/\sqrt\beta$ を用いると}
+\begin{align}
+  u  &= \sqrt{2J\beta}\,\cos(\psi + \phi_0), \label{eq:u_sol} \\
+  u' &= -\sqrt{2J/\beta}\,\big[\alpha\cos(\psi + \phi_0) + \sin(\psi + \phi_0)\big]. \label{eq:up_sol}
+\end{align}
+\en{Eliminating the phase, and using $\beta\gamma - \alpha^2 = 1$, gives the \emph{Courant-Snyder invariant}}%
+\ja{位相を消去し $\beta\gamma - \alpha^2 = 1$ を用いると，\emph{クーラン・スナイダー不変量}}
+\begin{equation}
+  \gamma u^2 + 2\alpha\,u u' + \beta u'^2 = 2J .
+  \label{eq:cs_invariant}
+\end{equation}
+\en{At fixed $s$ this is an ellipse in the $(u, u')$ plane with area $2\pi J$. The Jacobian determinant of
+$(\phi_0, J) \mapsto (u, u')$ at fixed $s$ is $1$ in absolute value, so $\phi_0$ and $J$ are area-preserving
+(action-angle) coordinates, and $J$ is the \emph{action} of the particle.}%
+\ja{が得られる。固定した $s$ で，これは $(u, u')$ 平面上の面積 $2\pi J$ の楕円である。$(\phi_0, J) \mapsto (u, u')$ の
+ヤコビ行列式は絶対値が 1 なので，$\phi_0$ と $J$ は面積を保つ（作用・角）座標であり，$J$ が粒子の\emph{アクション}である。}
+
+% Slides for this section.
+\slidetitle{\en{General solution and invariant}\ja{一般解と不変量}}
+\slidemath{u = \sqrt{2J\beta}\,\cos(\psi + \phi_0)}
+\slidemath{u' = -\sqrt{2J/\beta}\,[\alpha\cos(\psi + \phi_0) + \sin(\psi + \phi_0)]}
+\slidemath{\gamma u^2 + 2\alpha u u' + \beta u'^2 = 2J}
+\slidepoint{\en{Ellipse of area 2 pi J; (phi_0, J) are area-preserving coordinates}%
+            \ja{面積 2πJ の楕円。(φ_0, J) は面積保存の座標}}
+
+\section{\en{Envelope theorem}\ja{包絡線の定理}}
+
+\en{\textbf{Theorem.} Let the lattice be periodic and stable ($|t| < 2$). Every particle with the action $J$ satisfies
+$|u(s)| \leq \sqrt{2J\beta(s)}$ at every $s$, and for every $s$ there is a betatron phase $\phi_0$ with equality. So
+$\pm\sqrt{2J\beta(s)}$ is the envelope of the orbits of the action $J$ over all betatron phases.}%
+\ja{\textbf{定理。}ラティスが周期的で安定（$|t| < 2$）であるとする。アクション $J$ を持つ粒子は，すべての $s$ で
+$|u(s)| \leq \sqrt{2J\beta(s)}$ を満たし，各 $s$ について等号が成り立つ位相 $\phi_0$ が存在する。したがって
+$\pm\sqrt{2J\beta(s)}$ は，すべてのベータトロン位相にわたるアクション $J$ の軌道の包絡線である。}
+
+\en{\emph{Proof.} By \eqref{eq:u_sol} $|u| = \sqrt{2J\beta}\,|\cos(\psi + \phi_0)| \leq \sqrt{2J\beta}$, with equality at
+$\phi_0 = -\psi(s)$ modulo $\pi$. As an independent check, \eqref{eq:cs_invariant} is a quadratic equation for $u'$,
+which has a real solution only if the discriminant is not negative. The discriminant divided by four is
+$\alpha^2u^2 - \beta(\gamma u^2 - 2J) = 2J\beta - u^2$, using $\beta\gamma - \alpha^2 = 1$, so $u^2 \leq 2J\beta$.
+$\square$}%
+\ja{\emph{証明。}\eqref{eq:u_sol} より $|u| = \sqrt{2J\beta}\,|\cos(\psi + \phi_0)| \leq \sqrt{2J\beta}$ であり，等号は
+$\phi_0 = -\psi(s)$（mod $\pi$）で成り立つ。独立な確認として，\eqref{eq:cs_invariant} は $u'$ の 2 次方程式であり，
+実数解を持つのは判別式が負でないときに限る。判別式の 4 分の 1 は $\beta\gamma - \alpha^2 = 1$ を用いて
+$\alpha^2u^2 - \beta(\gamma u^2 - 2J) = 2J\beta - u^2$ なので，$u^2 \leq 2J\beta$ である。$\square$}
+
+\en{In the same way the envelope of $u'$ is $\sqrt{2J\gamma}$. A single particle fills the envelope after many turns when
+$\mu/2\pi$ is irrational, because $u(s + nL) = \sqrt{2J\beta(s)}\cos(\psi(s) + \phi_0 + n\mu)$ and $n\mu$ modulo $2\pi$
+is dense. For rational $\mu/2\pi$ a particle touches the envelope only for suitable $\phi_0$, and the envelope is the
+limit over all initial phases.}%
+\ja{同様に $u'$ の包絡線は $\sqrt{2J\gamma}$ である。$\mu/2\pi$ が無理数ならば，$u(s + nL) = \sqrt{2J\beta(s)}\cos(\psi(s) +
+\phi_0 + n\mu)$ で $n\mu$ mod $2\pi$ が稠密なので，1 つの粒子が多数周回後に包絡線を埋める。$\mu/2\pi$ が有理数のときは，
+適当な $\phi_0$ に対してだけ包絡線に接し，包絡線はすべての初期位相についての極限である。}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.7\textwidth]{topics/courant_snyder/figures/envelope.png}
+  \caption{\en{Beta function (top) and the envelope $\pm\sqrt{2J\beta}$ with the orbit of one particle over eight turns,
+    overlaid on one period (bottom), for the FODO cell of the notebook.}%
+           \ja{ノートブックの FODO セルについての，ベータ関数（上）と，包絡線 $\pm\sqrt{2J\beta}$ および 1 つの粒子の
+    8 周分の軌道を 1 周期に重ねたもの（下）。}}
+  \label{fig:envelope}
+\end{figure}
+
+% Slides for this section.
+\slidetitle{\en{Envelope theorem}\ja{包絡線の定理}}
+\slidemath{|u(s)| \leq \sqrt{2J\beta(s)}}
+\slidepoint{\en{Equality is reached at phi_0 = -psi(s) mod pi, so the envelope is sqrt(2 J beta)}%
+            \ja{φ_0 = -ψ(s) mod π で等号。包絡線は √(2Jβ)}}
+\slidepoint{\en{Check: the discriminant of the invariant for u' is 2 J beta - u^2}%
+            \ja{確認: 不変量の u' についての判別式は 2Jβ - u^2}}
+\slidefigure{figures/envelope.png}
+
+\section{\en{Uniqueness and closed form}\ja{一意性と閉じた表式}}
+\label{sec:closed}
+
+\en{Choose $\psi(s_0) = 0$ and let $(\beta_0, \alpha_0, \gamma_0)$ be the values at $s_0$. Then
+$\mathbf{v} = \sqrt{\beta_0}\,\big(1,\ (-\alpha_0 + i)/\beta_0\big)^\mathsf{T}$ is the eigenvector for $e^{i\mu}$, and its
+complex conjugate is the eigenvector for $e^{-i\mu}$. The matrix with these eigenvectors is}%
+\ja{$\psi(s_0) = 0$ とし，$s_0$ での値を $(\beta_0, \alpha_0, \gamma_0)$ とする。このとき
+$\mathbf{v} = \sqrt{\beta_0}\,\big(1,\ (-\alpha_0 + i)/\beta_0\big)^\mathsf{T}$ が $e^{i\mu}$ の固有ベクトルであり，
+その複素共役が $e^{-i\mu}$ の固有ベクトルである。これらを固有ベクトルとする行列は}
+\begin{equation}
+  \mathbf{M}_0 = \cos\mu\,\mathbf{I} + \sin\mu\,\mathbf{N}_0, \qquad
+  \mathbf{N}_0 = \begin{pmatrix} \alpha_0 & \beta_0 \\ -\gamma_0 & -\alpha_0 \end{pmatrix}, \qquad
+  \mathbf{N}_0^2 = -\mathbf{I} .
+  \label{eq:M0_form}
+\end{equation}
+\en{Reading off the elements, $\mu$, $\beta_0$, $\alpha_0$, and $\gamma_0$ follow from $\mathbf{M}_0$ alone:}%
+\ja{要素を読み取ると，$\mu$，$\beta_0$，$\alpha_0$，$\gamma_0$ は $\mathbf{M}_0$ だけから決まる:}
+\begin{equation}
+  \cos\mu = \frac{R_{11} + R_{22}}{2}, \quad \beta_0 = \frac{R_{12}}{\sin\mu}, \quad
+  \alpha_0 = \frac{R_{11} - R_{22}}{2\sin\mu}, \quad \gamma_0 = -\frac{R_{21}}{\sin\mu},
+  \label{eq:twiss_from_M0}
+\end{equation}
+\en{where $\sin\mu$ has the sign of $R_{12}$, so that $\beta_0 > 0$. The beta function is therefore a property of the
+lattice and not of the particle. The Twiss parameters at another point are obtained from $w(s) = \mathbf{R}\,\mathbf{v}$
+with $\mathbf{R} = \mathbf{M}(s, s_0)$, which gives $\beta = |w|^2$, or from the invariance of the ellipse
+\eqref{eq:cs_invariant}, which gives $\mathbf{S}(s) = \mathbf{R}\,\mathbf{S}_0\,\mathbf{R}^\mathsf{T}$ with
+$\mathbf{S} = \begin{pmatrix} \beta & -\alpha \\ -\alpha & \gamma \end{pmatrix}$. For example}%
+\ja{ここで $\beta_0 > 0$ となるよう $\sin\mu$ は $R_{12}$ と同符号にとる。したがってベータ関数は粒子ではなくラティスの
+性質である。別の点でのツイスパラメータは，$\mathbf{R} = \mathbf{M}(s, s_0)$ として $w(s) = \mathbf{R}\,\mathbf{v}$ から
+$\beta = |w|^2$ として，あるいは楕円 \eqref{eq:cs_invariant} の不変性から
+$\mathbf{S}(s) = \mathbf{R}\,\mathbf{S}_0\,\mathbf{R}^\mathsf{T}$（$\mathbf{S} = \begin{pmatrix} \beta & -\alpha \\ -\alpha &
+\gamma \end{pmatrix}$）として得られる。例えば}
+\begin{equation}
+  \beta(s) = R_{11}^2\beta_0 - 2R_{11}R_{12}\alpha_0 + R_{12}^2\gamma_0 ,
+  \label{eq:beta_prop}
+\end{equation}
+\en{and similarly for $\alpha$ and $\gamma$. The one-turn matrix at $s$ keeps the form \eqref{eq:M0_form} with the
+propagated parameters. The phase is $\psi(s) = \int_{s_0}^{s} ds'/\beta(s')$, and the phase advance per turn is
+$\mu = \int_{s_0}^{s_0+L} ds/\beta$, which fixes the integer multiple of $2\pi$ left open in the previous section.}%
+\ja{$\alpha$，$\gamma$ も同様である。$s$ での一周転送行列は，伝播したパラメータで形 \eqref{eq:M0_form} を保つ。
+位相は $\psi(s) = \int_{s_0}^{s} ds'/\beta(s')$ であり，1 周あたりの位相進みは $\mu = \int_{s_0}^{s_0+L} ds/\beta$ で，
+前節で残した $2\pi$ の整数倍はこれで決まる。}
+
+% Slides for this section.
+\slidetitle{\en{Twiss parameters from the one-turn matrix}\ja{一周転送行列からのツイスパラメータ}}
+\slidemath{\mathbf{M}_0 = \cos\mu\,\mathbf{I} + \sin\mu\begin{pmatrix} \alpha_0 & \beta_0 \\ -\gamma_0 & -\alpha_0 \end{pmatrix}}
+\slidemath{\cos\mu = \tfrac{1}{2}(R_{11} + R_{22}), \quad \beta_0 = R_{12}/\sin\mu}
+\slidepoint{\en{sin mu has the sign of R12 so that beta > 0}%
+            \ja{β > 0 となるよう sin μ は R12 と同符号}}
+\slidemath{\mathbf{S}(s) = \mathbf{R}\,\mathbf{S}_0\,\mathbf{R}^\mathsf{T}}
+
+\section{\en{Checks}\ja{確認}}
+
+\en{The notebook checks the results on two periodic lattices: a FODO cell of quadrupole magnets and drift spaces, and a cell with
+combined-function bends ($K_x = h^2 + k$, $K_y = -k$), in both planes. All of the following hold. (i)~$\det\mathbf{M}_0
+= 1$, and $\beta_0$, $\alpha_0$, $\mu$ of \eqref{eq:twiss_from_M0} reproduce the eigenvectors. (ii)~$\beta(s)$ from
+\eqref{eq:beta_prop} is periodic and positive, and the residual of \eqref{eq:beta_ode} vanishes symbolically in a segment
+for any $\beta_0$ and $\alpha_0$. (iii)~$\int ds/\beta$ over one period equals $\mu$, and the argument of the Floquet
+solution advances by the same amount. (iv)~A direct numerical integration of \eqref{eq:hill} agrees with
+$\mathbf{M}_0$. (v)~In a tracking of 300 turns for 72 initial phases, the invariant \eqref{eq:cs_invariant} is conserved to
+$10^{-13}$, no orbit exceeds $\sqrt{2J\beta}$, and the largest orbit reaches it at every point. (vi)~A lattice with
+$|t| > 2$ is rejected.}%
+\ja{ノートブックでは，四極磁石とドリフトスペースの FODO セルと，複合型偏向磁石（$K_x = h^2 + k$，$K_y = -k$）を含むセルの
+2 つの周期ラティスについて，両平面で結果を確認している。以下がすべて成り立つ。(i)~$\det\mathbf{M}_0 = 1$ であり，
+\eqref{eq:twiss_from_M0} の $\beta_0$，$\alpha_0$，$\mu$ が固有ベクトルを再現する。(ii)~\eqref{eq:beta_prop} による
+$\beta(s)$ は周期的で正であり，\eqref{eq:beta_ode} の残差は区間内で任意の $\beta_0$，$\alpha_0$ に対して記号的に
+ゼロになる。(iii)~1 周期にわたる $\int ds/\beta$ は $\mu$ に等しく，フロケ解の偏角も同じだけ進む。
+(iv)~\eqref{eq:hill} の直接数値積分は $\mathbf{M}_0$ と一致する。(v)~72 通りの初期位相について 300 周の追跡を行うと，
+不変量 \eqref{eq:cs_invariant} は $10^{-13}$ で保存され，$\sqrt{2J\beta}$ を超える軌道はなく，最大の軌道はすべての点で
+それに達する。(vi)~$|t| > 2$ のラティスは棄却される。}
+
+% Slides for this section.
+\slidetitle{\en{Checks}\ja{確認}}
+\slidepoint{\en{FODO cell and a combined-function bend cell, both planes}%
+            \ja{FODO セルと複合型偏向磁石を含むセル，両平面}}
+\slidepoint{\en{Beta equation, phase advance, and direct integration of Hill's equation agree}%
+            \ja{ベータ方程式，位相進み，ヒル方程式の直接積分が一致}}
+\slidepoint{\en{300-turn tracking: invariant conserved, envelope never exceeded and reached}%
+            \ja{300 周の追跡: 不変量は保存，包絡線は超えず，到達する}}
+
+\section{\en{Summary and open points}\ja{まとめと未解決の点}}
+
+\begin{itemize}
+  \item \en{Hill's equation $u'' + K(s)u = 0$ with periodic $K$ has bounded solutions with the Floquet property if and
+    only if $|\operatorname{tr}\mathbf{M}_0| < 2$ (the marginal case $\mathbf{M}_0 = \pm\mathbf{I}$ excluded).}%
+        \ja{周期的な $K$ を持つヒル方程式 $u'' + K(s)u = 0$ が，フロケ性を持つ有界な解を持つのは
+    $|\operatorname{tr}\mathbf{M}_0| < 2$ のときに限る（限界の場合 $\mathbf{M}_0 = \pm\mathbf{I}$ は除く）。}
+  \item \en{The Floquet solution is $w = \sqrt\beta\,e^{i\psi}$ with a periodic positive $\beta$ and $\psi' = 1/\beta$,
+    and the real orbits are $u = \sqrt{2J\beta}\cos(\psi + \phi_0)$.}%
+        \ja{フロケ解は $w = \sqrt\beta\,e^{i\psi}$（$\beta$ は周期的で正，$\psi' = 1/\beta$）であり，
+    実軌道は $u = \sqrt{2J\beta}\cos(\psi + \phi_0)$ である。}
+  \item \en{The envelope over all betatron phases is $\sqrt{2J\beta(s)}$, and
+    $\gamma u^2 + 2\alpha uu' + \beta u'^2 = 2J$.}%
+        \ja{すべてのベータトロン位相にわたる包絡線は $\sqrt{2J\beta(s)}$ であり，
+    $\gamma u^2 + 2\alpha uu' + \beta u'^2 = 2J$ である。}
+  \item \en{$\beta$, $\alpha$, $\gamma$, and $\mu$ follow from $\mathbf{M}_0$ alone and propagate with
+    $\mathbf{S}(s) = \mathbf{R}\mathbf{S}_0\mathbf{R}^\mathsf{T}$.}%
+        \ja{$\beta$，$\alpha$，$\gamma$，$\mu$ は $\mathbf{M}_0$ だけから決まり，
+    $\mathbf{S}(s) = \mathbf{R}\mathbf{S}_0\mathbf{R}^\mathsf{T}$ で伝播する。}
+\end{itemize}
+\en{Open points, outside this memo: dispersion and the closed orbit at $\delta \neq 0$ (the inhomogeneous solution of
+Hill's equation), chromaticity, coupled motion, edge focusing, and nonlinear elements.}%
+\ja{本メモの範囲外の未解決の点: $\delta \neq 0$ での分散と閉軌道（ヒル方程式の非斉次解），クロマティシティ，
+結合運動，エッジ集束，非線形要素。}
+
+% Slides for this section.
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidepoint{\en{Stable iff |tr M_0| < 2; Floquet solution w = sqrt(beta) exp(i psi)}%
+            \ja{安定 ⇔ |tr M_0| < 2。フロケ解 w = √β exp(iψ)}}
+\slidepoint{\en{Orbits u = sqrt(2 J beta) cos(psi + phi_0); envelope sqrt(2 J beta)}%
+            \ja{軌道 u = √(2Jβ) cos(ψ + φ_0)，包絡線 √(2Jβ)}}
+\slidepoint{\en{Not covered: dispersion, chromaticity, coupling, edge focusing, nonlinear elements}%
+            \ja{未対応: 分散，クロマティシティ，結合，エッジ集束，非線形要素}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}

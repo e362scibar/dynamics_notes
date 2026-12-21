@@ -21,6 +21,7 @@ Reference literature for all topics. Only this index (`README.md`) and the BibTe
 | `sagan2000erratum` | `PhysRevSTAB.3.059901.pdf` (link `sagan2000erratum.pdf`) | Erratum: Linear analysis of coupled lattices | David Sagan, David Rubin | 2000 | DOI [10.1103/PhysRevSTAB.3.059901](https://doi.org/10.1103/PhysRevSTAB.3.059901) (local copy) | Erratum to `sagan1999`. Publisher access terms not checked. | (none yet) |
 | `soutome2024` | `Skew-Q とカップリング.pdf` (link `soutome2024.pdf`) | Skew-Q とカップリング (Skew quadrupoles and coupling), internal slides, 27 pages | Koichi Soutome (romanization to verify) | 2024 | internal note, no DOI | Internal note in Japanese. Not published. Do not redistribute. | (none yet) |
 | `takao_coupling` | `coupling.pdf` (link `takao_coupling.pdf`) | Impact of Betatron Coupling, presentation slides, 19 pages | M. Takao | unknown | presentation, no DOI | Year, venue, and access status unknown. Provisional key. | (none yet) |
+| `courant1958` | not stored locally | Theory of the alternating-gradient synchrotron | Ernest D. Courant, Hartland S. Snyder | 1958 | DOI [10.1016/0003-4916(58)90012-5](https://doi.org/10.1016/0003-4916(58)90012-5) | Journal article. Access status not checked. | Memo 2026-014 |
 
 The DOIs for the three books were supplied by the author. The DOIs for the two Physical Review ST Accel. Beams entries were taken from the citation printed on the first page of each PDF. All DOIs resolve to the publisher pages. The edition and year of the books were partly inferred from the PDF metadata, so verify them before citing.
 

@@ -82,3 +82,8 @@ status = "active"
 slug = "exact_sector_bend"
 title = "Exact transfer map of a sector dipole magnet"
 status = "active"
+
+[documents."2026-014"]
+slug = "courant_snyder"
+title = "Courant-Snyder parametrization of the linear betatron motion in a periodic lattice: beta function and envelope"
+status = "active"

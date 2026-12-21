@@ -9,7 +9,9 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 
 | Key | English | Japanese | Forbidden | Note |
 |---|---|---|---|---|
+| `action` | action | アクション | — | Constant of the linear betatron motion, J = (gamma x^2 + 2 alpha x x' + beta x'^2)/2. |
 | `affine_map` | affine map | アフィン写像 | — | — |
+| `beta_function` | beta function | ベータ関数 | — | — |
 | `canonical` | canonical | 正準 | — | — |
 | `closed_orbit` | closed orbit | 閉軌道 | — | — |
 | `conjugate` | conjugate | 共役 | — | — |
@@ -21,9 +23,11 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `dispersion_function` | dispersion function | 分散関数 | — | D(s), the coefficient of the momentum deviation in the transverse position. The bare 分散 is the phenomenon. |
 | `drift_space` | drift space | ドリフトスペース | ドリフト空間, 自由空間 | — |
 | `energy_deviation` | energy deviation | エネルギー偏差 | — | — |
+| `envelope` | envelope | 包絡線 | — | Upper bound of the orbit over all betatron phases. Not to be confused with the beam envelope (sigma matrix). |
 | `equation_of_motion` | equation of motion | 運動方程式 | — | — |
 | `equilibrium_point` | equilibrium point | 平衡点 | — | — |
 | `expansion` | expansion | 展開 | — | Taylor or series expansion. Write 2 次まで展開 for expansion to second order. |
+| `floquet_theorem` | Floquet theorem | フロケの定理 | — | — |
 | `focal_length` | focal length | 焦点距離 | — | — |
 | `focusing` | focusing | 集束 | 収束 | 集束 for beam focusing. 収束 is for numerical convergence. |
 | `frenet_serret_frame` | Frenet-Serret frame | Frenet-Serret 座標系 | 標構 | 標構 is a correct translation of moving frame but reads as jargon here. Use 座標系. |
@@ -47,9 +51,11 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `octupole_magnet` | octupole magnet | 八極磁石 | — | — |
 | `off_momentum` | off-momentum particle | 運動量の異なる粒子 | — | A particle with delta != 0. Its orbit differs from the reference orbit by the dispersion. |
 | `offset_quadrupole_magnet` | offset quadrupole magnet | オフセットした四極磁石 | — | — |
+| `one_turn_matrix` | one-turn matrix | 一周転送行列 | — | Transfer matrix over one period of the lattice. |
 | `particular_solution` | particular solution | 特解 | — | A solution of the inhomogeneous equation. The general solution is the sum of a particular solution and the homogeneous solution. |
 | `path_length` | path length | 経路長 | — | — |
 | `periodic_dispersion` | periodic dispersion | 周期分散 | — | The dispersion of a ring, periodic in s. |
+| `phase_advance` | phase advance | 位相進み | — | Also used for the betatron phase advance per turn. |
 | `quadrupole_magnet` | quadrupole magnet | 四極磁石 | — | — |
 | `reference_orbit` | reference orbit | 基準軌道 | — | — |
 | `sector_dipole_magnet` | sector dipole magnet | 扇型偏向磁石 | セクター偏向磁石, セクター型偏向磁石 | A dipole magnet whose end faces are perpendicular to the reference orbit, so there is no edge focusing. |

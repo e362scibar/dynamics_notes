@@ -268,3 +268,31 @@ ja = "閉軌道"
 en = "periodic dispersion"
 ja = "周期分散"
 note = "The dispersion of a ring, periodic in s."
+
+[terms.beta_function]
+en = "beta function"
+ja = "ベータ関数"
+
+[terms.phase_advance]
+en = "phase advance"
+ja = "位相進み"
+note = "Also used for the betatron phase advance per turn."
+
+[terms.one_turn_matrix]
+en = "one-turn matrix"
+ja = "一周転送行列"
+note = "Transfer matrix over one period of the lattice."
+
+[terms.envelope]
+en = "envelope"
+ja = "包絡線"
+note = "Upper bound of the orbit over all betatron phases. Not to be confused with the beam envelope (sigma matrix)."
+
+[terms.action]
+en = "action"
+ja = "アクション"
+note = "Constant of the linear betatron motion, J = (gamma x^2 + 2 alpha x x' + beta x'^2)/2."
+
+[terms.floquet_theorem]
+en = "Floquet theorem"
+ja = "フロケの定理"
