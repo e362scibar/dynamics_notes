@@ -318,22 +318,55 @@ $\mathbf{v} = \sqrt{\beta_0}\,\big(1,\ (-\alpha_0 + i)/\beta_0\big)^\mathsf{T}$ 
 lattice and not of the particle. The Twiss parameters at another point are obtained from $w(s) = \mathbf{R}\,\mathbf{v}$
 with $\mathbf{R} = \mathbf{M}(s, s_0)$, which gives $\beta = |w|^2$, or from the invariance of the ellipse
 \eqref{eq:cs_invariant}, which gives $\mathbf{S}(s) = \mathbf{R}\,\mathbf{S}_0\,\mathbf{R}^\mathsf{T}$ with
-$\mathbf{S} = \begin{pmatrix} \beta & -\alpha \\ -\alpha & \gamma \end{pmatrix}$. For example}%
+$\mathbf{S} = \begin{pmatrix} \beta & -\alpha \\ -\alpha & \gamma \end{pmatrix}$. Written out,}%
 \ja{ここで $\beta_0 > 0$ となるよう $\sin\mu$ は $R_{12}$ と同符号にとる。したがってベータ関数は粒子ではなくラティスの
 性質である。別の点でのツイスパラメータは，$\mathbf{R} = \mathbf{M}(s, s_0)$ として $w(s) = \mathbf{R}\,\mathbf{v}$ から
 $\beta = |w|^2$ として，あるいは楕円 \eqref{eq:cs_invariant} の不変性から
 $\mathbf{S}(s) = \mathbf{R}\,\mathbf{S}_0\,\mathbf{R}^\mathsf{T}$（$\mathbf{S} = \begin{pmatrix} \beta & -\alpha \\ -\alpha &
-\gamma \end{pmatrix}$）として得られる。例えば}
-\begin{equation}
-  \beta(s) = R_{11}^2\beta_0 - 2R_{11}R_{12}\alpha_0 + R_{12}^2\gamma_0 ,
-  \label{eq:beta_prop}
-\end{equation}
-\en{and similarly for $\alpha$ and $\gamma$. The one-turn matrix at $s$ keeps the form \eqref{eq:M0_form} with the
+\gamma \end{pmatrix}$）として得られる。成分を書き下すと}
+\begin{align}
+  \beta(s)  &= R_{11}^2\beta_0 - 2R_{11}R_{12}\alpha_0 + R_{12}^2\gamma_0 , \label{eq:beta_prop} \\
+  \alpha(s) &= -R_{11}R_{21}\beta_0 + (R_{11}R_{22} + R_{12}R_{21})\alpha_0 - R_{12}R_{22}\gamma_0 ,
+                \label{eq:alpha_prop} \\
+  \gamma(s) &= R_{21}^2\beta_0 - 2R_{21}R_{22}\alpha_0 + R_{22}^2\gamma_0 , \label{eq:gamma_prop}
+\end{align}
+\en{where $R_{ij}$ are the elements of $\mathbf{R} = \mathbf{M}(s, s_0)$. The one-turn matrix at $s$ keeps the form \eqref{eq:M0_form} with the
 propagated parameters. The phase is $\psi(s) = \int_{s_0}^{s} ds'/\beta(s')$, and the phase advance per turn is
 $\mu = \int_{s_0}^{s_0+L} ds/\beta$, which fixes the integer multiple of $2\pi$ left open in the previous section.}%
-\ja{$\alpha$，$\gamma$ も同様である。$s$ での一周転送行列は，伝播したパラメータで形 \eqref{eq:M0_form} を保つ。
+\ja{ここで $R_{ij}$ は $\mathbf{R} = \mathbf{M}(s, s_0)$ の要素である。$s$ での一周転送行列は，伝播したパラメータで形 \eqref{eq:M0_form} を保つ。
 位相は $\psi(s) = \int_{s_0}^{s} ds'/\beta(s')$ であり，1 周あたりの位相進みは $\mu = \int_{s_0}^{s_0+L} ds/\beta$ で，
 前節で残した $2\pi$ の整数倍はこれで決まる。}
+
+\en{Conversely, the transfer matrix itself is written with the Twiss parameters and the phase advance. By
+\eqref{eq:u_sol} and \eqref{eq:up_sol}, $(u, u')^\mathsf{T} = \mathbf{C}(s)\,(X, Y)^\mathsf{T}$ with
+$\mathbf{C} = \begin{pmatrix} \sqrt\beta & 0 \\ -\alpha/\sqrt\beta & 1/\sqrt\beta \end{pmatrix}$ and
+$(X, Y) = \sqrt{2J}\,\big(\cos(\psi + \phi_0),\, -\sin(\psi + \phi_0)\big)$. From $s_0$ to $s$ the vector $(X, Y)$ is
+rotated by $\Delta\psi = \psi(s) - \psi(s_0)$, so
+$\mathbf{M}(s, s_0) = \mathbf{C}(s)\begin{pmatrix} \cos\Delta\psi & \sin\Delta\psi \\ -\sin\Delta\psi & \cos\Delta\psi
+\end{pmatrix}\mathbf{C}(s_0)^{-1}$, that is}%
+\ja{逆に，転送行列そのものもツイスパラメータと位相進みで書ける。\eqref{eq:u_sol}，\eqref{eq:up_sol} から
+$(u, u')^\mathsf{T} = \mathbf{C}(s)\,(X, Y)^\mathsf{T}$ であり，
+$\mathbf{C} = \begin{pmatrix} \sqrt\beta & 0 \\ -\alpha/\sqrt\beta & 1/\sqrt\beta \end{pmatrix}$，
+$(X, Y) = \sqrt{2J}\,\big(\cos(\psi + \phi_0),\, -\sin(\psi + \phi_0)\big)$ である。$s_0$ から $s$ までの間に
+ベクトル $(X, Y)$ は $\Delta\psi = \psi(s) - \psi(s_0)$ だけ回転するので，
+$\mathbf{M}(s, s_0) = \mathbf{C}(s)\begin{pmatrix} \cos\Delta\psi & \sin\Delta\psi \\ -\sin\Delta\psi & \cos\Delta\psi
+\end{pmatrix}\mathbf{C}(s_0)^{-1}$，すなわち}
+\begin{equation}
+  \begin{aligned}
+    R_{11} &= \sqrt{\beta/\beta_0}\,(\cos\Delta\psi + \alpha_0\sin\Delta\psi), \\
+    R_{12} &= \sqrt{\beta\beta_0}\,\sin\Delta\psi , \\
+    R_{21} &= \frac{(\alpha_0 - \alpha)\cos\Delta\psi - (1 + \alpha\alpha_0)\sin\Delta\psi}{\sqrt{\beta\beta_0}}, \\
+    R_{22} &= \sqrt{\beta_0/\beta}\,(\cos\Delta\psi - \alpha\sin\Delta\psi) ,
+  \end{aligned}
+  \label{eq:M_twiss}
+\end{equation}
+\en{where $R_{ij}$ are the elements of $\mathbf{M}(s, s_0)$, $\beta$ and $\alpha$ are the values at $s$, and $\beta_0$ and $\alpha_0$ those at $s_0$. The parameter $\gamma$
+does not appear explicitly, because $\gamma = (1 + \alpha^2)/\beta$. After one period, $s = s_0 + L$, the Twiss
+parameters repeat and $\Delta\psi = \mu$, so \eqref{eq:M_twiss} reduces to the one-turn matrix \eqref{eq:M0_form},
+which contains $\gamma_0$.}%
+\ja{ここで $R_{ij}$ は $\mathbf{M}(s, s_0)$ の要素，$\beta$，$\alpha$ は $s$ での値，$\beta_0$，$\alpha_0$ は $s_0$ での値である。$\gamma = (1 + \alpha^2)/\beta$
+なので $\gamma$ は陽には現れない。1 周期後 $s = s_0 + L$ ではツイスパラメータが元に戻り $\Delta\psi = \mu$ となるので，
+\eqref{eq:M_twiss} は，$\gamma_0$ を含む一周転送行列 \eqref{eq:M0_form} に帰着する。}
 
 % Slides for this section.
 \slidetitle{\en{Twiss parameters from the one-turn matrix}\ja{一周転送行列からのツイスパラメータ}}
@@ -341,7 +374,13 @@ $\mu = \int_{s_0}^{s_0+L} ds/\beta$, which fixes the integer multiple of $2\pi$ 
 \slidemath{\cos\mu = \tfrac{1}{2}(R_{11} + R_{22}), \quad \beta_0 = R_{12}/\sin\mu}
 \slidepoint{\en{sin mu has the sign of R12 so that beta > 0}%
             \ja{β > 0 となるよう sin μ は R12 と同符号}}
-\slidemath{\mathbf{S}(s) = \mathbf{R}\,\mathbf{S}_0\,\mathbf{R}^\mathsf{T}}
+\slidemath{\mathbf{S}(s) = \mathbf{R}\,\mathbf{S}_0\,\mathbf{R}^\mathsf{T}, \quad \mathbf{S} = \begin{pmatrix} \beta & -\alpha \\ -\alpha & \gamma \end{pmatrix}}
+\slidetitle{\en{Transfer matrix in the Twiss parameters}\ja{ツイスパラメータによる転送行列}}
+\slidemath{R_{11} = \sqrt{\beta/\beta_0}\,(\cos\Delta\psi + \alpha_0\sin\Delta\psi), \quad R_{12} = \sqrt{\beta\beta_0}\,\sin\Delta\psi}
+\slidemath{R_{21} = \frac{(\alpha_0 - \alpha)\cos\Delta\psi - (1 + \alpha\alpha_0)\sin\Delta\psi}{\sqrt{\beta\beta_0}}}
+\slidemath{\qquad R_{22} = \sqrt{\beta_0/\beta}\,(\cos\Delta\psi - \alpha\sin\Delta\psi)}
+\slidepoint{\en{After one period Delta psi = mu: M_0 = cos mu I + sin mu N_0}%
+            \ja{1 周期後 Δψ = μ: M_0 = cos μ I + sin μ N_0}}
 
 \section{\en{Checks}\ja{確認}}
 
@@ -353,7 +392,8 @@ for any $\beta_0$ and $\alpha_0$. (iii)~$\int ds/\beta$ over one period equals $
 solution advances by the same amount. (iv)~A direct numerical integration of \eqref{eq:hill} agrees with
 $\mathbf{M}_0$. (v)~In a tracking of 300 turns for 72 initial phases, the invariant \eqref{eq:cs_invariant} is conserved to
 $10^{-13}$, no orbit exceeds $\sqrt{2J\beta}$, and the largest orbit reaches it at every point. (vi)~A lattice with
-$|t| > 2$ is rejected.}%
+$|t| > 2$ is rejected. (vii)~\eqref{eq:M_twiss}, built from $\beta$, $\alpha$, and $\psi(s) - \psi(s_0)$, reproduces
+$\mathbf{M}(s, s_0)$ along the lattice.}%
 \ja{ノートブックでは，四極磁石とドリフトスペースの FODO セルと，複合型偏向磁石（$K_x = h^2 + k$，$K_y = -k$）を含むセルの
 2 つの周期ラティスについて，両平面で結果を確認している。以下がすべて成り立つ。(i)~$\det\mathbf{M}_0 = 1$ であり，
 \eqref{eq:twiss_from_M0} の $\beta_0$，$\alpha_0$，$\mu$ が固有ベクトルを再現する。(ii)~\eqref{eq:beta_prop} による
@@ -361,7 +401,8 @@ $\beta(s)$ は周期的で正であり，\eqref{eq:beta_ode} の残差は区間�
 ゼロになる。(iii)~1 周期にわたる $\int ds/\beta$ は $\mu$ に等しく，フロケ解の偏角も同じだけ進む。
 (iv)~\eqref{eq:hill} の直接数値積分は $\mathbf{M}_0$ と一致する。(v)~72 通りの初期位相について 300 周の追跡を行うと，
 不変量 \eqref{eq:cs_invariant} は $10^{-13}$ で保存され，$\sqrt{2J\beta}$ を超える軌道はなく，最大の軌道はすべての点で
-それに達する。(vi)~$|t| > 2$ のラティスは棄却される。}
+それに達する。(vi)~$|t| > 2$ のラティスは棄却される。(vii)~$\beta$，$\alpha$，$\psi(s) - \psi(s_0)$ から作った \eqref{eq:M_twiss} は，
+ラティスに沿った $\mathbf{M}(s, s_0)$ を再現する。}
 
 % Slides for this section.
 \slidetitle{\en{Checks}\ja{確認}}

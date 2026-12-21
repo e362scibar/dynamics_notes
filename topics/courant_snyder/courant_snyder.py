@@ -386,11 +386,35 @@ assert sp.simplify(disc - (2 * J * beta_s - u_sym**2)) == 0
 # $\mathbf{S} = \begin{pmatrix} \beta & -\alpha \\ -\alpha & \gamma \end{pmatrix}$, that is
 #
 # $$
-# \beta = R_{11}^2\beta_0 - 2R_{11}R_{12}\alpha_0 + R_{12}^2\gamma_0 ,
+# \begin{aligned}
+# \beta &= R_{11}^2\beta_0 - 2R_{11}R_{12}\alpha_0 + R_{12}^2\gamma_0 , \\
+# \alpha &= -R_{11}R_{21}\beta_0 + (R_{11}R_{22} + R_{12}R_{21})\alpha_0 - R_{12}R_{22}\gamma_0 , \\
+# \gamma &= R_{21}^2\beta_0 - 2R_{21}R_{22}\alpha_0 + R_{22}^2\gamma_0 .
+# \end{aligned}
 # $$
 #
-# and similarly for $\alpha$ and $\gamma$. The phase is $\psi(s) = \int_{s_0}^{s} ds'/\beta(s')$ and the phase advance
+# The phase is $\psi(s) = \int_{s_0}^{s} ds'/\beta(s')$ and the phase advance
 # per turn is $\mu = \int_{s_0}^{s_0 + L} ds/\beta$, which fixes the integer multiple of $2\pi$.
+#
+# **The transfer matrix in the Twiss parameters.** The orbit and its slope are $(u, u')^\mathsf{T} = \mathbf{C}(s)\,
+# (X, Y)^\mathsf{T}$ with
+# $\mathbf{C} = \begin{pmatrix} \sqrt\beta & 0 \\ -\alpha/\sqrt\beta & 1/\sqrt\beta \end{pmatrix}$ and
+# $(X, Y) = \sqrt{2J}\,(\cos(\psi + \phi_0), -\sin(\psi + \phi_0))$. Between $s_0$ and $s$ the vector $(X, Y)$ is
+# rotated by $\Delta\psi = \psi(s) - \psi(s_0)$, so $\mathbf{M}(s, s_0) = \mathbf{C}(s)\,
+# \begin{pmatrix} \cos\Delta\psi & \sin\Delta\psi \\ -\sin\Delta\psi & \cos\Delta\psi \end{pmatrix}\,
+# \mathbf{C}(s_0)^{-1}$, that is
+#
+# $$
+# \mathbf{M}(s, s_0) = \begin{pmatrix}
+# \sqrt{\beta/\beta_0}\,(\cos\Delta\psi + \alpha_0\sin\Delta\psi) & \sqrt{\beta\beta_0}\,\sin\Delta\psi \\
+# \dfrac{(\alpha_0 - \alpha)\cos\Delta\psi - (1 + \alpha\alpha_0)\sin\Delta\psi}{\sqrt{\beta\beta_0}} &
+# \sqrt{\beta_0/\beta}\,(\cos\Delta\psi - \alpha\sin\Delta\psi)
+# \end{pmatrix}.
+# $$
+#
+# Here $\beta, \alpha$ are the values at $s$ and $\beta_0, \alpha_0$ those at $s_0$; $\gamma = (1 + \alpha^2)/\beta$ is
+# not needed explicitly. After one period, $s = s_0 + L$, the Twiss parameters repeat and $\Delta\psi = \mu$, so
+# the matrix reduces to $\mathbf{M}_0 = \cos\mu\,\mathbf{I} + \sin\mu\,\mathbf{N}_0$, which contains $\gamma_0$.
 
 # %%
 N0 = sp.Matrix([[alpha, beta_pos], [-(1 + alpha**2) / beta_pos, -alpha]])
@@ -421,17 +445,52 @@ S0 = sp.Matrix([[beta0_, -alpha0], [-alpha0, gamma0_]])
 S1 = sp.simplify(R_gen * S0 * R_gen.T)
 beta_prop = q11**2 * beta0_ - 2 * q11 * q12 * alpha0 + q12**2 * gamma0_
 display(sp.Eq(sp.Symbol("beta(s)"), beta_prop))
+alpha_prop = -q11 * q21 * beta0_ + (q11 * q22 + q12 * q21) * alpha0 - q12 * q22 * gamma0_
+gamma_prop = q21**2 * beta0_ - 2 * q21 * q22 * alpha0 + q22**2 * gamma0_
+display(sp.Eq(sp.Symbol("alpha(s)"), alpha_prop), sp.Eq(sp.Symbol("gamma(s)"), gamma_prop))
 assert sp.simplify(S1[0, 0] - beta_prop) == 0
+assert sp.simplify(-S1[0, 1] - alpha_prop) == 0
+assert sp.simplify(S1[1, 1] - gamma_prop) == 0
 # beta = |w|^2 with w = R v gives the same expression when gamma0 = (1 + alpha0^2)/beta0.
 v_prop = R_gen * sp.Matrix([1, (-alpha0 + sp.I) / beta0_]) * sp.sqrt(beta0_)
 beta_from_w = sp.expand_complex(v_prop[0] * sp.conjugate(v_prop[0]))
-assert sp.simplify(beta_from_w - beta_prop.subs(gamma0_, (1 + alpha0**2) / beta0_)) == 0
-# The one-turn matrix at s keeps the same form with the propagated parameters: R M0 R^-1 = cos mu I + sin mu N(s).
 gamma0_expr = (1 + alpha0**2) / beta0_
+assert sp.simplify(beta_from_w - beta_prop.subs(gamma0_, gamma0_expr)) == 0
+# alpha = -beta'/2 and gamma = (1 + alpha^2)/beta hold for the propagated values (R22 from det R = 1).
+assert sp.simplify((1 + alpha_prop**2) / beta_prop - gamma_prop).subs(gamma0_, gamma0_expr).simplify() == 0
+# The one-turn matrix at s keeps the same form with the propagated parameters: R M0 R^-1 = cos mu I + sin mu N(s).
 M0_form0 = M0_form.subs({alpha: alpha0, beta_pos: beta0_})
 N_s = sp.Matrix([[-S1[0, 1], S1[0, 0]], [-S1[1, 1], S1[0, 1]]]).subs(gamma0_, gamma0_expr)
 M0_s = R_gen * M0_form0 * R_gen.inv()
 assert sp.simplify(M0_s - (sp.cos(mu) * sp.eye(2) + sp.sin(mu) * N_s)) == sp.zeros(2, 2)
+
+# M(s, s0) in terms of beta, alpha, beta0, alpha0 and Delta psi.
+dpsi = sp.Symbol("Delta_psi", real=True)
+sqrt_bb = sp.sqrt(beta_s * beta0_)
+M_twiss = sp.Matrix([
+    [sp.sqrt(beta_s / beta0_) * (sp.cos(dpsi) + alpha0 * sp.sin(dpsi)), sqrt_bb * sp.sin(dpsi)],
+    [((alpha0 - alpha_s) * sp.cos(dpsi) - (1 + alpha_s * alpha0) * sp.sin(dpsi)) / sqrt_bb,
+     sp.sqrt(beta0_ / beta_s) * (sp.cos(dpsi) - alpha_s * sp.sin(dpsi))],
+])
+display(sp.Eq(sp.MatrixSymbol("M", 2, 2), M_twiss, evaluate=False))
+
+
+def twiss_c_matrix(beta_value, alpha_value) -> sp.Matrix:
+    """Return C with (u, u') = C (X, Y), where (X, Y) = sqrt(2J) (cos(psi + phi0), -sin(psi + phi0))."""
+    return sp.Matrix([[sp.sqrt(beta_value), 0], [-alpha_value / sp.sqrt(beta_value), 1 / sp.sqrt(beta_value)]])
+
+
+rotation = sp.Matrix([[sp.cos(dpsi), sp.sin(dpsi)], [-sp.sin(dpsi), sp.cos(dpsi)]])
+assert sp.simplify(M_twiss - twiss_c_matrix(beta_s, alpha_s) * rotation * twiss_c_matrix(beta0_, alpha0).inv()) == sp.zeros(2, 2)
+assert sp.simplify(M_twiss.det() - 1) == 0
+# s = s0: the identity.
+assert sp.simplify(M_twiss.subs({beta_s: beta0_, alpha_s: alpha0, dpsi: 0})) == sp.eye(2)
+# One period: beta and alpha repeat and Delta psi = mu, which gives the form (cos mu I + sin mu N0).
+assert sp.simplify(M_twiss.subs({beta_s: beta0_, alpha_s: alpha0, dpsi: mu}) - M0_form0) == sp.zeros(2, 2)
+# It reproduces the propagation of the Twiss parameters, S(s) = M S0 M^T, with gamma = (1 + alpha^2)/beta.
+S_s = sp.Matrix([[beta_s, -alpha_s], [-alpha_s, (1 + alpha_s**2) / beta_s]])
+S0_twiss = sp.Matrix([[beta0_, -alpha0], [-alpha0, gamma0_expr]])
+assert sp.simplify(M_twiss * S0_twiss * M_twiss.T - S_s) == sp.zeros(2, 2)
 
 # %% [markdown]
 # ## 9. Checks with periodic lattices
@@ -548,6 +607,16 @@ for name, lattice in LATTICES.items():
         psi_arg = np.unwrap(np.angle(w_grid[:, 0]))
         assert abs((psi_arg[-1] - psi_arg[0]) - mu_value) < SYMBOLIC_TOL
         assert np.allclose(np.abs(w_grid[:, 0]) ** 2, beta_grid, rtol=SYMBOLIC_TOL)
+        # M(s, s0) from beta, alpha, and the phase advance reproduces the propagation matrices (Sec. 8)
+        dpsi_grid = psi_arg - psi_arg[0]
+        root_bb = np.sqrt(beta_grid * beta0_value)
+        r_twiss = np.empty_like(r_grid)
+        r_twiss[:, 0, 0] = np.sqrt(beta_grid / beta0_value) * (np.cos(dpsi_grid) + alpha0_value * np.sin(dpsi_grid))
+        r_twiss[:, 0, 1] = root_bb * np.sin(dpsi_grid)
+        r_twiss[:, 1, 0] = ((alpha0_value - alpha_grid) * np.cos(dpsi_grid)
+                            - (1.0 + alpha_grid * alpha0_value) * np.sin(dpsi_grid)) / root_bb
+        r_twiss[:, 1, 1] = np.sqrt(beta0_value / beta_grid) * (np.cos(dpsi_grid) - alpha_grid * np.sin(dpsi_grid))
+        assert np.allclose(r_twiss, r_grid, rtol=1.0e-7, atol=1.0e-8)
         # the Floquet property w(s0 + L) = exp(i mu) w(s0)
         assert abs(w_grid[-1, 0] - np.exp(1j * mu_value) * w_grid[0, 0]) < SYMBOLIC_TOL
         # beta equation by finite differences of the beta computed from the matrices (interior points only)
