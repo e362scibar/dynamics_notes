@@ -1,0 +1,321 @@
+% topics/thin_quadrupole_perturbation/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-016}
+
+\title{\en{Green functions of the tune shift and the beta-function change caused by a thin quadrupole magnet}%
+       \ja{薄肉四極磁石によるチューンシフトとベータ関数の変化の Green 関数}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+% Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
+\slidetitle{\en{Green functions of the tune shift and the beta-function change caused by a thin quadrupole magnet}%
+            \ja{薄肉四極磁石によるチューンシフトとベータ関数の変化の Green 関数}}
+\slidepoint{\en{One thin quadrupole changes the tune and the beta function around the ring}%
+            \ja{薄肉四極 1 個がチューンとリング全周のベータ関数を変える}}
+\slidepoint{\en{Closed forms with beta function, betatron phase, and tune}%
+            \ja{ベータ関数，ベータトロン位相，チューンによる閉形式}}
+\slidenote{\en{First-order Green functions, plus the exact closed forms for one thin quadrupole. Checked with sympy and a thin-lens FODO ring.}%
+           \ja{1 次の Green 関数と，薄肉四極 1 個の厳密な閉形式を示す。sympy と薄肉レンズ FODO リングで確認している。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{A thin quadrupole magnet of integrated strength $K = k\,l$ at one place $s_0$ of a storage ring changes the betatron
+tune by $\Delta\nu$ and the beta function by $\Delta\beta(s)$ around the whole ring. To first order in $K$ both are
+proportional to $K$,}%
+\ja{蓄積リングの 1 ヶ所 $s_0$ に積分強度 $K = k\,l$ の薄肉四極磁石を置くと，ベータトロンチューンが $\Delta\nu$，
+ベータ関数が全周にわたって $\Delta\beta(s)$ だけ変化する。$K$ の 1 次の範囲では，どちらも $K$ に比例し，}
+\begin{equation}
+  \Delta\nu = G_\nu\,K, \qquad \frac{\Delta\beta(s)}{\beta(s)} = G_\beta(s;s_0)\,K .
+  \label{eq:def_G}
+\end{equation}
+\en{The functions $G_\nu$ and $G_\beta$ are the Green functions of the tune shift and of the beta-function change (beta
+beat). This memo derives them in closed form with the beta function, the betatron phase advance, and the betatron tune,
+together with the exact closed forms for one thin quadrupole magnet. It follows the construction of the Green function of
+the closed-orbit distortion \cite{2026-015} and uses the Courant--Snyder notation of \cite{2026-014}. The results are
+standard (see \cite{lee2019,wiedemann2015}); the page-level content of those references has not been re-checked against
+this memo. The derivation is verified with sympy in the companion notebook
+\texttt{thin\_quadrupole\_perturbation.py}, and the results are checked numerically against a thin-lens FODO ring.}%
+\ja{関数 $G_\nu$，$G_\beta$ が，それぞれチューンシフトとベータ関数の変化（ベータビート）の Green 関数である。本メモでは，これらを
+ベータ関数，ベータトロン位相進み，ベータトロンチューンを用いた閉じた式として導き，薄肉四極磁石 1 個に対する厳密な閉じた式も示す。
+構成は閉軌道のひずみの Green 関数 \cite{2026-015} に倣い，記号は \cite{2026-014} の Courant--Snyder 形式に従う。結果は標準的なものであり
+（\cite{lee2019,wiedemann2015} を参照），それらの文献の該当ページの内容は本メモ執筆時に再確認していない。導出は付随するノートブック
+\texttt{thin\_quadrupole\_perturbation.py} で sympy により検証し，結果は薄肉レンズ FODO リングとも数値的に比較している。}
+
+\en{The following assumptions hold throughout.}%
+\ja{以下の仮定を全体で用いる。}
+\begin{itemize}
+  \item \en{Transverse motion only, with no $x$--$y$ coupling. The horizontal plane is written out, with $K > 0$ for
+    focusing in $x$. The vertical plane has the same form with $K \to -K$ and $\beta_y$, $\psi_y$, $\nu_y$.}%
+        \ja{横方向の運動のみで，$x$--$y$ 結合はない。水平方向を書き下し，$x$ 方向に集束するとき $K > 0$ とする。鉛直方向は
+    $K \to -K$ とし，$\beta_y$，$\psi_y$，$\nu_y$ を用いた同じ形になる。}
+  \item \en{Static magnetic field (no RF). The quadrupole is thin, with the transfer matrix
+    $\mathbf{Q} = \begin{pmatrix} 1 & 0 \\ -K & 1\end{pmatrix}$, the limit $l \to 0$ with $K = kl$ fixed of the quadrupole
+    magnet of \cite{2026-002}.}%
+        \ja{静磁場のみ（RF なし）。四極磁石は薄肉であり，転送行列は
+    $\mathbf{Q} = \begin{pmatrix} 1 & 0 \\ -K & 1\end{pmatrix}$ である。これは \cite{2026-002} の四極磁石の，$K = kl$ を一定にした
+    $l \to 0$ の極限である。}
+  \item \en{The ring is stable before and after the perturbation, and the tune is not an integer.}%
+        \ja{リングは摂動の前後で安定であり，チューンは整数ではない。}
+\end{itemize}
+
+% Slides for this section.
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidepoint{\en{Thin quadrupole K = k l at s_0; K > 0 focuses in x}%
+            \ja{s_0 の薄肉四極 K = k l。x で集束のとき K > 0}}
+\slidemath{\Delta\nu = G_\nu\,K, \qquad \frac{\Delta\beta(s)}{\beta(s)} = G_\beta(s;s_0)\,K}
+\slidepoint{\en{Uncoupled, static field; the vertical plane has K -> -K}%
+            \ja{非結合，静磁場。鉛直方向は K → -K}}
+
+\section{\en{Perturbed one-turn matrix and the exact tune}\ja{摂動後の 1 周転送行列と厳密なチューン}}
+\label{sec:exact_tune}
+
+\en{Let $\mathbf{M}_0 = \mathbf{I}\cos\mu + \mathbf{J}_0\sin\mu$, with $\mu = 2\pi\nu$, be the one-turn matrix that starts at
+$s_0$ just before the quadrupole \cite{2026-014}. With the quadrupole inserted, one turn is
+$\mathbf{M}_0' = \mathbf{M}_0\mathbf{Q}$. Its $(1,2)$ element is not changed, $M'_{0,12} = M_{0,12} = \beta_0\sin\mu$, and
+$\det\mathbf{M}_0' = 1$. The trace gives}%
+\ja{$\mathbf{M}_0 = \mathbf{I}\cos\mu + \mathbf{J}_0\sin\mu$（$\mu = 2\pi\nu$）を，四極磁石の直前の $s_0$ から始まる 1 周転送行列とする
+\cite{2026-014}。四極磁石を挿入すると，1 周は $\mathbf{M}_0' = \mathbf{M}_0\mathbf{Q}$ になる。$(1,2)$ 要素は変わらず
+$M'_{0,12} = M_{0,12} = \beta_0\sin\mu$ であり，$\det\mathbf{M}_0' = 1$ である。トレースから}
+\begin{equation}
+  \operatorname{tr}\mathbf{M}_0' = 2\cos\mu - K\beta_0\sin\mu
+  \quad\Longrightarrow\quad
+  \cos 2\pi(\nu + \Delta\nu) = \cos 2\pi\nu - \frac{K\beta_0}{2}\sin 2\pi\nu ,
+  \label{eq:exact_tune}
+\end{equation}
+\en{where $\beta_0 = \beta(s_0)$. This is exact for one thin quadrupole magnet. The perturbed ring is stable when the right-hand side lies in
+$(-1, 1)$.}%
+\ja{が得られる。ここで $\beta_0 = \beta(s_0)$ である。これは薄肉四極磁石 1 個に対して厳密である。右辺が $(-1, 1)$ の範囲にあれば，
+摂動後のリングは安定である。}
+
+% Slides for this section.
+\slidetitle{\en{Exact tune for one thin quadrupole}\ja{薄肉四極 1 個の厳密なチューン}}
+\slidemath{\mathbf{M}_0' = \mathbf{M}_0\mathbf{Q}, \qquad M'_{0,12} = \beta_0\sin 2\pi\nu}
+\slidemath{\cos 2\pi(\nu + \Delta\nu) = \cos 2\pi\nu - \frac{K\beta_0}{2}\sin 2\pi\nu}
+
+\section{\en{Green function of the tune shift}\ja{チューンシフトの Green 関数}}
+\label{sec:tune}
+
+\en{Write $\varepsilon = K\beta_0/2$ and $\mu' = \mu + \Delta\mu$. Expanding \eqref{eq:exact_tune} gives
+$\Delta\mu\sin\mu + \tfrac{1}{2}\Delta\mu^2\cos\mu + \dots = \varepsilon\sin\mu$, so}%
+\ja{$\varepsilon = K\beta_0/2$，$\mu' = \mu + \Delta\mu$ とおく。式 \eqref{eq:exact_tune} を展開すると
+$\Delta\mu\sin\mu + \tfrac{1}{2}\Delta\mu^2\cos\mu + \dots = \varepsilon\sin\mu$ であり，}
+\begin{equation}
+  \Delta\mu = \varepsilon - \frac{\varepsilon^2}{2}\cot\mu + O(\varepsilon^3) .
+  \label{eq:dmu_series}
+\end{equation}
+\en{The first order, $\Delta\nu = \Delta\mu/2\pi$, is the Green function of the tune shift:}%
+\ja{となる。1 次の項 $\Delta\nu = \Delta\mu/2\pi$ が，チューンシフトの Green 関数を与える。}
+\begin{equation}
+  \boxed{\;\Delta\nu = G_\nu K, \qquad G_\nu = \frac{\beta(s_0)}{4\pi} \;}
+  \label{eq:G_nu}
+\end{equation}
+\en{In the vertical plane $\Delta\nu_y = -\beta_y(s_0)K/4\pi$. The Green function does not depend on the phase or the tune. For several
+quadrupoles, or a distribution $K(s)$ along the ring, the first-order shifts add up:
+$\Delta\nu = \sum_j \beta_j K_j/4\pi$ and $\Delta\nu = \frac{1}{4\pi}\oint \beta(s)\,k(s)\,\mathrm{d}s$. The first-order
+formula holds when $|\varepsilon| \ll |\sin\mu|$ (see \eqref{eq:dmu_series}); near a half-integer tune,
+$\sin 2\pi\nu \to 0$, it breaks down, and the exact form \eqref{eq:exact_tune} must be used.}%
+\ja{鉛直方向では $\Delta\nu_y = -\beta_y(s_0)K/4\pi$ である。この Green 関数は位相にもチューンにも依存しない。複数の四極磁石，あるいは
+リングに沿った分布 $K(s)$ に対しては，1 次のシフトの和になり，$\Delta\nu = \sum_j \beta_j K_j/4\pi$，
+$\Delta\nu = \frac{1}{4\pi}\oint \beta(s)\,k(s)\,\mathrm{d}s$ である。1 次の式が成り立つのは $|\varepsilon| \ll |\sin\mu|$ のときである
+（式 \eqref{eq:dmu_series} を参照）。半整数チューン付近（$\sin 2\pi\nu \to 0$）では破綻するので，厳密な式 \eqref{eq:exact_tune} を用いる。}
+
+% Slides for this section.
+\slidetitle{\en{Green function of the tune shift}\ja{チューンシフトの Green 関数}}
+\slidemath{\Delta\mu = \varepsilon - \frac{\varepsilon^2}{2}\cot\mu + O(\varepsilon^3), \qquad \varepsilon = \frac{K\beta_0}{2}}
+\slidemath{\Delta\nu = G_\nu K, \qquad G_\nu = \frac{\beta(s_0)}{4\pi}}
+\slidepoint{\en{Vertical: -beta_y/(4 pi). Several quadrupoles: sum of first-order shifts}%
+            \ja{鉛直: -β_y/(4π)。複数の四極: 1 次のシフトの和}}
+
+\section{\en{Beta function: exact closed form for one thin quadrupole}\ja{ベータ関数: 薄肉四極 1 個の厳密な閉形式}}
+\label{sec:exact_beta}
+
+\en{The perturbed Twiss parameters at $s_0^-$ follow from $\mathbf{M}_0'$. With $\mu' = 2\pi(\nu + \Delta\nu)$,}%
+\ja{$s_0^-$ での摂動後の Twiss パラメータは $\mathbf{M}_0'$ から決まる。$\mu' = 2\pi(\nu + \Delta\nu)$ として，}
+\begin{equation}
+  \beta_0' = \frac{M'_{0,12}}{\sin\mu'} = \beta_0\frac{\sin\mu}{\sin\mu'}, \qquad
+  \alpha_0' = \frac{M'_{0,11} - M'_{0,22}}{2\sin\mu'} = \Bigl(\alpha_0 - \frac{K\beta_0}{2}\Bigr)\frac{\sin\mu}{\sin\mu'} .
+  \label{eq:beta0p}
+\end{equation}
+\en{Across the quadrupole $\beta$ is continuous and $\alpha$ jumps, $\alpha_+ = \alpha_0' + K\beta_0'$; let
+$\gamma_+ = (1 + \alpha_+^2)/\beta_0'$. For $s$ downstream of $s_0$, let $\mathbf{R} = \mathbf{M}(s_0 \to s)$ be the
+\emph{unperturbed} transfer matrix \cite{2026-014} with the phase advance $\Delta\psi = \psi(s) - \psi(s_0)$. Then}%
+\ja{四極磁石の前後で $\beta$ は連続で，$\alpha$ は $\alpha_+ = \alpha_0' + K\beta_0'$ に跳ぶ。$\gamma_+ = (1 + \alpha_+^2)/\beta_0'$ とする。
+$s_0$ の下流の $s$ では，位相進み $\Delta\psi = \psi(s) - \psi(s_0)$ の\emph{摂動のない}転送行列 \cite{2026-014}
+$\mathbf{R} = \mathbf{M}(s_0 \to s)$ を用いて}
+\begin{equation}
+  \beta'(s) = R_{11}^2\,\beta_0' - 2R_{11}R_{12}\,\alpha_+ + R_{12}^2\,\gamma_+ .
+  \label{eq:beta_exact}
+\end{equation}
+\en{For $s$ upstream of $s_0$, the particle passes $s_0$ first, and the phase advance in $\mathbf{R}$ is
+$\mu - |\Delta\psi|$ with $|\Delta\psi| = \psi(s_0) - \psi(s)$. These are exact for one thin quadrupole magnet.}%
+\ja{$s_0$ の上流の $s$ では，粒子はまず $s_0$ を通るので，$\mathbf{R}$ の位相進みは $\mu - |\Delta\psi|$ である
+（$|\Delta\psi| = \psi(s_0) - \psi(s)$）。これらは薄肉四極磁石 1 個に対して厳密である。}
+
+% Slides for this section.
+\slidetitle{\en{Exact beta function}\ja{厳密なベータ関数}}
+\slidemath{\beta_0' = \beta_0\frac{\sin\mu}{\sin\mu'}, \qquad
+           \alpha_0' = \Bigl(\alpha_0 - \frac{K\beta_0}{2}\Bigr)\frac{\sin\mu}{\sin\mu'}}
+\slidemath{\alpha_+ = \alpha_0' + K\beta_0', \qquad
+           \beta'(s) = R_{11}^2\beta_0' - 2R_{11}R_{12}\alpha_+ + R_{12}^2\gamma_+}
+
+\section{\en{Green function of the beta-function change}\ja{ベータ関数の変化の Green 関数}}
+\label{sec:beta}
+
+\en{The first order in $K$ of \eqref{eq:beta_exact}, divided by $\beta(s)$, is the Green function of the beta function:}%
+\ja{式 \eqref{eq:beta_exact} の $K$ の 1 次を $\beta(s)$ で割ったものが，ベータ関数の Green 関数である。}
+\begin{equation}
+  \boxed{\;
+  G_\beta(s;s_0) = -\frac{\beta(s_0)}{2\sin 2\pi\nu}\,
+  \cos\bigl(2|\psi(s) - \psi(s_0)| - 2\pi\nu\bigr) \;}
+  \label{eq:G_beta}
+\end{equation}
+\en{with $|\psi(s) - \psi(s_0)| \le 2\pi\nu$. For $s$ upstream of $s_0$ the phase advance is $\mu - |\Delta\psi|$, and
+$\cos(2\mu - 2|\Delta\psi| - \mu) = \cos(2|\Delta\psi| - \mu)$, so one expression covers the whole ring. The notebook checks
+that the derivative of \eqref{eq:beta_exact} with respect to $K$ at $K = 0$ agrees with \eqref{eq:G_beta}.}%
+\ja{ただし $|\psi(s) - \psi(s_0)| \le 2\pi\nu$ である。$s_0$ の上流では位相進みは $\mu - |\Delta\psi|$ であり，
+$\cos(2\mu - 2|\Delta\psi| - \mu) = \cos(2|\Delta\psi| - \mu)$ なので，1 つの式でリング全周を表せる。ノートブックでは，式 \eqref{eq:beta_exact} の
+$K = 0$ での $K$ による微分が式 \eqref{eq:G_beta} と一致することを確認している。}
+
+\en{The same result follows from the perturbed Hill equation. The relative change $b = \Delta\beta/\beta$, as a function of
+the phase $\psi$, satisfies $b'' + 4b = -2\beta_0 K\,\delta(\psi - \psi_0)$ (derivatives with respect to $\psi$) with the period
+$2\pi\nu$. The solution is the periodic Green function of this equation, which is \eqref{eq:G_beta}: it obeys $b'' + 4b = 0$
+away from $s_0$, is continuous at $s_0$, and its slope jumps by $-2\beta_0 K$ there (checked with sympy). The memo does not derive the equation for $b$ itself from Hill's equation; it is supported by this check and by the agreement with the
+exact form.}%
+\ja{同じ結果は，摂動を受けた Hill 方程式からも得られる。相対変化 $b = \Delta\beta/\beta$ を位相 $\psi$ の関数とすると，周期 $2\pi\nu$ で
+$b'' + 4b = -2\beta_0 K\,\delta(\psi - \psi_0)$ を満たす（微分は $\psi$ による）。この方程式の周期的な Green 関数が式 \eqref{eq:G_beta}
+である。$s_0$ から離れたところで $b'' + 4b = 0$ を満たし，$s_0$ で連続であり，傾きは $s_0$ で $-2\beta_0 K$ だけ跳ぶ
+（sympy で確認した）。$b$ の方程式そのものを Hill 方程式から導くことは本メモでは行っておらず，この確認と厳密な式との一致で裏付けている。}
+
+\en{Properties.}\ja{性質。}
+\begin{itemize}
+  \item \en{The size of $\Delta\beta/\beta$ is proportional to $\beta(s_0)$ only; it does not grow with $\beta(s)$, and it
+    oscillates with twice the betatron phase difference.}%
+        \ja{$\Delta\beta/\beta$ の大きさは $\beta(s_0)$ にのみ比例する。$\beta(s)$ とともには大きくならず，ベータトロン位相差の 2 倍で振動する。}
+  \item \en{At the quadrupole itself, $G_\beta(s_0;s_0) = -\beta_0\cot(2\pi\nu)/2$, in agreement with
+    $\beta_0'/\beta_0 - 1 \simeq -\varepsilon\cot\mu$ from \eqref{eq:beta0p}.}%
+        \ja{四極磁石の位置では $G_\beta(s_0;s_0) = -\beta_0\cot(2\pi\nu)/2$ であり，式 \eqref{eq:beta0p} の
+    $\beta_0'/\beta_0 - 1 \simeq -\varepsilon\cot\mu$ と一致する。}
+  \item \en{$|G_\beta| \le \beta_0/(2|\sin 2\pi\nu|)$, and $G_\beta \to \infty$ as $2\nu \to$ integer (half-integer
+    resonance). The condition for the first order is $|K\beta_0| \ll |\sin 2\pi\nu|$.}%
+        \ja{$|G_\beta| \le \beta_0/(2|\sin 2\pi\nu|)$ であり，$2\nu \to$ 整数（半整数共鳴）で $G_\beta \to \infty$ となる。
+    1 次の近似が成り立つ条件は $|K\beta_0| \ll |\sin 2\pi\nu|$ である。}
+  \item \en{In the vertical plane, $K \to -K$ and $\beta_y$, $\psi_y$, $\nu_y$.}%
+        \ja{鉛直方向では $K \to -K$ とし，$\beta_y$，$\psi_y$，$\nu_y$ を用いる。}
+\end{itemize}
+
+% Slides for this section.
+\slidetitle{\en{Green function of the beta function}\ja{ベータ関数の Green 関数}}
+\slidemath{G_\beta(s;s_0) = -\frac{\beta(s_0)}{2\sin 2\pi\nu}\cos\bigl(2|\psi(s) - \psi(s_0)| - 2\pi\nu\bigr)}
+\slidepoint{\en{Oscillates with twice the betatron phase; diverges at half-integer tune}%
+            \ja{位相差の 2 倍で振動。半整数チューンで発散}}
+\slidemath{b'' + 4b = -2\beta_0 K\,\delta(\psi - \psi_0), \qquad b = \Delta\beta/\beta}
+
+\section{\en{Relation to the response matrices}\ja{応答行列との関係}}
+\label{sec:response}
+
+\en{With quadrupoles of strength $K_j$ at $s_j$ and the beta function evaluated at $s_i$, the first-order changes are linear:}%
+\ja{位置 $s_j$ の四極磁石の強さを $K_j$，ベータ関数を評価する位置を $s_i$ とすると，1 次の変化は線形で，}
+\begin{equation}
+  \Delta\nu = \sum_j \frac{\beta(s_j)}{4\pi}K_j, \qquad
+  \frac{\Delta\beta(s_i)}{\beta(s_i)} = \sum_j G_\beta(s_i;s_j)\,K_j .
+  \label{eq:response_q}
+\end{equation}
+\en{These are the rows and the blocks of the tune and optics response matrices to the quadrupole strengths. In the
+codcorrvbpm notebooks, \texttt{compute\_tune\_response\_matrix} builds the tune response as $\beta_x l\,/4\pi$ and
+$-\beta_y l\,/4\pi$ with $l$-integrated beta functions for the finite-length quadrupoles, which is the thin-quadrupole result
+\eqref{eq:G_nu} with $\beta K \to \int\beta k\,\mathrm{d}s$. The optics response matrix there has the $\cos 2\Delta\psi$ structure
+of \eqref{eq:G_beta}, judging from the names of its variables; this memo does not compare it in detail, and no numerical comparison
+with the egret ring is made here.}%
+\ja{となる。これらは，四極磁石の強さに対するチューンおよびオプティクスの応答行列の行とブロックである。codcorrvbpm のノートブックでは，
+\texttt{compute\_tune\_response\_matrix} が有限長の四極磁石に対して $l$ で積分したベータ関数を用いて，チューン応答を
+$\beta_x l\,/4\pi$，$-\beta_y l\,/4\pi$ として作っている。これは薄肉四極磁石の結果 \eqref{eq:G_nu} で $\beta K \to \int\beta k\,\mathrm{d}s$
+としたものである。そこのオプティクス応答行列は，変数名から見て式 \eqref{eq:G_beta} の $\cos 2\Delta\psi$ 構造を持つが，本メモでは
+詳しい比較をしておらず，egret のリングとの数値比較もここでは行っていない。}
+
+% Slides for this section.
+\slidetitle{\en{Response matrices}\ja{応答行列}}
+\slidemath{\Delta\nu = \sum_j \frac{\beta(s_j)}{4\pi}K_j, \qquad
+           \frac{\Delta\beta(s_i)}{\beta(s_i)} = \sum_j G_\beta(s_i;s_j)\,K_j}
+\slidepoint{\en{Finite length: replace beta K by the integral of beta k ds}%
+            \ja{有限長: βK を ∫β k ds に置き換える}}
+
+\section{\en{Checks}\ja{確認}}
+
+\en{The notebook performs the following checks.}%
+\ja{ノートブックでは，次の確認を行っている。}
+\begin{itemize}
+  \item \en{With sympy: $M'_{0,12} = \beta_0\sin\mu$, $\det\mathbf{M}_0' = 1$, the exact tune \eqref{eq:exact_tune}, the series
+    \eqref{eq:dmu_series} (also numerically against the exact $\arccos$), and, at random points, that the derivative of
+    \eqref{eq:beta_exact} with respect to $K$ at $K = 0$ equals \eqref{eq:G_beta}. For \eqref{eq:G_beta}, the slope jump
+    $-2\beta_0 K$, the equation $b'' + 4b = 0$ away from $s_0$, and the continuity are checked symbolically.}%
+    \ja{sympy により，$M'_{0,12} = \beta_0\sin\mu$，$\det\mathbf{M}_0' = 1$，厳密なチューン \eqref{eq:exact_tune}，級数 \eqref{eq:dmu_series}
+    （厳密な $\arccos$ との数値比較も含む）を確認した。また，ランダムな点で式 \eqref{eq:beta_exact} の $K = 0$ での $K$ による微分が
+    式 \eqref{eq:G_beta} に等しいことを確認した。式 \eqref{eq:G_beta} については，傾きの跳び $-2\beta_0 K$，$s_0$ から離れたところでの
+    $b'' + 4b = 0$，連続性を記号的に確認した。}
+  \item \en{A thin-lens FODO ring (8 cells, drift $2\,\mathrm{m}$, focal length $3\,\mathrm{m}$, tune $\nu = 0.865$) with a thin
+    quadrupole inserted: the tune and the beta function from the one-turn matrix of the whole ring agree with the exact forms
+    \eqref{eq:exact_tune} and \eqref{eq:beta_exact} to a relative error of about $10^{-14}$ in both planes.}%
+    \ja{薄肉レンズ FODO リング（8 セル，ドリフト $2\,\mathrm{m}$，焦点距離 $3\,\mathrm{m}$，チューン $\nu = 0.865$）に薄肉四極磁石を挿入した場合に，
+    リング全体の 1 周転送行列から求めたチューンとベータ関数が，厳密な式 \eqref{eq:exact_tune}，\eqref{eq:beta_exact} と両方向で
+    相対誤差約 $10^{-14}$ で一致する。}
+  \item \en{The first-order errors of $\Delta\nu$ and $\Delta\beta/\beta$ decrease in proportion to $K$ (for example the relative
+    error of $\Delta\nu$ is $1.5\times 10^{-2}$, $1.5\times 10^{-3}$, $1.5\times 10^{-4}$ for $K = 10^{-2}, 10^{-3}, 10^{-4}$), as
+    expected for the neglected second order. The tune shifts of two quadrupoles add up.}%
+    \ja{$\Delta\nu$ と $\Delta\beta/\beta$ の 1 次の誤差は $K$ に比例して減少する（たとえば $\Delta\nu$ の相対誤差は
+    $K = 10^{-2}, 10^{-3}, 10^{-4}$ に対して $1.5\times 10^{-2}$，$1.5\times 10^{-3}$，$1.5\times 10^{-4}$ である）。これは無視した 2 次の項から
+    期待される通りである。2 個の四極磁石によるチューンシフトは和になる。}
+  \item \en{With the tune scanned toward a half-integer ($2\nu$ close to $1$), the relative error of the first-order
+    $\Delta\beta/\beta$ at $K = 10^{-3}$ grows from $5\times 10^{-3}$ ($\nu = 0.865$) to $9\times 10^{-2}$ ($\nu = 0.513$).}%
+    \ja{チューンを半整数に近づけて走査すると（$2\nu$ が $1$ に近い場合），$K = 10^{-3}$ での 1 次の $\Delta\beta/\beta$ の相対誤差は
+    $5\times 10^{-3}$（$\nu = 0.865$）から $9\times 10^{-2}$（$\nu = 0.513$）に増える。}
+\end{itemize}
+
+% no slide: the checks are summarized in the notebook and in the summary slides.
+
+\section{\en{Summary and open points}\ja{まとめと未解決の点}}
+
+\en{To first order, a thin quadrupole magnet of strength $K$ at $s_0$ gives}%
+\ja{1 次の範囲で，$s_0$ の強さ $K$ の薄肉四極磁石は}
+\begin{equation}
+  \Delta\nu = \frac{\beta(s_0)}{4\pi}K, \qquad
+  \frac{\Delta\beta(s)}{\beta(s)} = -\frac{\beta(s_0)K}{2\sin 2\pi\nu}\cos\bigl(2|\psi(s) - \psi(s_0)| - 2\pi\nu\bigr) ,
+  \label{eq:summary}
+\end{equation}
+\en{and the exact forms are \eqref{eq:exact_tune} and \eqref{eq:beta_exact}. Open points and extensions not treated here:}%
+\ja{を与える。厳密な式は式 \eqref{eq:exact_tune}，\eqref{eq:beta_exact} である。本メモで扱わない点と拡張を次に挙げる。}
+\begin{enumerate}
+  \item \en{The change of the phase advance $\psi(s)$ and of $\alpha(s)$; the tune shift is the total change of the phase advance
+    over one turn.}%
+        \ja{位相進み $\psi(s)$ と $\alpha(s)$ の変化。チューンシフトは 1 周での位相進みの変化の総量である。}
+  \item \en{Second order in $K$ for several quadrupoles (interaction terms) and the neighborhood of the half-integer resonance,
+    where the exact form for one quadrupole is the only result here.}%
+        \ja{複数の四極磁石に対する $K$ の 2 次（相互作用の項）と半整数共鳴の近傍。ここでは 1 個の四極磁石の厳密な式のみを示した。}
+  \item \en{Skew quadrupole magnets and $x$--$y$ coupling, finite-length quadrupole magnets (here approximated by integrals of
+    $\beta k$), and the chromatic effects of the quadrupoles.}%
+        \ja{スキュー四極磁石と $x$--$y$ 結合，有限長の四極磁石（ここでは $\beta k$ の積分で近似），四極磁石の色収差の効果。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidemath{\Delta\nu = \frac{\beta_0}{4\pi}K, \qquad
+           \frac{\Delta\beta}{\beta} = -\frac{\beta_0 K}{2\sin 2\pi\nu}\cos\bigl(2|\Delta\psi| - 2\pi\nu\bigr)}
+\slidepoint{\en{Exact forms for one thin quadrupole; first order verified with a FODO ring}%
+            \ja{薄肉四極 1 個の厳密な式。1 次は FODO リングで確認}}
+\slidepoint{\en{Not covered: phase and alpha changes, second order, coupling}%
+            \ja{未対応: 位相と α の変化，2 次，結合}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}

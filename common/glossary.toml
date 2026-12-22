@@ -321,3 +321,19 @@ ja = "応答行列"
 [terms.integer_resonance]
 en = "integer resonance"
 ja = "整数共鳴"
+
+[terms.thin_quadrupole_magnet]
+en = "thin quadrupole magnet"
+ja = "薄肉四極磁石"
+
+[terms.tune_shift]
+en = "tune shift"
+ja = "チューンシフト"
+
+[terms.beta_beat]
+en = "beta beat"
+ja = "ベータビート"
+
+[terms.half_integer_resonance]
+en = "half-integer resonance"
+ja = "半整数共鳴"

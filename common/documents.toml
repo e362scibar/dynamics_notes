@@ -92,3 +92,8 @@ status = "active"
 slug = "closed_orbit_green_function"
 title = "Green function of the closed-orbit distortion in a storage ring"
 status = "active"
+
+[documents."2026-016"]
+slug = "thin_quadrupole_perturbation"
+title = "Green functions of the tune shift and the beta-function change caused by a thin quadrupole magnet"
+status = "active"

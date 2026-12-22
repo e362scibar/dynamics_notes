@@ -11,6 +11,7 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 |---|---|---|---|---|
 | `action` | action | アクション | — | Constant of the linear betatron motion, J = (gamma x^2 + 2 alpha x x' + beta x'^2)/2. |
 | `affine_map` | affine map | アフィン写像 | — | — |
+| `beta_beat` | beta beat | ベータビート | — | — |
 | `beta_function` | beta function | ベータ関数 | — | — |
 | `betatron_phase_advance` | betatron phase advance | ベータトロン位相進み | — | — |
 | `betatron_tune` | betatron tune | ベータトロンチューン | — | — |
@@ -38,6 +39,7 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `gauge_transformation` | gauge transformation | ゲージ変換 | — | — |
 | `gradient` | gradient | 勾配 | — | — |
 | `green_function` | Green function | Green 関数 | — | — |
+| `half_integer_resonance` | half-integer resonance | 半整数共鳴 | — | — |
 | `hamiltonian` | Hamiltonian | ハミルトニアン | — | — |
 | `homogeneous_solution` | homogeneous solution | 斉次解 | — | The solution of the equation without the inhomogeneous term. 斉次解 is the form used in the existing memos. |
 | `ideal_orbit` | ideal orbit | 理想軌道 | — | — |
@@ -71,10 +73,12 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `steering_magnet` | steering magnet | ステアリング磁石 | — | — |
 | `symplectic` | symplectic | シンプレクティック | — | — |
 | `thin_lens_approximation` | thin-lens approximation | 薄肉レンズ近似 | 薄いレンズ近似, 薄レンズ近似 | — |
+| `thin_quadrupole_magnet` | thin quadrupole magnet | 薄肉四極磁石 | — | — |
 | `torsion` | torsion | ねじれ | — | Use ねじれ for the geometric property (e.g. zero torsion). Use 捩率 only when a concrete value is given, e.g. 捩率 τ = 0.5 m^-1. |
 | `total_derivative` | total derivative | 全微分 | — | — |
 | `transfer_map` | transfer map | 転送写像 | 伝達写像, 伝送写像 | The nonlinear generalization of the transfer matrix. The second-order transfer map has the elements T_ijk. |
 | `transfer_matrix` | transfer matrix | 転送行列 | 伝達行列, 伝送行列, トランスファー行列 | Accelerator-physics usage for the linear map of the phase-space vector along an element. |
 | `transverse` | transverse | 横 | — | Use 横 for the plane perpendicular to the beam axis, e.g. 横成分, 横平面. 横方向 is acceptable before a noun. |
+| `tune_shift` | tune shift | チューンシフト | — | — |
 | `variation_of_constants` | variation of constants | 定数変化法 | — | Duhamel's formula for the inhomogeneous linear differential equation. |
 | `vector_potential` | vector potential | ベクトルポテンシャル | — | — |
