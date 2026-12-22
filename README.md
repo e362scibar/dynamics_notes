@@ -40,88 +40,32 @@ nbstripout --install
 
 ## Workflow
 
-Replace `<topic>` with the topic directory name, for example `twiss_optics`. Run commands from the repository root. Every topic has a document number `YYYY-NNN` (see [common/documents.toml](common/documents.toml)); it is used to cite the topic from other documents and in the output file names.
+Run commands from the repository root. Every topic has a document number `YYYY-NNN` ([common/documents.toml](common/documents.toml)) that is used to cite it and in the output file names.
 
-### Notebooks
+- **Notebook**: edit `topics/<topic>/<topic>.py`, then run `jupytext --sync topics/<topic>/<topic>.py`. Symbolic work uses sympy.
+- **LaTeX document**: `latexmk -lualatex` with `\memolang` set to `en` or `ja`. Commands and conventions are in [common/tex/README.md](common/tex/README.md).
+- **Slides**: `python common/slides/build_slides.py --topic <topic> --lang en|ja`, after the LaTeX build of the same language. Details are in [common/slides/README.md](common/slides/README.md).
 
-1. Edit `topics/<topic>/<topic>.py`.
-2. Sync to the notebook: `jupytext --sync topics/<topic>/<topic>.py`.
-3. Commit (only when asked). `nbstripout` removes outputs from the `.ipynb` at commit time.
-
-Symbolic work uses sympy.
-
-### LaTeX document
-
-```bash
-NUM=$(python common/python/dynamics_common/documents.py --number <topic>)
-
-# English
-latexmk -lualatex -pretex='\def\memolang{en}' -usepretex -jobname=$NUM-en -outdir=build/<topic> topics/<topic>/main.tex
-
-# Japanese
-latexmk -lualatex -pretex='\def\memolang{ja}' -usepretex -jobname=$NUM-ja -outdir=build/<topic> topics/<topic>/main.tex
-```
-
-PDFs are written to `build/<topic>/$NUM-en.pdf` and `build/<topic>/$NUM-ja.pdf`.
-
-### Slides
-
-```bash
-python common/slides/build_slides.py --topic <topic> --lang en
-python common/slides/build_slides.py --topic <topic> --lang ja
-```
-
-Decks are written to `build/<topic>/$NUM-slides-en.pptx` and `build/<topic>/$NUM-slides-ja.pptx`. Slide content comes from the topic's LaTeX document, so update the document first. Equations are inserted as native PowerPoint equations.
-
-### Build every topic
-
-```bash
-for topic in topics/*/; do
-  topic=$(basename "$topic")
-  [ -f "topics/$topic/main.tex" ] || continue
-  NUM=$(python common/python/dynamics_common/documents.py --number "$topic")
-  for lang in en ja; do
-    latexmk -lualatex -pretex="\def\memolang{$lang}" -usepretex \
-      -jobname="$NUM-$lang" -outdir="build/$topic" "topics/$topic/main.tex"
-    python common/slides/build_slides.py --topic "$topic" --lang "$lang"
-  done
-done
-```
-
-The LaTeX build of a language must run before its slide build, because it writes `build/<topic>/<number>-<lang>.slides`.
+Build outputs go to `build/<topic>/` (for example `2026-001-en.pdf`). The commands for building every topic are in [AGENTS.md](AGENTS.md).
 
 ## Topics
 
-The index is in [topics/README.md](topics/README.md). Current topics:
+The topics follow one thread: from the equations of motion of an electron in a magnetic lattice to the maps that propagate a particle through it, and then to the linear optics built on those maps. The full index, with the document number, notebook, LaTeX source, and status of each topic, is in [topics/README.md](topics/README.md). The topics so far fall into four groups:
 
-- 2026-001 `curvilinear_coordinates`: canonical equations of motion in curvilinear (Frenet-Serret) coordinates
-- 2026-002 `transfer_matrix`: linear transfer matrices of a drift, a sector dipole, and a quadrupole
-- 2026-003 `second_order_eom`: canonical equations of motion expanded to second order
-- 2026-004 `second_order_map`: second-order transfer maps of a drift, a sector dipole, and a quadrupole
-- 2026-005 `linear_dispersion`: time evolution of the dispersion function through the three basic elements
+- **Equations of motion**: canonical equations in curvilinear (Frenet-Serret) coordinates and their expansion to second order, third order, and the exact solution for the Hamiltonian truncated at third order (2026-001, 003, 006, 010).
+- **Transfer maps**: linear, second-order, and third-order maps of a drift, a sector dipole, and a quadrupole, plus linear maps at a fixed momentum deviation, the exact sector bend, and a symplectic perturbative solution for the combined-function magnet (2026-002, 004, 007, 011, 012, 013).
+- **Lie maps**: Lie-map representation of the basic elements and its monomial factorization into closed-form symplectic maps (2026-008, 009).
+- **Linear optics**: dispersion, Courant-Snyder parameters, the closed-orbit Green function, and the Green functions of the tune shift and beta-function change caused by a thin quadrupole (2026-005, 014, 015, 016).
 
-Planned topics are placeholders:
-
-- Transverse linear optics: Twiss parameters, betatron tune
-- Dispersion and chromaticity
-- Closed-orbit distortion and orbit correction
-- Synchrotron radiation and radiation damping
-- Nonlinear dynamics: sextupoles, dynamic aperture
+Planned topics include radiation damping and nonlinear dynamics (sextupoles, dynamic aperture).
 
 ## 日本語概要
 
-加速器における高エネルギー電子ビームのダイナミクスに関するメモである。トピックごとにディレクトリを分け、各トピックに Jupyter Notebook（sympy による式の導出を含む、英語のみ）、LaTeX 文書（英語・日本語）、PowerPoint スライド（英語・日本語）を置く。
+加速器における高エネルギー電子ビームのダイナミクスに関するメモである。トピックごとにディレクトリを分け、各トピックに Jupyter Notebook（sympy による導出、英語のみ）、LaTeX 文書（英語・日本語）、PowerPoint スライド（英語・日本語）を置く。トピックの一覧は [topics/README.md](topics/README.md)、ビルド手順は上の Workflow から各 README を参照すること。
 
-- トピック: `topics/<topic>/`。一覧は [topics/README.md](topics/README.md) にある。
-- Notebook: `topics/<topic>/<topic>.py`。英語のみである。`.py`（Jupytext）が原本で、コミット時に `nbstripout` で出力を削除する。
-- LaTeX: `topics/<topic>/main.tex` 1 ファイルで両言語を扱い、`\memolang` でビルド時に言語を選択する（`latexmk` + `lualatex`）。共通のプリアンブルは `common/tex/` にある。
-- スライド: `common/slides/build_slides.py --topic <topic> --lang en|ja` で英語版・日本語版を生成する。数式は PowerPoint のネイティブ数式（OMML）として埋め込む。
-- 共通の Python コード: `common/python/` の `dynamics_common` パッケージにまとめ、トピックから import する。
-- 参考文献: 索引は `common/references/README.md`、BibTeX は `common/references/references.bib` にある。PDF は手元にのみ置き、git には含めない。文書では `\cite{key}` や `[key]` で引用する。
 - 日本語の文章は だ・である調で書く。です・ます調は使わない（詳細は [AGENTS.md](AGENTS.md)）。
-- 文書番号: 各トピックに `YYYY-NNN`（例: `2026-001`）の文書番号を付ける。年が変わると連番は `001` から振り直す。番号は変更も再利用もしない。台帳は `common/documents.toml` で、他の文書からは LaTeX で `\cite{2026-001}`、ノートブックで `[2026-001]` と引用する。
-- 生成物は `build/<topic>/` に出力され、git 管理しない。ファイル名には文書番号を含める（例: `2026-001-ja.pdf`）。
-- 環境: conda 環境 `dynamics_notes`（Python 3.14）。定義は `environment.yml` である。
+- 参考文献は [common/references/README.md](common/references/README.md) に索引がある。PDF は手元にのみ置き、git には含めない。
+- 文書番号 `YYYY-NNN` は変更も再利用もしない。台帳は [common/documents.toml](common/documents.toml) である。
 - コミットは明示的に依頼された場合にのみ行う。
 
 ## License
