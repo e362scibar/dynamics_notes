@@ -12,8 +12,11 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `action` | action | アクション | — | Constant of the linear betatron motion, J = (gamma x^2 + 2 alpha x x' + beta x'^2)/2. |
 | `affine_map` | affine map | アフィン写像 | — | — |
 | `beta_function` | beta function | ベータ関数 | — | — |
+| `betatron_phase_advance` | betatron phase advance | ベータトロン位相進み | — | — |
+| `betatron_tune` | betatron tune | ベータトロンチューン | — | — |
 | `canonical` | canonical | 正準 | — | — |
 | `closed_orbit` | closed orbit | 閉軌道 | — | — |
+| `closed_orbit_distortion` | closed-orbit distortion | 閉軌道のひずみ | — | Abbreviated COD. |
 | `conjugate` | conjugate | 共役 | — | — |
 | `constant_of_motion` | constant of motion | 運動の定数 | — | — |
 | `curvature` | curvature | 曲率 | — | — |
@@ -34,10 +37,12 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `gauge` | gauge | ゲージ | — | — |
 | `gauge_transformation` | gauge transformation | ゲージ変換 | — | — |
 | `gradient` | gradient | 勾配 | — | — |
+| `green_function` | Green function | Green 関数 | — | — |
 | `hamiltonian` | Hamiltonian | ハミルトニアン | — | — |
 | `homogeneous_solution` | homogeneous solution | 斉次解 | — | The solution of the equation without the inhomogeneous term. 斉次解 is the form used in the existing memos. |
 | `ideal_orbit` | ideal orbit | 理想軌道 | — | — |
 | `independent_variable` | independent variable | 独立変数 | — | — |
+| `integer_resonance` | integer resonance | 整数共鳴 | — | — |
 | `kick_angle` | kick angle | キック角 | — | — |
 | `lagrangian` | Lagrangian | ラグランジアン | — | — |
 | `legendre_transformation` | Legendre transformation | ルジャンドル変換 | Legendre 変換 | Write the name in katakana in Japanese text. |
@@ -58,6 +63,7 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `phase_advance` | phase advance | 位相進み | — | Also used for the betatron phase advance per turn. |
 | `quadrupole_magnet` | quadrupole magnet | 四極磁石 | — | — |
 | `reference_orbit` | reference orbit | 基準軌道 | — | — |
+| `response_matrix` | response matrix | 応答行列 | — | — |
 | `sector_dipole_magnet` | sector dipole magnet | 扇型偏向磁石 | セクター偏向磁石, セクター型偏向磁石 | A dipole magnet whose end faces are perpendicular to the reference orbit, so there is no edge focusing. |
 | `sextupole_magnet` | sextupole magnet | 六極磁石 | — | — |
 | `skew_quadrupole_magnet` | skew quadrupole magnet | スキュー四極磁石 | — | — |

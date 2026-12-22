@@ -296,3 +296,28 @@ note = "Constant of the linear betatron motion, J = (gamma x^2 + 2 alpha x x' + 
 [terms.floquet_theorem]
 en = "Floquet theorem"
 ja = "フロケの定理"
+
+[terms.closed_orbit_distortion]
+en = "closed-orbit distortion"
+ja = "閉軌道のひずみ"
+note = "Abbreviated COD."
+
+[terms.green_function]
+en = "Green function"
+ja = "Green 関数"
+
+[terms.betatron_tune]
+en = "betatron tune"
+ja = "ベータトロンチューン"
+
+[terms.betatron_phase_advance]
+en = "betatron phase advance"
+ja = "ベータトロン位相進み"
+
+[terms.response_matrix]
+en = "response matrix"
+ja = "応答行列"
+
+[terms.integer_resonance]
+en = "integer resonance"
+ja = "整数共鳴"

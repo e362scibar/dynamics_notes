@@ -1,0 +1,317 @@
+% topics/closed_orbit_green_function/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-015}
+
+\title{\en{Green function of the closed-orbit distortion in a storage ring}%
+       \ja{蓄積リングにおける閉軌道のひずみの Green 関数}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+% Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
+\slidetitle{\en{Green function of the closed-orbit distortion in a storage ring}%
+            \ja{蓄積リングにおける閉軌道のひずみの Green 関数}}
+\slidepoint{\en{COD at every place of the ring caused by one thin kick}%
+            \ja{1 ヶ所の薄肉キックがリング全周に作る COD}}
+\slidepoint{\en{Closed form with beta function, betatron phase, and tune}%
+            \ja{ベータ関数，ベータトロン位相，チューンによる閉形式}}
+\slidenote{\en{The result is checked with sympy and against a direct solution of the closed-orbit condition for a thin-lens FODO ring.}%
+           \ja{結果は sympy と，薄肉レンズ FODO リングの閉軌道条件の直接解で確認している。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{A thin kick $\theta$ at one place $s_0$ of a storage ring distorts the closed orbit around the whole ring. The
+closed-orbit distortion (COD) is proportional to the kick, $x(s) = G(s;s_0)\,\theta$, and the function $G$ is the
+Green function of the COD. This memo derives $G$ in closed form with the beta function, the betatron phase advance,
+and the betatron tune. The result is standard (see \cite{lee2019,wiedemann2015}); the page-level content of those
+references has not been re-checked against this memo. The derivation is verified with sympy in the companion notebook
+\texttt{closed\_orbit\_green\_function.py}, and the result is checked numerically against a direct solution of the
+closed-orbit condition for a thin-lens FODO ring.}%
+\ja{蓄積リングの 1 ヶ所 $s_0$ に薄肉キック $\theta$ を加えると，リング全周にわたって閉軌道がひずむ。閉軌道のひずみ
+（closed-orbit distortion, COD）はキックに比例し，$x(s) = G(s;s_0)\,\theta$ と書ける。この関数 $G$ が COD の Green 関数である。
+本メモでは，$G$ をベータ関数，ベータトロン位相進み，ベータトロンチューンを用いた閉じた式として導く。結果は標準的なものであり
+（\cite{lee2019,wiedemann2015} を参照），それらの文献の該当ページの内容は本メモ執筆時に再確認していない。導出は付随するノートブック
+\texttt{closed\_orbit\_green\_function.py} で sympy により検証し，結果は薄肉レンズ FODO リングの閉軌道条件の直接解とも数値的に比較している。}
+
+\en{The following assumptions hold throughout.}%
+\ja{以下の仮定を全体で用いる。}
+\begin{itemize}
+  \item \en{Transverse motion only, with no $x$--$y$ coupling. The horizontal plane is written out; the vertical plane
+    is identical with $\beta_y$, $\psi_y$, $\nu_y$.}%
+        \ja{横方向の運動のみで，$x$--$y$ 結合はない。水平方向を書き下すが，鉛直方向は $\beta_y$，$\psi_y$，$\nu_y$ で同形である。}
+  \item \en{Static magnetic field (no RF), so $\delta = 0$ and the dispersion term does not appear.}%
+        \ja{静磁場のみ（RF なし）で $\delta = 0$ であり，分散の項は現れない。}
+  \item \en{The kick is thin, $(\Delta x, \Delta p_x) = (0, \theta)$; it is the thin-kick limit of the steering magnet of
+    \cite[Sec.~8]{2026-002}. To first order $p_x = x'$.}%
+        \ja{キックは薄肉であり，$(\Delta x, \Delta p_x) = (0, \theta)$ である。これは \cite[第 8 節]{2026-002} のステアリング磁石の
+    薄肉キックの極限である。1 次の範囲では $p_x = x'$ である。}
+  \item \en{The ring is stable and the betatron tune $\nu$ is not an integer.}%
+        \ja{リングは安定であり，ベータトロンチューン $\nu$ は整数ではない。}
+\end{itemize}
+
+% Slides for this section.
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidepoint{\en{Thin kick theta at s_0 gives the COD x(s) = G(s; s_0) theta}%
+            \ja{s_0 の薄肉キック θ が COD x(s) = G(s; s_0) θ を作る}}
+\slidepoint{\en{Transverse, uncoupled, static field (no RF), stable ring, tune not an integer}%
+            \ja{横方向，非結合，静磁場（RF なし），安定，チューンは整数でない}}
+\slidemath{(\Delta x,\ \Delta p_x) = (0,\ \theta)}
+
+\section{\en{Closed-orbit condition for a thin kick}\ja{薄肉キックに対する閉軌道の条件}}
+\label{sec:condition}
+
+\en{Let $\mathbf{u}_+ = (x, x')^\mathsf{T}$ be the closed orbit just after the kick at $s_0$, and $\mathbf{M}_0$ the
+one-turn matrix that starts just after the kick and ends just before it. The kick is added at the end of the turn, and
+the closed orbit returns to $\mathbf{u}_+$:}%
+\ja{$s_0$ のキックの直後の閉軌道を $\mathbf{u}_+ = (x, x')^\mathsf{T}$，キックの直後から直前までの 1 周転送行列を
+$\mathbf{M}_0$ とする。1 周の最後にキックが加わり，閉軌道は $\mathbf{u}_+$ に戻る。すなわち}
+\begin{equation}
+  \mathbf{u}_+ = \mathbf{M}_0\,\mathbf{u}_+ + \begin{pmatrix} 0 \\ \theta \end{pmatrix}
+  \quad\Longrightarrow\quad
+  \mathbf{u}_+ = (\mathbf{I} - \mathbf{M}_0)^{-1}\begin{pmatrix} 0 \\ \theta \end{pmatrix} .
+  \label{eq:closed_orbit}
+\end{equation}
+\en{Since $\det\mathbf{M}_0 = 1$, $\det(\mathbf{I} - \mathbf{M}_0) = 2 - \operatorname{tr}\mathbf{M}_0
+= 2 - 2\cos 2\pi\nu = 4\sin^2\pi\nu$. The inverse exists unless $\nu$ is an integer. The orbit at any other place is
+obtained from $\mathbf{u}_+$ with the transfer matrix $\mathbf{M}(s_0 \to s)$ of the elements in between
+\cite{2026-002}.}%
+\ja{$\det\mathbf{M}_0 = 1$ なので $\det(\mathbf{I} - \mathbf{M}_0) = 2 - \operatorname{tr}\mathbf{M}_0
+= 2 - 2\cos 2\pi\nu = 4\sin^2\pi\nu$ である。$\nu$ が整数でなければ逆行列が存在する。他の場所での軌道は，$\mathbf{u}_+$ に
+途中の要素の転送行列 $\mathbf{M}(s_0 \to s)$ \cite{2026-002} を作用させて得られる。}
+
+% Slides for this section.
+\slidetitle{\en{Closed-orbit condition}\ja{閉軌道の条件}}
+\slidemath{\mathbf{u}_+ = \mathbf{M}_0\,\mathbf{u}_+ + (0,\ \theta)^\mathsf{T}
+  \ \Rightarrow\ \mathbf{u}_+ = (\mathbf{I} - \mathbf{M}_0)^{-1}(0,\ \theta)^\mathsf{T}}
+\slidemath{\det(\mathbf{I} - \mathbf{M}_0) = 4\sin^2\pi\nu}
+\slidepoint{\en{The inverse exists unless nu is an integer}%
+            \ja{ν が整数でなければ逆行列が存在する}}
+
+\section{\en{Courant--Snyder form of the transfer matrix}\ja{転送行列の Courant--Snyder 形式}}
+\label{sec:cs}
+
+\en{For uncoupled linear motion in a periodic lattice, the transfer matrix from $s_0$ to $s$ is expressed with the
+Twiss parameters $(\beta_0, \alpha_0)$ at $s_0$ and $(\beta, \alpha)$ at $s$, and the betatron phase advance
+$\Delta\psi = \psi(s) - \psi(s_0)$, as}%
+\ja{周期的なラティスでの非結合の線形運動では，$s_0$ から $s$ への転送行列は，$s_0$ での Twiss パラメータ $(\beta_0, \alpha_0)$，
+$s$ での $(\beta, \alpha)$，ベータトロン位相進み $\Delta\psi = \psi(s) - \psi(s_0)$ を用いて}
+\begin{equation}
+  \begin{aligned}
+    R_{11} &= \sqrt{\beta/\beta_0}\,(\cos\Delta\psi + \alpha_0\sin\Delta\psi), \\
+    R_{12} &= \sqrt{\beta\beta_0}\,\sin\Delta\psi, \\
+    R_{21} &= \frac{(\alpha_0 - \alpha)\cos\Delta\psi - (1 + \alpha\alpha_0)\sin\Delta\psi}{\sqrt{\beta\beta_0}}, \\
+    R_{22} &= \sqrt{\beta_0/\beta}\,(\cos\Delta\psi - \alpha\sin\Delta\psi),
+  \end{aligned}
+  \label{eq:M_cs}
+\end{equation}
+\en{with $\det\mathbf{M} = 1$. The one-turn matrix at $s_0$ is the case $s = s_0$ and $\Delta\psi = 2\pi\nu$,}%
+\ja{と書ける。$\det\mathbf{M} = 1$ である。$s_0$ での 1 周転送行列は $s = s_0$，$\Delta\psi = 2\pi\nu$ の場合であり，}
+\begin{equation}
+  \mathbf{M}_0 = \mathbf{I}\cos 2\pi\nu + \mathbf{J}_0\sin 2\pi\nu, \qquad
+  \mathbf{J}_0 = \begin{pmatrix} \alpha_0 & \beta_0 \\ -\gamma_0 & -\alpha_0 \end{pmatrix}, \qquad
+  \gamma_0 = \frac{1 + \alpha_0^2}{\beta_0} .
+  \label{eq:M0_cs}
+\end{equation}
+\en{The phase advance is related to the beta function by $\psi' = 1/\beta$, and $\beta' = -2\alpha$.}%
+\ja{位相進みとベータ関数の関係は $\psi' = 1/\beta$，また $\beta' = -2\alpha$ である。}
+
+% Slides for this section.
+\slidetitle{\en{Courant--Snyder form}\ja{Courant--Snyder 形式}}
+\slidepoint{\en{Twiss parameters (beta, alpha) and phase advance Delta psi = psi(s) - psi(s_0)}%
+            \ja{Twiss パラメータ (β, α) と位相進み Δψ = ψ(s) - ψ(s_0)}}
+\slidemath{R_{12}(s_0 \to s) = \sqrt{\beta\beta_0}\,\sin\Delta\psi}
+\slidemath{\mathbf{M}_0 = \mathbf{I}\cos 2\pi\nu + \mathbf{J}_0\sin 2\pi\nu}
+
+\section{\en{Closed form of the Green function}\ja{Green 関数の閉じた式}}
+\label{sec:green}
+
+\en{Inserting the matrices \eqref{eq:M0_cs} into \eqref{eq:closed_orbit} gives the closed orbit just after the kick,}%
+\ja{式 \eqref{eq:M0_cs} を式 \eqref{eq:closed_orbit} に代入すると，キック直後の閉軌道が}
+\begin{equation}
+  x_+ = \frac{\beta_0\cot\pi\nu}{2}\,\theta, \qquad
+  x'_+ = \frac{1 - \alpha_0\cot\pi\nu}{2}\,\theta .
+  \label{eq:u_plus}
+\end{equation}
+\en{For $s$ downstream of $s_0$ in the same turn, $x(s) = R_{11}x_+ + R_{12}x'_+$ with the elements of
+\eqref{eq:M_cs}. The terms with $\alpha_0$ cancel, and}%
+\ja{と求まる。同じ周回内で $s_0$ の下流の $s$ では，$x(s) = R_{11}x_+ + R_{12}x'_+$ であり，$R_{ij}$ は式 \eqref{eq:M_cs} の要素である。
+$\alpha_0$ を含む項は打ち消し合い，}
+\begin{equation}
+  G(s;s_0) = \frac{\sqrt{\beta(s)\beta(s_0)}}{2\sin\pi\nu}\cos(\Delta\psi - \pi\nu),
+  \qquad 0 \le \Delta\psi < 2\pi\nu
+  \label{eq:G_down}
+\end{equation}
+\en{is obtained. For $s$ upstream of $s_0$, the particle passes $s_0$ first and reaches $s$ after the phase advance
+$2\pi\nu - |\Delta\psi|$, where $|\Delta\psi| = \psi(s_0) - \psi(s)$. Because
+$\cos(2\pi\nu - |\Delta\psi| - \pi\nu) = \cos(|\Delta\psi| - \pi\nu)$, a single expression covers the whole ring:}%
+\ja{となる。$s_0$ の上流の $s$ では，粒子はまず $s_0$ を通り，位相進み $2\pi\nu - |\Delta\psi|$ の後に $s$ に達する。ここで
+$|\Delta\psi| = \psi(s_0) - \psi(s)$ である。$\cos(2\pi\nu - |\Delta\psi| - \pi\nu) = \cos(|\Delta\psi| - \pi\nu)$ なので，
+次の 1 つの式でリング全周を表せる。}
+\begin{equation}
+  \boxed{\;
+  G(s;s_0) = \frac{\sqrt{\beta(s)\beta(s_0)}}{2\sin\pi\nu}\,
+  \cos\bigl(|\psi(s) - \psi(s_0)| - \pi\nu\bigr) \;}
+  \label{eq:G}
+\end{equation}
+\en{with $|\psi(s) - \psi(s_0)| \le 2\pi\nu$.}\ja{ただし $|\psi(s) - \psi(s_0)| \le 2\pi\nu$ である。}
+\en{With several kicks $\theta_j$ at $s_j$, the COD is the superposition $x(s) = \sum_j G(s;s_j)\,\theta_j$. The slope of
+the closed orbit downstream of $s_0$ follows from the second row of \eqref{eq:M_cs}, or from the derivative of
+\eqref{eq:G_down} with $\psi' = 1/\beta$ and $\beta' = -2\alpha$:}%
+\ja{位置 $s_j$ に複数のキック $\theta_j$ があるときは，COD は重ね合わせ $x(s) = \sum_j G(s;s_j)\,\theta_j$ で与えられる。
+$s_0$ の下流での閉軌道の傾きは，式 \eqref{eq:M_cs} の第 2 行から，あるいは式 \eqref{eq:G_down} を $\psi' = 1/\beta$，
+$\beta' = -2\alpha$ を用いて微分して得られ，}
+\begin{equation}
+  G'(s;s_0) = -\frac{\sqrt{\beta_0/\beta}}{2\sin\pi\nu}
+  \bigl[\alpha\cos(\Delta\psi - \pi\nu) + \sin(\Delta\psi - \pi\nu)\bigr] .
+  \label{eq:Gp}
+\end{equation}
+\en{The vertical plane has the same form with $\beta_y$, $\psi_y$, $\nu_y$.}%
+\ja{鉛直方向は $\beta_y$，$\psi_y$，$\nu_y$ を用いた同じ形になる。}
+
+% Slides for this section.
+\slidetitle{\en{Green function of the COD}\ja{COD の Green 関数}}
+\slidemath{x_+ = \frac{\beta_0\cot\pi\nu}{2}\,\theta, \qquad x'_+ = \frac{1 - \alpha_0\cot\pi\nu}{2}\,\theta}
+\slidemath{G(s;s_0) = \frac{\sqrt{\beta(s)\beta(s_0)}}{2\sin\pi\nu}\,\cos\bigl(|\psi(s) - \psi(s_0)| - \pi\nu\bigr)}
+\slidepoint{\en{Valid around the whole ring; alpha_0 terms cancel}%
+            \ja{リング全周で成り立つ。α_0 の項は打ち消し合う}}
+\slidepoint{\en{Several kicks: x(s) = sum_j G(s; s_j) theta_j}%
+            \ja{複数のキック: x(s) = Σ_j G(s; s_j) θ_j}}
+
+\section{\en{Properties}\ja{性質}}
+\label{sec:properties}
+
+\begin{itemize}
+  \item \en{\emph{Symmetry.} $G(s;s_0) = G(s_0;s)$, because \eqref{eq:G} is symmetric under the exchange of $s$ and $s_0$
+    (reciprocity of the response).}%
+        \ja{\emph{対称性。}式 \eqref{eq:G} は $s$ と $s_0$ の入れ替えで不変なので，$G(s;s_0) = G(s_0;s)$ である（応答の相反性）。}
+  \item \en{\emph{Continuity and kick.} $G$ is continuous at $s = s_0$, and the slope jumps there by
+    $G'(s_0^+;s_0) - G'(s_0^-;s_0) = 1$, which is the kick $\theta$ per unit $\theta$.}%
+        \ja{\emph{連続性とキック。}$G$ は $s = s_0$ で連続であり，傾きはそこで
+    $G'(s_0^+;s_0) - G'(s_0^-;s_0) = 1$ だけ跳ぶ。これは単位 $\theta$ あたりのキックである。}
+  \item \en{\emph{Peak.} For fixed $s_0$, the size of the COD at $s$ is bounded by
+    $\sqrt{\beta\beta_0}/(2|\sin\pi\nu|)$, reached where $|\psi(s) - \psi(s_0)| = \pi\nu$, that is, half a turn of
+    phase away from the kick. At the kick itself, $G(s_0;s_0) = \beta_0\cot(\pi\nu)/2$.}%
+        \ja{\emph{ピーク。}$s_0$ を固定したとき，$s$ での COD の大きさは $\sqrt{\beta\beta_0}/(2|\sin\pi\nu|)$ 以下であり，
+    $|\psi(s) - \psi(s_0)| = \pi\nu$，すなわちキックから位相が半周分離れた場所で等号が成り立つ。キックの位置自身では
+    $G(s_0;s_0) = \beta_0\cot(\pi\nu)/2$ である。}
+  \item \en{\emph{Integer resonance.} $G \to \infty$ as $\nu \to$ integer, since $1/\sin\pi\nu$ diverges. The COD is large
+    when the tune is close to an integer.}%
+        \ja{\emph{整数共鳴。}$\nu \to$ 整数 で $1/\sin\pi\nu$ が発散するので $G \to \infty$ である。チューンが整数に近いと COD は大きい。}
+  \item \en{\emph{Integer part of the tune.} Replacing $\nu$ by $\nu + n$ changes both $\sin\pi\nu$ and
+    $\cos(|\Delta\psi| - \pi\nu)$ by $(-1)^n$, so $G$ depends on the tune only through its fractional part, together with the
+    phase $\psi$ that carries the integer part.}%
+        \ja{\emph{チューンの整数部。}$\nu$ を $\nu + n$ に置き換えると $\sin\pi\nu$ と $\cos(|\Delta\psi| - \pi\nu)$ はともに
+    $(-1)^n$ 倍されるので，$G$ はチューンの小数部と，整数部を含む位相 $\psi$ を通してのみ $\nu$ に依存する。}
+\end{itemize}
+
+% Slides for this section.
+\slidetitle{\en{Properties of G}\ja{G の性質}}
+\slidemath{G(s;s_0) = G(s_0;s), \qquad G'(s_0^+;s_0) - G'(s_0^-;s_0) = 1}
+\slidemath{|G| \le \frac{\sqrt{\beta\beta_0}}{2|\sin\pi\nu|}, \qquad G(s_0;s_0) = \frac{\beta_0\cot\pi\nu}{2}}
+\slidepoint{\en{Peak at half-turn phase from the kick; diverges at integer tune}%
+            \ja{ピークはキックから位相が半周の位置。整数チューンで発散}}
+
+\section{\en{Relation to the response matrix}\ja{応答行列との関係}}
+\label{sec:response}
+
+\en{Let the correctors be at $s_j$ ($j = 1, \dots, N_\mathrm{c}$) with kick angles $\theta_j$, and the beam position
+monitors (BPMs) at $s_i$ ($i = 1, \dots, N_\mathrm{b}$). The orbit readings $x_i$ are linear in the kicks,}%
+\ja{補正磁石を $s_j$（$j = 1, \dots, N_\mathrm{c}$），そのキック角を $\theta_j$，ビーム位置モニター（BPM）を
+$s_i$（$i = 1, \dots, N_\mathrm{b}$）とする。軌道の読み値 $x_i$ はキックに線形で，}
+\begin{equation}
+  x_i = \sum_j \mathsf{R}_{ij}\,\theta_j, \qquad \mathsf{R}_{ij} = G(s_i;s_j),
+  \label{eq:response}
+\end{equation}
+\en{so the response matrix $\mathsf{R}$ used in orbit correction is given in closed form by the optics at the BPMs and the
+correctors. Its entries scale as $\sqrt{\beta_i\beta_j}$ and oscillate with the phase difference; they are symmetric
+when the correctors and the BPMs are at the same places. The measured response matrix can be compared with this
+expression to detect optics errors. The kicks that cancel a measured COD $\mathbf{x}$ in the least-squares sense are
+obtained from the pseudo-inverse (singular-value decomposition) of $\mathsf{R}$, which is outside the scope of this
+memo.}%
+\ja{となる。したがって，軌道補正に用いる応答行列 $\mathsf{R}$ は，BPM と補正磁石でのオプティクスにより閉じた式で与えられる。
+その要素は $\sqrt{\beta_i\beta_j}$ に比例し，位相差とともに振動する。補正磁石と BPM が同じ位置にあるとき，行列は対称である。
+測定した応答行列をこの式と比較すれば，オプティクスの誤差を検出できる。測定した COD $\mathbf{x}$ を最小二乗の意味で打ち消すキックは
+$\mathsf{R}$ の擬似逆行列（特異値分解）から得られるが，これは本メモの対象外である。}
+
+% Slides for this section.
+\slidetitle{\en{Response matrix}\ja{応答行列}}
+\slidemath{x_i = \sum_j \mathsf{R}_{ij}\,\theta_j, \qquad \mathsf{R}_{ij} = G(s_i;s_j)}
+\slidepoint{\en{R_ij scales as sqrt(beta_i beta_j) and oscillates with the phase difference}%
+            \ja{R_ij は √(β_i β_j) に比例し，位相差とともに振動する}}
+
+\section{\en{Checks}\ja{確認}}
+
+\en{The notebook performs the following checks.}%
+\ja{ノートブックでは，次の確認を行っている。}
+\begin{itemize}
+  \item \en{With sympy, the closed orbit $\mathbf{u}_+$ of \eqref{eq:u_plus} is obtained from
+    $(\mathbf{I} - \mathbf{M}_0)^{-1}$ with the Courant--Snyder matrices, $\det(\mathbf{I} - \mathbf{M}_0) = 4\sin^2\pi\nu$,
+    and $\mathbf{M}(s_0 \to s)\,\mathbf{u}_+$ agrees with \eqref{eq:G_down} and \eqref{eq:Gp} (random numerical points). The slope jump
+    and the continuity at $s_0$ are checked symbolically.}%
+    \ja{sympy により，Courant--Snyder 行列の $(\mathbf{I} - \mathbf{M}_0)^{-1}$ から式 \eqref{eq:u_plus} の閉軌道 $\mathbf{u}_+$ が得られること，
+    $\det(\mathbf{I} - \mathbf{M}_0) = 4\sin^2\pi\nu$ であること，$\mathbf{M}(s_0 \to s)\,\mathbf{u}_+$ が
+    式 \eqref{eq:G_down}，\eqref{eq:Gp} と一致すること（ランダムな数値点）を確認した。$s_0$ での傾きの跳びと連続性は記号的に確認した。}
+  \item \en{A thin-lens FODO ring (8 cells, drift $2\,\mathrm{m}$, focal length $3\,\mathrm{m}$, fractional tune
+    $\nu = 0.865$) in both planes: the COD from the direct solution of $(\mathbf{I} - \mathbf{M})^{-1}$ with the element
+    matrices agrees with \eqref{eq:G} to a relative error of about $10^{-14}$ for kicks at the quadrupoles and inside drifts.}%
+    \ja{薄肉レンズ FODO リング（8 セル，ドリフト $2\,\mathrm{m}$，焦点距離 $3\,\mathrm{m}$，小数部のチューン $\nu = 0.865$）の両方向で，
+    要素行列による $(\mathbf{I} - \mathbf{M})^{-1}$ の直接解から得た COD が，四極磁石の位置とドリフト内のキックに対して
+    相対誤差約 $10^{-14}$ で式 \eqref{eq:G} と一致する。}
+  \item \en{The matrix $G(s_i;s_j)$ over all element boundaries is symmetric and equals the columns obtained
+    directly; $G$ never exceeds $\sqrt{\beta\beta_0}/(2\sin\pi\nu)$. Changing the focal length (tune scan, including a tune
+    close to the integer) keeps the agreement, and the superposition of two kicks is verified.}%
+    \ja{全要素境界での行列 $G(s_i;s_j)$ は対称であり，直接解の列と一致する。$G$ は $\sqrt{\beta\beta_0}/(2\sin\pi\nu)$ を超えない。
+    焦点距離を変えた（整数に近いチューンを含む）チューンの走査でも一致が保たれ，2 つのキックの重ね合わせも確認した。}
+\end{itemize}
+
+% no slide: the checks are summarized in the notebook and in the summary slides.
+
+\section{\en{Summary and open points}\ja{まとめと未解決の点}}
+
+\en{The COD caused by a thin kick $\theta$ at $s_0$ is $x(s) = G(s;s_0)\,\theta$ with the Green function \eqref{eq:G}, which
+depends only on the beta functions at the two places, the betatron phase difference, and the tune. Open points and
+extensions not treated here:}%
+\ja{$s_0$ の薄肉キック $\theta$ による COD は $x(s) = G(s;s_0)\,\theta$ であり，Green 関数 \eqref{eq:G} は 2 点でのベータ関数，
+ベータトロン位相差，チューンのみで決まる。本メモで扱わない点と拡張を次に挙げる。}
+\begin{enumerate}
+  \item \en{Dispersion and RF: with an energy deviation $\delta$, an additional term $\eta(s)\,\delta$ appears, and the
+    longitudinal motion with RF couples the COD to $\delta$.}%
+        \ja{分散と RF: エネルギー偏差 $\delta$ があると $\eta(s)\,\delta$ の項が加わり，RF のある縦方向運動は COD と $\delta$ を結合させる。}
+  \item \en{Gradient errors change $\beta$, $\psi$, and $\nu$; the Green function with the perturbed optics is still
+    \eqref{eq:G}, but the changes of the response matrix to first order in the errors are not derived here.}%
+        \ja{勾配誤差は $\beta$，$\psi$，$\nu$ を変える。摂動を受けたオプティクスでも Green 関数は式 \eqref{eq:G} のままだが，
+    誤差の 1 次での応答行列の変化は本メモでは導いていない。}
+  \item \en{Skew quadrupole components couple the planes; the generalization is in the formalism of \cite{sagan1999}, which
+    has not been applied here.}%
+        \ja{スキュー四極成分は両方向を結合させる。その一般化は \cite{sagan1999} の形式にあるが，本メモでは適用していない。}
+  \item \en{Finite-length steering magnets: for a magnet of length $L$ the kick is a drift of $L/2$, a thin kick, and a drift
+    of $L/2$ \cite{2026-002}, so $G$ is exact if the optics at the kick position is taken at the center of the magnet and the
+    drifts are included in the optics; the finite-length correction is not evaluated here.}%
+        \ja{有限長のステアリング磁石: 長さ $L$ の磁石のキックは，長さ $L/2$ のドリフト，薄肉キック，長さ $L/2$ のドリフトに等しい
+    \cite{2026-002}。したがって，キックの位置のオプティクスとして磁石の中心の値をとり，ドリフトをオプティクスに含めれば $G$ は厳密である。
+    有限長の補正は本メモでは評価していない。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidemath{x(s) = G(s;s_0)\,\theta, \qquad
+           G = \frac{\sqrt{\beta\beta_0}}{2\sin\pi\nu}\cos\bigl(|\Delta\psi| - \pi\nu\bigr)}
+\slidepoint{\en{Verified with sympy and a direct solution for a FODO ring}%
+            \ja{sympy と FODO リングの直接解で確認}}
+\slidepoint{\en{Not covered: dispersion and RF, gradient errors, coupling}%
+            \ja{未対応: 分散と RF，勾配誤差，結合}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}

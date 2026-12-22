@@ -87,3 +87,8 @@ status = "active"
 slug = "courant_snyder"
 title = "Courant-Snyder parametrization of the linear betatron motion in a periodic lattice: beta function and envelope"
 status = "active"
+
+[documents."2026-015"]
+slug = "closed_orbit_green_function"
+title = "Green function of the closed-orbit distortion in a storage ring"
+status = "active"
