@@ -1,0 +1,380 @@
+% topics/dispersion_green_function/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-017}
+
+\title{\en{Green functions of the dispersion response to a thin quadrupole magnet and a thin skew quadrupole magnet}%
+       \ja{薄肉四極磁石と薄肉スキュー四極磁石に対する分散関数の応答の Green 関数}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+% Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
+\slidetitle{\en{Green functions of the dispersion response to a thin quadrupole magnet and a thin skew quadrupole magnet}%
+            \ja{薄肉四極磁石と薄肉スキュー四極磁石に対する分散関数の応答の Green 関数}}
+\slidepoint{\en{Ideal ring: only the horizontal dispersion exists}%
+            \ja{理想リング: 存在するのは水平分散のみ}}
+\slidepoint{\en{A thin quadrupole changes D_x; a thin skew quadrupole creates D_y}%
+            \ja{薄肉四極は D_x を変え，薄肉スキュー四極は D_y を作る}}
+\slidenote{\en{First-order Green functions for both elements and the exact closed form for one normal quadrupole. Checked with sympy and a FODO ring with sector bends.}%
+           \ja{両方の磁石に対する 1 次の Green 関数と，通常の四極磁石 1 個の厳密な閉形式を示す。sympy と偏向磁石付き FODO リングで確認している。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{In an ideal storage ring (no errors) the vertical dispersion vanishes and only the horizontal dispersion $D_x(s)$
+exists. A thin quadrupole magnet of integrated strength $K = k\,l$ or a thin skew quadrupole magnet of integrated
+strength $\grave{K} = \grave{k}\,l$ at one place $s_0$ changes the dispersion around the whole ring. To first order the
+changes are proportional to the strength,}%
+\ja{誤差のない理想的な蓄積リングでは鉛直分散は 0 であり，水平分散 $D_x(s)$ のみが存在する。1 ヶ所 $s_0$ に積分強度
+$K = k\,l$ の薄肉四極磁石，または積分強度 $\grave{K} = \grave{k}\,l$ の薄肉スキュー四極磁石を置くと，分散関数が全周にわたって
+変化する。1 次の範囲では，変化は強さに比例し，}
+\begin{equation}
+  \Delta D_x(s) = G^{D}_{x}(s;s_0)\,K, \qquad \Delta D_y(s) = G^{D}_{y}(s;s_0)\,\grave{K} .
+  \label{eq:def_GD}
+\end{equation}
+\en{The functions $G^D_x$ and $G^D_y$ are the Green functions of the dispersion response. This memo derives them in closed
+form with the beta function, the betatron phase advance, the betatron tune, and the dispersion at $s_0$, together with the
+exact closed form for one thin quadrupole magnet. The construction follows the closed-orbit Green function $G$ of
+\cite{2026-015}, the Courant--Snyder notation of \cite{2026-014}, and the thin-quadrupole conventions of
+\cite{2026-016}. The derivation is verified with sympy in the companion notebook
+\texttt{dispersion\_green\_function.py}, and the results are checked numerically on a FODO ring with sector bending
+magnets, using the full $x$--$y$ coupled one-turn map.}%
+\ja{関数 $G^D_x$，$G^D_y$ が分散応答の Green 関数である。本メモでは，これらをベータ関数，ベータトロン位相進み，ベータトロンチューン，
+$s_0$ での分散関数を用いた閉じた式として導き，薄肉四極磁石 1 個に対する厳密な閉じた式も示す。構成は \cite{2026-015} の閉軌道の
+Green 関数 $G$，\cite{2026-014} の Courant--Snyder 形式，\cite{2026-016} の薄肉四極磁石の規約に従う。導出は付随するノートブック
+\texttt{dispersion\_green\_function.py} で sympy により検証し，結果は偏向磁石を含む FODO リングで，$x$--$y$ 結合を含む完全な
+1 周写像を用いて数値的に確認している。}
+
+\en{The following assumptions hold throughout.}%
+\ja{以下の仮定を全体で用いる。}
+\begin{itemize}
+  \item \en{Static magnetic field (no RF) and a fixed momentum deviation $\delta$; the dispersion is the periodic solution for
+    a unit momentum deviation \cite{2026-005}. Ideal ring: no coupling, and $D_y = 0$. $K > 0$ focuses in $x$ and defocuses
+    in $y$.}%
+        \ja{静磁場のみ（RF なし）で，運動量偏差 $\delta$ は一定とする。分散関数は単位運動量偏差に対する周期解である \cite{2026-005}。
+    理想リングでは結合がなく，$D_y = 0$ である。$K > 0$ は $x$ 方向に集束し，$y$ 方向に発散する。}
+  \item \en{The thin quadrupole magnet has the matrix $\mathbf{Q} = \begin{pmatrix} 1 & 0 \\ -K & 1\end{pmatrix}$ in $x$. The thin
+    skew quadrupole magnet is the limit $l \to 0$ with $\grave{K} = \grave{k}l$ fixed of the skew quadrupole magnet of
+    \cite{2026-002}.}%
+        \ja{薄肉四極磁石の $x$ 方向の行列は $\mathbf{Q} = \begin{pmatrix} 1 & 0 \\ -K & 1\end{pmatrix}$ である。薄肉スキュー四極磁石は，
+    \cite{2026-002} のスキュー四極磁石の，$\grave{K} = \grave{k}l$ を一定にした $l \to 0$ の極限である。}
+  \item \en{Not treated: $R_{56}$, the momentum compaction, and the circumference change; the exact solution for a skew
+    quadrupole magnet; second order in the strengths for several elements; finite length. The results are standard
+    consequences of the closed-orbit theory (see \cite{lee2019,wiedemann2015}); the page-level content of those references
+    has not been re-checked against this memo.}%
+        \ja{扱わないもの: $R_{56}$，モーメンタムコンパクション，周長の変化，スキュー四極磁石の厳密解，複数の磁石に対する強さの 2 次，
+    有限長。結果は閉軌道の理論の標準的な帰結である（\cite{lee2019,wiedemann2015} を参照）が，それらの文献の該当ページの内容は
+    本メモ執筆時に再確認していない。}
+\end{itemize}
+
+% Slides for this section.
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidepoint{\en{Ideal ring: D_y = 0, only D_x(s) exists}%
+            \ja{理想リング: D_y = 0，D_x(s) のみ}}
+\slidemath{\Delta D_x(s) = G^{D}_{x}(s;s_0)\,K, \qquad \Delta D_y(s) = G^{D}_{y}(s;s_0)\,\grave{K}}
+\slidepoint{\en{Thin elements at s_0; first order, plus exact form for one quadrupole}%
+            \ja{s_0 の薄肉磁石。1 次と，四極 1 個の厳密な式}}
+
+\section{\en{The dispersion as a closed orbit}\ja{閉軌道としての分散関数}}
+\label{sec:closed_orbit}
+
+\en{With $x = x_\beta + D_x(s)\,\delta$, the dispersion $D_x$ is the closed orbit for $\delta = 1$: it obeys
+$D_x'' + k D_x = h$ with $h = 1/\rho$, and it is periodic. Let $\mathbf{v} = (D_x, D_x')^\mathsf{T}$ be its state at
+$s_0^-$, just before the element. One turn from $s_0^-$ is the affine map
+$\mathbf{v} \mapsto \mathbf{M}_0\mathbf{v} + \mathbf{d}$, where $\mathbf{M}_0 = \mathbf{I}\cos\mu + \mathbf{J}_0\sin\mu$ with
+$\mu = 2\pi\nu$ is the one-turn matrix of \cite{2026-014} and $\mathbf{d}$ is the dispersion generated by the bending magnets
+in one turn. The periodic state is}%
+\ja{$x = x_\beta + D_x(s)\,\delta$ とおくと，分散関数 $D_x$ は $\delta = 1$ の閉軌道であり，$h = 1/\rho$ として
+$D_x'' + k D_x = h$ を満たす周期解である。$\mathbf{v} = (D_x, D_x')^\mathsf{T}$ を，磁石の直前 $s_0^-$ での状態とする。$s_0^-$ から
+1 周する写像はアフィン写像 $\mathbf{v} \mapsto \mathbf{M}_0\mathbf{v} + \mathbf{d}$ である。ここで
+$\mathbf{M}_0 = \mathbf{I}\cos\mu + \mathbf{J}_0\sin\mu$（$\mu = 2\pi\nu$）は \cite{2026-014} の 1 周転送行列，$\mathbf{d}$ は 1 周の間に
+偏向磁石が作る分散である。周期解は}
+\begin{equation}
+  \mathbf{v}_0 = (\mathbf{I} - \mathbf{M}_0)^{-1}\mathbf{d} .
+  \label{eq:v0}
+\end{equation}
+\en{The closed orbit that a thin kick $\theta$ at $s_0$ makes is $x(s) = G(s;s_0)\,\theta$ \cite{2026-015}, with}%
+\ja{となる。$s_0$ の薄肉キック $\theta$ が作る閉軌道は $x(s) = G(s;s_0)\,\theta$ \cite{2026-015} であり，}
+\begin{equation}
+  \begin{gathered}
+  G(s;s_0) = \frac{\sqrt{\beta(s)\beta_0}}{2\sin\pi\nu}\cos\bigl(|\psi(s) - \psi(s_0)| - \pi\nu\bigr), \\
+  G(s_0;s_0) = \frac{\beta_0\cot\pi\nu}{2}, \quad \beta_0 = \beta(s_0) .
+  \end{gathered}
+  \label{eq:G}
+\end{equation}
+\en{Its slope is}\ja{その傾きは}
+\begin{equation}
+  \begin{aligned}
+  \partial_s G(s;s_0) = -\frac{\sqrt{\beta_0}}{2\sin\pi\nu\,\sqrt{\beta(s)}}
+  \Bigl[&\alpha(s)\cos\bigl(|\Delta\psi| - \pi\nu\bigr) \\
+  &+ \operatorname{sgn}(\Delta\psi)\sin\bigl(|\Delta\psi| - \pi\nu\bigr)\Bigr],
+  \end{aligned}
+  \label{eq:dG}
+\end{equation}
+\en{with $\Delta\psi = \psi(s) - \psi(s_0)$ (checked with sympy).}\ja{である（$\Delta\psi = \psi(s) - \psi(s_0)$，sympy で確認した）。}
+
+% Slides for this section.
+\slidetitle{\en{The dispersion as a closed orbit}\ja{閉軌道としての分散関数}}
+\slidepoint{\en{D_x is the periodic closed orbit for delta = 1: D'' + k D = h}%
+            \ja{D_x は δ = 1 の周期的な閉軌道: D'' + k D = h}}
+\slidemath{\mathbf{v}_0 = (\mathbf{I} - \mathbf{M}_0)^{-1}\mathbf{d}}
+\slidemath{G(s;s_0) = \frac{\sqrt{\beta(s)\beta_0}}{2\sin\pi\nu}\cos\bigl(|\psi(s) - \psi(s_0)| - \pi\nu\bigr)}
+
+\section{\en{Thin quadrupole magnet: response of $D_x$}\ja{薄肉四極磁石: $D_x$ の応答}}
+\label{sec:quad}
+
+\en{Let $\mathbf{v}_0 = (D_x(s_0), D_x'(s_0))^\mathsf{T}$ be the dispersion state of the ideal ring at $s_0^-$. It satisfies
+$\mathbf{v}_0 = \mathbf{M}_0\mathbf{v}_0 + \mathbf{d}$, that is $\mathbf{d} = (\mathbf{I} - \mathbf{M}_0)\mathbf{v}_0$. With a thin
+quadrupole magnet inserted at $s_0$, one turn is $\mathbf{v} \mapsto \mathbf{M}_0\mathbf{Q}\mathbf{v} + \mathbf{d}$ (the source
+$\mathbf{d}$ does not change, because the quadrupole magnet generates no dispersion), and the periodic state becomes
+$\mathbf{v}_0 + \Delta\mathbf{v} = (\mathbf{I} - \mathbf{M}_0\mathbf{Q})^{-1}\mathbf{d}$. Since
+$\mathbf{I} - \mathbf{Q} = K\,\mathbf{e}_2\mathbf{e}_1^\mathsf{T}$ with $\mathbf{e}_1 = (1, 0)^\mathsf{T}$ and
+$\mathbf{e}_2 = (0, 1)^\mathsf{T}$,}%
+\ja{理想リングの $s_0^-$ での分散の状態を $\mathbf{v}_0 = (D_x(s_0), D_x'(s_0))^\mathsf{T}$ とする。これは
+$\mathbf{v}_0 = \mathbf{M}_0\mathbf{v}_0 + \mathbf{d}$ を満たすので，$\mathbf{d} = (\mathbf{I} - \mathbf{M}_0)\mathbf{v}_0$ である。
+$s_0$ に薄肉四極磁石を挿入すると，1 周は $\mathbf{v} \mapsto \mathbf{M}_0\mathbf{Q}\mathbf{v} + \mathbf{d}$ になり
+（四極磁石は分散を生成しないので，発生項 $\mathbf{d}$ は変わらない），周期解は
+$\mathbf{v}_0 + \Delta\mathbf{v} = (\mathbf{I} - \mathbf{M}_0\mathbf{Q})^{-1}\mathbf{d}$ になる。
+$\mathbf{e}_1 = (1, 0)^\mathsf{T}$，$\mathbf{e}_2 = (0, 1)^\mathsf{T}$ として，
+$\mathbf{I} - \mathbf{Q} = K\,\mathbf{e}_2\mathbf{e}_1^\mathsf{T}$ であるから，}
+\begin{equation}
+  \mathbf{I} - \mathbf{M}_0\mathbf{Q} = (\mathbf{I} - \mathbf{M}_0) + \mathbf{M}_0(\mathbf{I} - \mathbf{Q})
+  = (\mathbf{I} - \mathbf{M}_0) + K\,(\mathbf{M}_0\mathbf{e}_2)\,\mathbf{e}_1^\mathsf{T}
+  \label{eq:rank_one}
+\end{equation}
+\en{is the sum of an invertible matrix and a rank-one matrix. The Sherman--Morrison formula
+$(\mathbf{A} + \mathbf{u}\mathbf{r}^\mathsf{T})^{-1} = \mathbf{A}^{-1} - \mathbf{A}^{-1}\mathbf{u}\mathbf{r}^\mathsf{T}\mathbf{A}^{-1}
+/(1 + \mathbf{r}^\mathsf{T}\mathbf{A}^{-1}\mathbf{u})$ with $\mathbf{A} = \mathbf{I} - \mathbf{M}_0$,
+$\mathbf{u} = K\mathbf{M}_0\mathbf{e}_2$, and $\mathbf{r} = \mathbf{e}_1$ gives, after multiplying by
+$\mathbf{d} = \mathbf{A}\mathbf{v}_0$ (so that $\mathbf{A}^{-1}\mathbf{d} = \mathbf{v}_0$ and $\mathbf{e}_1^\mathsf{T}\mathbf{v}_0 = D_x(s_0)$),}%
+\ja{は可逆な行列と階数 1 の行列の和である。Sherman--Morrison の公式
+$(\mathbf{A} + \mathbf{u}\mathbf{r}^\mathsf{T})^{-1} = \mathbf{A}^{-1} - \mathbf{A}^{-1}\mathbf{u}\mathbf{r}^\mathsf{T}\mathbf{A}^{-1}
+/(1 + \mathbf{r}^\mathsf{T}\mathbf{A}^{-1}\mathbf{u})$ を $\mathbf{A} = \mathbf{I} - \mathbf{M}_0$，
+$\mathbf{u} = K\mathbf{M}_0\mathbf{e}_2$，$\mathbf{r} = \mathbf{e}_1$ として用い，$\mathbf{d} = \mathbf{A}\mathbf{v}_0$
+（したがって $\mathbf{A}^{-1}\mathbf{d} = \mathbf{v}_0$，$\mathbf{e}_1^\mathsf{T}\mathbf{v}_0 = D_x(s_0)$）を掛けると，}
+\begin{equation}
+  \begin{aligned}
+  \mathbf{v}_0 + \Delta\mathbf{v}
+  &= \mathbf{v}_0 - \frac{K\,\mathbf{A}^{-1}\mathbf{M}_0\mathbf{e}_2\;\mathbf{e}_1^\mathsf{T}\mathbf{v}_0}
+  {1 + K\,\mathbf{e}_1^\mathsf{T}\mathbf{A}^{-1}\mathbf{M}_0\mathbf{e}_2} \\
+  &= \mathbf{v}_0 - \frac{K\,D_x(s_0)}{1 + K\,\mathbf{e}_1^\mathsf{T}\mathbf{w}}\,\mathbf{w},
+  \qquad \mathbf{w} = (\mathbf{I} - \mathbf{M}_0)^{-1}\mathbf{M}_0\mathbf{e}_2 .
+  \end{aligned}
+  \label{eq:v0_plus_dv}
+\end{equation}
+\en{The vector $\mathbf{w}$ is the closed-orbit state at $s_0^-$ for a unit kick at $s_0$: the periodic condition
+$\mathbf{w} = \mathbf{M}_0(\mathbf{w} + \mathbf{e}_2)$ gives $\mathbf{w} = (\mathbf{I} - \mathbf{M}_0)^{-1}\mathbf{M}_0\mathbf{e}_2$.
+Therefore its components are the value and the slope of the Green function of \eqref{eq:G} at $s_0$ (from below),
+$\mathbf{w} = (G(s_0;s_0),\ \partial_s G(s_0^-;s_0))^\mathsf{T}$, and $\mathbf{e}_1^\mathsf{T}\mathbf{w} = G(s_0;s_0)$. Thus}%
+\ja{ベクトル $\mathbf{w}$ は，$s_0$ の単位キックに対する閉軌道の $s_0^-$ での状態である。周期条件
+$\mathbf{w} = \mathbf{M}_0(\mathbf{w} + \mathbf{e}_2)$ から $\mathbf{w} = (\mathbf{I} - \mathbf{M}_0)^{-1}\mathbf{M}_0\mathbf{e}_2$ が得られる。
+したがってその成分は，式 \eqref{eq:G} の Green 関数の $s_0$ での値と（下流側からの）傾き
+$\mathbf{w} = (G(s_0;s_0),\ \partial_s G(s_0^-;s_0))^\mathsf{T}$ であり，$\mathbf{e}_1^\mathsf{T}\mathbf{w} = G(s_0;s_0)$ である。よって}
+\begin{equation}
+  \Delta\mathbf{v} = -\frac{K\,D_x(s_0)}{1 + K\,G(s_0;s_0)}\,\mathbf{w}, \qquad
+  \mathbf{w} = \begin{pmatrix} G(s_0;s_0) \\ \partial_s G(s_0^-;s_0)\end{pmatrix},
+  \label{eq:dv_exact}
+\end{equation}
+\en{where $\partial_s G(s_0^-;s_0) = -(\alpha_0\cot\pi\nu + 1)/2$ (all steps checked with sympy). The change at $s_0^-$ is the
+closed-orbit state made by the effective kick $\theta = -K D_x(s_0)/(1 + K G(s_0;s_0))$, which is the kick
+$-K\,[D_x(s_0) + \Delta D_x(s_0)]$ of the quadrupole magnet on the \emph{perturbed} dispersion
+($D_x + \Delta D_x = D_x/(1 + K G(s_0;s_0))$ at $s_0$). Downstream of $s_0$ both the orbit of the kick and
+$\Delta\mathbf{v}$ propagate with the unperturbed optics, so for all $s$}%
+\ja{となる（以上の各段階を sympy で確認した）。ここで $\partial_s G(s_0^-;s_0) = -(\alpha_0\cot\pi\nu + 1)/2$ である。
+$s_0^-$ での変化は，有効キック $\theta = -K D_x(s_0)/(1 + K G(s_0;s_0))$ が作る閉軌道の状態である。このキックは，四極磁石が
+\emph{摂動後の}分散に与えるキック $-K\,[D_x(s_0) + \Delta D_x(s_0)]$ に等しい
+（$s_0$ で $D_x + \Delta D_x = D_x/(1 + K G(s_0;s_0))$）。$s_0$ の下流では，キックが作る軌道も $\Delta\mathbf{v}$ も摂動のない
+オプティクスで伝わるので，すべての $s$ で}
+\begin{equation}
+  \boxed{\;
+  \Delta D_x(s) = -\frac{K\,D_x(s_0)}{1 + K\beta_0\cot(\pi\nu)/2}\,G(s;s_0) \;}
+  \label{eq:dD_exact}
+\end{equation}
+\en{is exact for one thin quadrupole magnet; the slope change $\Delta D_x'(s)$ follows by replacing $G$ with $\partial_s G$ of
+\eqref{eq:dG}. Here $D_x(s_0)$, $\beta$, $\psi$, and $\nu$ are those of the ideal ring. The denominator is}%
+\ja{が成り立つ。傾きの変化 $\Delta D_x'(s)$ は，$G$ を式 \eqref{eq:dG} の $\partial_s G$ に置き換えれば得られる。ここで $D_x(s_0)$，
+$\beta$，$\psi$，$\nu$ は理想リングの値である。分母は}
+\begin{equation}
+  1 + K\,G(s_0;s_0) = \frac{1 - \cos\mu'}{1 - \cos\mu} = \frac{\sin^2\pi\nu'}{\sin^2\pi\nu}, \qquad
+  \cos\mu' = \cos\mu - \frac{K\beta_0}{2}\sin\mu ,
+  \label{eq:denominator}
+\end{equation}
+\en{with the exact tune of \cite{2026-016}, so that it vanishes when the perturbed tune reaches an integer. To first order in
+$K$,}%
+\ja{であり，\cite{2026-016} の厳密なチューンで書ける。摂動後のチューンが整数になると分母が 0 になる。$K$ の 1 次では}
+\begin{equation}
+  \boxed{\;\begin{gathered}
+  \Delta D_x(s) = G^{D}_{x}(s;s_0)\,K, \\
+  G^{D}_{x}(s;s_0) = -D_x(s_0)\,\frac{\sqrt{\beta_x(s)\beta_x(s_0)}}{2\sin\pi\nu_x}\cos\bigl(|\psi_x(s) - \psi_x(s_0)| - \pi\nu_x\bigr)
+  \end{gathered}\;}
+  \label{eq:GD_x}
+\end{equation}
+\en{and $\Delta D_y = 0$ because the optics is not coupled. In words, the quadrupole kicks the dispersive orbit
+$D_x(s_0)\,\delta$ by $-K D_x(s_0)\,\delta$, and the response is the closed-orbit Green function times that kick. No separate
+beta-beat term appears: the Green-function form is already the complete first-order response.}%
+\ja{であり，光学系が結合していないので $\Delta D_y = 0$ である。言い換えると，四極磁石は分散による軌道 $D_x(s_0)\,\delta$ を
+$-K D_x(s_0)\,\delta$ だけ蹴り，応答は閉軌道の Green 関数にそのキックを掛けたものである。ベータビートによる別の項は現れない。
+Green 関数の形が，すでに 1 次の応答のすべてを含んでいる。}
+
+% Slides for this section.
+\slidetitle{\en{Thin quadrupole magnet: response of D_x}\ja{薄肉四極磁石: D_x の応答}}
+\slidepoint{\en{The quadrupole kicks the dispersive orbit by -K D_x(s_0) delta}%
+            \ja{四極磁石は分散軌道を -K D_x(s_0) δ だけ蹴る}}
+\slidemath{\Delta D_x(s) = -\frac{K\,D_x(s_0)}{1 + K\beta_0\cot(\pi\nu)/2}\,G(s;s_0)}
+\slidemath{G^{D}_{x}(s;s_0) = -D_x(s_0)\,\frac{\sqrt{\beta(s)\beta(s_0)}}{2\sin\pi\nu_x}\cos\bigl(|\Delta\psi_x| - \pi\nu_x\bigr)}
+\slidepoint{\en{Vertical: Delta D_y = 0 (uncoupled)}\ja{鉛直: ΔD_y = 0（非結合）}}
+
+\section{\en{Thin skew quadrupole magnet: response of $D_y$}\ja{薄肉スキュー四極磁石: $D_y$ の応答}}
+\label{sec:skew}
+
+\en{The linearized equations of the skew quadrupole magnet are $x'' = -\grave{k}\,y$ and $y'' = -\grave{k}\,x$
+\cite[Sec.~7]{2026-002}. In the thin limit, $\mathbf{M}_\mathrm{skew}$ of \cite{2026-002} reduces
+(checked with sympy) to the two kicks}%
+\ja{スキュー四極磁石の線形化された運動方程式は $x'' = -\grave{k}\,y$，$y'' = -\grave{k}\,x$ である
+\cite[第~7 節]{2026-002}。薄肉の極限では，\cite{2026-002} の $\mathbf{M}_\mathrm{skew}$ が次の 2 つのキックに帰着する
+（sympy で確認した）。}
+\begin{equation}
+  \Delta x' = -\grave{K}\,y, \qquad \Delta y' = -\grave{K}\,x .
+  \label{eq:skew_kick}
+\end{equation}
+\en{For $\delta = 1$ the particle on the dispersive orbit has $x = D_x(s_0)$ and $y = D_y(s_0) = 0$ at the element. The
+element therefore kicks only the vertical plane, by $\theta_y = -\grave{K}D_x(s_0)$. The vertical dispersion is the vertical
+closed orbit for this kick, so, to first order in $\grave{K}$,}%
+\ja{$\delta = 1$ のとき，分散軌道上の粒子は磁石の位置で $x = D_x(s_0)$，$y = D_y(s_0) = 0$ である。したがって磁石は鉛直方向だけを
+$\theta_y = -\grave{K}D_x(s_0)$ だけ蹴る。鉛直分散はこのキックに対する鉛直方向の閉軌道なので，$\grave{K}$ の 1 次で}
+\begin{equation}
+  \boxed{\;\begin{gathered}
+  \Delta D_y(s) = G^{D}_{y}(s;s_0)\,\grave{K}, \\
+  G^{D}_{y}(s;s_0) = -D_x(s_0)\,\frac{\sqrt{\beta_y(s)\beta_y(s_0)}}{2\sin\pi\nu_y}\cos\bigl(|\psi_y(s) - \psi_y(s_0)| - \pi\nu_y\bigr)
+  \end{gathered}\;}
+  \label{eq:GD_y}
+\end{equation}
+\en{where the Green function $G_y$ of \eqref{eq:G} is built with $\beta_y$, $\psi_y$, and $\nu_y$. The horizontal dispersion
+does not change in first order, $\Delta D_x = O(\grave{K}^2)$: a horizontal kick needs $y \neq 0$ at $s_0$, and $y$ on the
+dispersive orbit is already $O(\grave{K})$. The slope $\Delta D_y'$ is obtained with $\partial_s G_y$.}%
+\ja{である。ここで式 \eqref{eq:G} の Green 関数 $G_y$ は $\beta_y$，$\psi_y$，$\nu_y$ で作る。水平分散は 1 次では変化せず，
+$\Delta D_x = O(\grave{K}^2)$ である。水平方向のキックには $s_0$ で $y \neq 0$ が必要であり，分散軌道上の $y$ はすでに
+$O(\grave{K})$ だからである。傾き $\Delta D_y'$ は $\partial_s G_y$ で得られる。}
+
+\en{Compare \eqref{eq:GD_x} and \eqref{eq:GD_y}: the skew quadrupole magnet creates the vertical dispersion with the same
+form as the horizontal change by a quadrupole magnet, but with the vertical optics and the vertical tune $\nu_y$, so its
+amplitude grows as $\nu_y$ approaches an integer. The factor $D_x(s_0)$ shows that a skew quadrupole magnet is effective
+where $D_x$ is large.}%
+\ja{式 \eqref{eq:GD_x} と式 \eqref{eq:GD_y} を比べると，スキュー四極磁石は四極磁石による水平方向の変化と同じ形で鉛直分散を作るが，
+鉛直方向のオプティクスと鉛直チューン $\nu_y$ を用いる。そのため $\nu_y$ が整数に近づくと振幅が大きくなる。因子 $D_x(s_0)$ は，
+スキュー四極磁石が $D_x$ の大きい場所で効果的であることを示す。}
+
+% Slides for this section.
+\slidetitle{\en{Thin skew quadrupole magnet: response of D_y}\ja{薄肉スキュー四極磁石: D_y の応答}}
+\slidemath{\Delta x' = -\grave{K}\,y, \qquad \Delta y' = -\grave{K}\,x}
+\slidepoint{\en{The dispersive orbit x = D_x(s_0) kicks only y: theta_y = -K D_x(s_0)}%
+            \ja{分散軌道 x = D_x(s_0) は y だけを蹴る: θ_y = -K D_x(s_0)}}
+\slidemath{G^{D}_{y}(s;s_0) = -D_x(s_0)\,\frac{\sqrt{\beta_y(s)\beta_y(s_0)}}{2\sin\pi\nu_y}\cos\bigl(|\Delta\psi_y| - \pi\nu_y\bigr)}
+\slidepoint{\en{Delta D_x = O(K^2): no first-order change of the horizontal dispersion}%
+            \ja{ΔD_x = O(K²): 水平分散は 1 次では変わらない}}
+
+\section{\en{Several elements and the response matrices}\ja{複数の磁石と応答行列}}
+\label{sec:response}
+
+\en{For quadrupole magnets $K_j$ and skew quadrupole magnets $\grave{K}_j$ at $s_j$, the first-order changes superpose,}%
+\ja{位置 $s_j$ に四極磁石 $K_j$ とスキュー四極磁石 $\grave{K}_j$ があるとき，1 次の変化は重ね合わせになり，}
+\begin{equation}
+  \Delta D_x(s_i) = \sum_j G^{D}_{x}(s_i;s_j)\,K_j, \qquad \Delta D_y(s_i) = \sum_j G^{D}_{y}(s_i;s_j)\,\grave{K}_j .
+  \label{eq:response}
+\end{equation}
+\en{These are the rows of the dispersion response matrices to the quadrupole and skew quadrupole strengths. Both are the
+closed-orbit response matrix $G(s_i;s_j)$ of \cite{2026-015}, with the column $j$ multiplied by the dispersion $D_x(s_j)$ at the
+element. For finite-length magnets, replace $K D_x$ by $\int k\,D_x\,\mathrm{d}s$ (and $\grave{K} D_x$ by
+$\int\grave{k}\,D_x\,\mathrm{d}s$) over the magnet. The first-order formula holds when $|K\,G(s_0;s_0)| \ll 1$, that is
+$|K\beta_0\cot\pi\nu| \ll 2$.}%
+\ja{これらは，四極磁石とスキュー四極磁石の強さに対する分散の応答行列の行である。どちらも \cite{2026-015} の閉軌道の応答行列
+$G(s_i;s_j)$ の第 $j$ 列に，磁石位置の分散 $D_x(s_j)$ を掛けたものである。有限長の磁石では $K D_x$ を磁石内での
+$\int k\,D_x\,\mathrm{d}s$ に（$\grave{K} D_x$ を $\int\grave{k}\,D_x\,\mathrm{d}s$ に）置き換える。1 次の式が成り立つ条件は
+$|K\,G(s_0;s_0)| \ll 1$，すなわち $|K\beta_0\cot\pi\nu| \ll 2$ である。}
+
+% Slides for this section.
+\slidetitle{\en{Response matrices}\ja{応答行列}}
+\slidemath{\Delta D_x(s_i) = \sum_j G^{D}_{x}(s_i;s_j)\,K_j, \qquad \Delta D_y(s_i) = \sum_j G^{D}_{y}(s_i;s_j)\,\grave{K}_j}
+\slidepoint{\en{Closed-orbit response matrix times D_x(s_j) per column}%
+            \ja{閉軌道の応答行列に，各列で D_x(s_j) を掛けたもの}}
+
+\section{\en{Checks}\ja{確認}}
+
+\en{The notebook performs the following checks. The test ring has $16$ cells with two sector bending magnets
+($\rho = 20\,\mathrm{m}$) each, thin quadrupole magnets of focal length $4\,\mathrm{m}$, and $\nu_x = 5.599$,
+$\nu_y = 5.332$. The periodic dispersion is computed from the one-turn affine map of the whole ring (including the $x$--$y$
+coupling of the skew quadrupole magnet), with no use of the closed forms.}%
+\ja{ノートブックでは次の確認を行っている。試験用のリングは，セル数 $16$，各セルに扇形偏向磁石（$\rho = 20\,\mathrm{m}$）2 台，
+焦点距離 $4\,\mathrm{m}$ の薄肉四極磁石を持ち，$\nu_x = 5.599$，$\nu_y = 5.332$ である。周期分散は，リング全体の 1 周アフィン写像
+（スキュー四極磁石の $x$--$y$ 結合を含む）から求めており，閉じた式は使っていない。}
+\begin{itemize}
+  \item \en{With sympy: $\mathbf{w}$ of \eqref{eq:dv_exact}, the exact change of $\mathbf{v}$ for an arbitrary unperturbed state,
+    the denominator \eqref{eq:denominator}, the slope \eqref{eq:dG}, and the thin limit \eqref{eq:skew_kick}.}%
+        \ja{sympy により，式 \eqref{eq:dv_exact} の $\mathbf{w}$，任意の摂動前の状態に対する $\mathbf{v}$ の厳密な変化，
+    式 \eqref{eq:denominator} の分母，式 \eqref{eq:dG} の傾き，式 \eqref{eq:skew_kick} の薄肉極限を確認した。}
+  \item \en{The exact form \eqref{eq:dD_exact} agrees with the ring result to a relative error below $10^{-9}$ for
+    $K = 10^{-2}$ to $10^{-5}$, and also for the slope change. The first-order form has a relative error
+    $K\,G(s_0;s_0) = 2.5\times 10^{-2}, 2.5\times 10^{-3}, 2.5\times 10^{-4}, 2.5\times 10^{-5}$, proportional to $K$. $D_y$
+    stays zero.}%
+        \ja{厳密な式 \eqref{eq:dD_exact} は，$K = 10^{-2}$ から $10^{-5}$ で，リングの結果と相対誤差 $10^{-9}$ 未満で一致し，
+    傾きの変化についても一致する。1 次の式の相対誤差は $K\,G(s_0;s_0) = 2.5\times 10^{-2}, 2.5\times 10^{-3}, 2.5\times 10^{-4},
+    2.5\times 10^{-5}$ で，$K$ に比例する。$D_y$ は 0 のままである。}
+  \item \en{Skew quadrupole magnet: the first-order $\Delta D_y$ of \eqref{eq:GD_y} has a relative error proportional to
+    $\grave{K}$ ($4.4\times 10^{-6}$, $4.4\times 10^{-8}$, $4.4\times 10^{-10}$ for $\grave{K} = 10^{-3}, 10^{-4}, 10^{-5}$). The
+    horizontal change obeys $\max|\Delta D_x| = 35\,\grave{K}^2$ in this ring, that is second order.}%
+        \ja{スキュー四極磁石: 式 \eqref{eq:GD_y} の 1 次の $\Delta D_y$ の相対誤差は $\grave{K}$ に比例する
+    （$\grave{K} = 10^{-3}, 10^{-4}, 10^{-5}$ で $4.4\times 10^{-6}$，$4.4\times 10^{-8}$，$4.4\times 10^{-10}$）。水平方向の変化は
+    このリングで $\max|\Delta D_x| = 35\,\grave{K}^2$ であり，2 次である。}
+  \item \en{Superposition \eqref{eq:response} for three quadrupole magnets and three skew quadrupole magnets at different
+    places (strengths of order $10^{-5}$): relative errors $5.5\times 10^{-5}$ in $x$ and $1.1\times 10^{-4}$ in $y$.}%
+        \ja{3 台の四極磁石と 3 台のスキュー四極磁石を別の位置に置いた場合の重ね合わせ \eqref{eq:response}（強さは $10^{-5}$ 程度）:
+    相対誤差は $x$ で $5.5\times 10^{-5}$，$y$ で $1.1\times 10^{-4}$ である。}
+\end{itemize}
+
+% no slide: the checks are summarized in the notebook and in the summary slides.
+
+\section{\en{Summary and open points}\ja{まとめと未解決の点}}
+
+\en{With the dispersion $D_x(s_0)$ of the ideal ring at the element, a thin quadrupole magnet changes the horizontal
+dispersion and a thin skew quadrupole magnet creates a vertical dispersion,}%
+\ja{素子位置での理想リングの分散 $D_x(s_0)$ を用いると，薄肉四極磁石は水平分散を変え，薄肉スキュー四極磁石は鉛直分散を作り，}
+\begin{equation}
+  \Delta D_x = -\frac{K\,D_x(s_0)}{1 + K\beta_0\cot(\pi\nu_x)/2}\,G_x(s;s_0), \qquad
+  \Delta D_y = -\grave{K}\,D_x(s_0)\,G_y(s;s_0) ,
+  \label{eq:summary}
+\end{equation}
+\en{the second one to first order. Open points and extensions not treated here:}%
+\ja{後者は 1 次の近似である。本メモで扱わない点と拡張を次に挙げる。}
+\begin{enumerate}
+  \item \en{The exact solution for a skew quadrupole magnet, which needs the coupled one-turn matrix, and $\Delta D_x$ at second
+    order in $\grave{K}$.}%
+        \ja{スキュー四極磁石の厳密解（結合した 1 周転送行列が必要）と，$\grave{K}$ の 2 次の $\Delta D_x$。}
+  \item \en{The change of $R_{56}$, the momentum compaction, and the circumference.}%
+        \ja{$R_{56}$，モーメンタムコンパクション，周長の変化。}
+  \item \en{Second order for several elements, finite-length magnets with the dispersion varying inside the magnet, and the
+    change of the dispersion at second order in $\delta$.}%
+        \ja{複数の磁石に対する 2 次，磁石内で分散が変化する有限長の磁石，$\delta$ の 2 次の分散の変化。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidemath{\Delta D_x = -\frac{K\,D_x(s_0)}{1 + K\beta_0\cot(\pi\nu_x)/2}\,G_x(s;s_0), \qquad
+           \Delta D_y = -\grave{K}\,D_x(s_0)\,G_y(s;s_0)}
+\slidepoint{\en{Verified with sympy and a FODO ring with sector bends, including x-y coupling}%
+            \ja{sympy と，x-y 結合を含む偏向磁石付き FODO リングで確認}}
+\slidepoint{\en{Not covered: exact skew solution, R56, second order}%
+            \ja{未対応: スキューの厳密解，R56，2 次}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}

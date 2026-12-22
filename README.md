@@ -55,7 +55,7 @@ The topics follow one thread: from the equations of motion of an electron in a m
 - **Equations of motion**: canonical equations in curvilinear (Frenet-Serret) coordinates and their expansion to second order, third order, and the exact solution for the Hamiltonian truncated at third order (2026-001, 003, 006, 010).
 - **Transfer maps**: linear, second-order, and third-order maps of a drift, a sector dipole, and a quadrupole, plus linear maps at a fixed momentum deviation, the exact sector bend, and a symplectic perturbative solution for the combined-function magnet (2026-002, 004, 007, 011, 012, 013).
 - **Lie maps**: Lie-map representation of the basic elements and its monomial factorization into closed-form symplectic maps (2026-008, 009).
-- **Linear optics**: dispersion, Courant-Snyder parameters, the closed-orbit Green function, and the Green functions of the tune shift and beta-function change caused by a thin quadrupole (2026-005, 014, 015, 016).
+- **Linear optics**: dispersion, Courant-Snyder parameters, the closed-orbit Green function, and the Green functions of the tune shift and beta-function change caused by a thin quadrupole, and the response of the dispersion to a thin quadrupole and a thin skew quadrupole (2026-005, 014, 015, 016, 017).
 
 Planned topics include radiation damping and nonlinear dynamics (sextupoles, dynamic aperture).
 

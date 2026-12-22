@@ -97,3 +97,8 @@ status = "active"
 slug = "thin_quadrupole_perturbation"
 title = "Green functions of the tune shift and the beta-function change caused by a thin quadrupole magnet"
 status = "active"
+
+[documents."2026-017"]
+slug = "dispersion_green_function"
+title = "Green functions of the dispersion response to a thin quadrupole magnet and a thin skew quadrupole magnet"
+status = "active"

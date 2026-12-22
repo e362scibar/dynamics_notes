@@ -74,6 +74,7 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `symplectic` | symplectic | シンプレクティック | — | — |
 | `thin_lens_approximation` | thin-lens approximation | 薄肉レンズ近似 | 薄いレンズ近似, 薄レンズ近似 | — |
 | `thin_quadrupole_magnet` | thin quadrupole magnet | 薄肉四極磁石 | — | — |
+| `thin_skew_quadrupole_magnet` | thin skew quadrupole magnet | 薄肉スキュー四極磁石 | — | — |
 | `torsion` | torsion | ねじれ | — | Use ねじれ for the geometric property (e.g. zero torsion). Use 捩率 only when a concrete value is given, e.g. 捩率 τ = 0.5 m^-1. |
 | `total_derivative` | total derivative | 全微分 | — | — |
 | `transfer_map` | transfer map | 転送写像 | 伝達写像, 伝送写像 | The nonlinear generalization of the transfer matrix. The second-order transfer map has the elements T_ijk. |
