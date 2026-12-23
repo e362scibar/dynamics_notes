@@ -42,13 +42,13 @@ and (3) the COD passes the sextupole magnets off center, which gives them a norm
 skew quadrupole component (vertical COD) acting on the dispersion. This memo derives $G^{DC}$ in closed form in two
 independent ways: (A) by adding up the three effects with the Green functions of \cite{2026-015} and \cite{2026-017}, and
 (B) by differentiating the COD Green function $G$ with respect to the momentum deviation $\delta$, with the chromatic functions
-of \cite{2026-016}. The two results are compared analytically and numerically, and both are compared with a direct
+of \cite{2026-016}. The two results are shown to be identical algebraically (Sec.~\ref{sec:b_weights}) and are checked numerically, and both are compared with a direct
 closed-orbit calculation in the companion notebook \texttt{dispersion\_response\_to\_kick.py}.}%
 \ja{応答は，キックが作った分散がリングを伝わるだけではない。三つの効果が寄与する。(1) キック自身が運動量に依存する，
 (2) COD が集束要素（四極磁石と偏向磁石）をオフセンターで通る，(3) COD が六極磁石をオフセンターで通り，六極磁石が分散関数に作用する
 ノーマル四極成分（水平 COD）とスキュー四極成分（鉛直 COD）を持つ。本メモでは $G^{DC}$ を二通りの独立な方法で閉じた式として導く。
 (A) \cite{2026-015} と \cite{2026-017} の Green 関数を使って三つの効果を足し合わせる方法，(B) COD の Green 関数 $G$ を運動量偏差
-$\delta$ で微分し，\cite{2026-016} のクロマティックな関数を用いる方法である。二つの結果を解析的にも数値的にも比べ，さらに付随する
+$\delta$ で微分し，\cite{2026-016} のクロマティックな関数を用いる方法である。二つの結果が代数的に同一であることを示し（第~\ref{sec:b_weights} 節），数値でも確かめる。さらに付随する
 ノートブック \texttt{dispersion\_response\_to\_kick.py} で，閉軌道の直接計算とも比べる。}
 
 \en{The following assumptions hold throughout.}%
@@ -90,7 +90,7 @@ $\delta$ で微分し，\cite{2026-016} のクロマティックな関数を用�
 \slidepoint{\en{The kick changes p_x, so the slope jumps by theta / P}%
             \ja{キックは p_x を変えるので，傾きは θ / P だけ跳ぶ}}
 
-\section{\en{The order $\delta\theta$ of the equation of motion}\ja{運動方程式の $\delta\theta$ の次数}}
+\section{\en{The order $\delta\theta$ of the equation of motion}\ja{運動方程式の $\delta\theta$ の項}}
 \label{sec:order}
 
 \en{Add the kick and a distributed sextupole density $m(s)$ to the horizontal equation of \cite{2026-012}, in terms of the slope,}%
@@ -102,14 +102,14 @@ $\delta$ で微分し，\cite{2026-016} のクロマティックな関数を用�
 \en{with the Dirac delta $\delta_\mathrm{D}$. Expand the closed orbit as $x = D_x\,\delta + \theta\,x_1 + \delta\theta\,x_{11}$.
 The order $\theta$ gives $x_1'' + K_x x_1 = \delta_\mathrm{D}(s - s_0)$, so $x_1 = G(s;s_0)$ with}%
 \ja{ここで $\delta_\mathrm{D}$ は Dirac のデルタ関数である。閉軌道を $x = D_x\,\delta + \theta\,x_1 + \delta\theta\,x_{11}$ と展開する。
-$\theta$ の次数は $x_1'' + K_x x_1 = \delta_\mathrm{D}(s - s_0)$ を与えるので，$x_1 = G(s;s_0)$ で}
+$\theta$ の項は $x_1'' + K_x x_1 = \delta_\mathrm{D}(s - s_0)$ を与えるので，$x_1 = G(s;s_0)$ で}
 \begin{equation}
   G(s;s_0) = \frac{\sqrt{\beta(s)\beta(s_0)}}{2\sin\pi\nu}\cos\bigl(|\psi(s) - \psi(s_0)| - \pi\nu\bigr),
   \label{eq:G}
 \end{equation}
 \en{and the order $\delta$ gives $D_x'' + K_x D_x = h$. The sextupole term of \eqref{eq:eom_x} has the cross term $-m\,D_x\,x_1$ at the order
 $\delta\theta$. Collecting the coefficient of $\delta\theta$ (checked with sympy),}%
-\ja{であり，$\delta$ の次数は $D_x'' + K_x D_x = h$ を与える。\eqref{eq:eom_x} の六極磁石の項は $\delta\theta$ の次数で交差項 $-m\,D_x\,x_1$ を持つ。
+\ja{であり，$\delta$ の項は $D_x'' + K_x D_x = h$ を与える。\eqref{eq:eom_x} の六極磁石の項は $\delta\theta$ の項に交差項 $-m\,D_x\,x_1$ を持つ。
 $\delta\theta$ の係数を集めると（sympy で確認した）}
 \begin{equation}
   x_{11}'' + K_x\,x_{11} = \kappa_x(s)\,x_1 - \delta_\mathrm{D}(s - s_0), \qquad \kappa_x = h^2 + k - m\,D_x .
@@ -130,7 +130,7 @@ $-\theta$ として働く。分布したキック $\kappa_x x_1$ は，集束の
 \en{with $\kappa_x = h^2 + k - m D_x$. The vertical plane obeys $y'' + K_y y/P - m\,x\,y/P = \theta_y\delta_\mathrm{D}(s - s_0)/P$ with $K_y = -k$, where $x$
 is the dispersive orbit $D_x\delta$ at the order considered. The same steps give the same equation \eqref{eq:GDC} with $G_y$ built with
 $\beta_y$, $\psi_y$, and $\nu_y$, and}%
-\ja{である。鉛直方向は，$K_y = -k$ として $y'' + K_y y/P - m\,x\,y/P = \theta_y\delta_\mathrm{D}(s - s_0)/P$ に従う。ここで $x$ は，考えている次数では
+\ja{である。鉛直方向は，$K_y = -k$ として $y'' + K_y y/P - m\,x\,y/P = \theta_y\delta_\mathrm{D}(s - s_0)/P$ に従う。ここで $x$ は，考えている範囲では
 分散による軌道 $D_x\delta$ である。同じ手順で，$\beta_y$，$\psi_y$，$\nu_y$ で作った $G_y$ を用いた同じ式 \eqref{eq:GDC} が得られ，}
 \begin{equation}
   \kappa_y = -k + m\,D_x .
@@ -139,11 +139,11 @@ $\beta_y$, $\psi_y$, and $\nu_y$, and}%
 \en{The sign of the sextupole term is opposite in the two planes, as it is for a normal quadrupole component of a sextupole magnet. A
 horizontal kick does not change $D_y$, and a vertical kick does not change $D_x$, at this order: the sextupole terms $\pm m(x^2 - y^2)/2$
 and $m x y$ couple the planes only through the products of the two orbits.}%
-\ja{六極磁石のノーマル四極成分と同様に，六極磁石の項の符号は二つの面で逆である。この次数では，水平キックは $D_y$ を変えず，
+\ja{六極磁石のノーマル四極成分と同様に，六極磁石の項の符号は二つの面で逆である。この範囲では，水平キックは $D_y$ を変えず，
 鉛直キックは $D_x$ を変えない。六極磁石の項 $\pm m(x^2 - y^2)/2$ と $m x y$ が二つの面を結合するのは，二つの軌道の積を通してだけだからである。}
 
 % Slides for this section.
-\slidetitle{\en{The order delta theta}\ja{δθ の次数}}
+\slidetitle{\en{The order delta theta}\ja{δθ の項}}
 \slidemath{x_{11}'' + K_x\,x_{11} = \kappa_x\,x_1 - \delta_\mathrm{D}(s - s_0), \qquad \kappa_x = h^2 + k - m\,D_x}
 \slidemath{G^{DC}_{x}(s;s_0) = -G(s;s_0) + \oint G(s;s')\,\kappa_x(s')\,G(s';s_0)\,\mathrm{d}s'}
 \slidepoint{\en{Vertical: same form with G_y, kappa_y = -k + m D_x}%
@@ -244,6 +244,96 @@ For an interval $[a, b]$ of the ring write $W^{(\cdot)}_{a,b}$ for the sum over 
   \end{aligned}
   \label{eq:conv}
 \end{equation}
+\en{The integrand of \eqref{eq:GDC} is linear in $\kappa$, so \eqref{eq:conv} splits into the focusing elements and the sextupole magnets. Write
+$\kappa = \kappa^{F} + \kappa^{S}$ with $\kappa^{F}_x = h^2 + k$, $\kappa^{S}_x = -m D_x$ ($\kappa^{F}_y = -k$, $\kappa^{S}_y = +m D_x$), and let
+$W^{(F,\cdot)}$, $W^{(S,\cdot)}$, $R^{F}$, $R^{S}$ be the weights \eqref{eq:weights} and the combination \eqref{eq:R} built with $\kappa^{F}$ and $\kappa^{S}$.
+Then $G^{DC} = -G + (\text{focusing}) + (\text{sextupole})$ with the focusing elements off center}%
+\ja{式 \eqref{eq:GDC} の被積分関数は $\kappa$ について線形なので，式 \eqref{eq:conv} は集束要素と六極磁石に分けられる。
+$\kappa = \kappa^{F} + \kappa^{S}$，$\kappa^{F}_x = h^2 + k$，$\kappa^{S}_x = -m D_x$（$\kappa^{F}_y = -k$，$\kappa^{S}_y = +m D_x$）とおき，
+式 \eqref{eq:weights} の重みと式 \eqref{eq:R} の組合せを $\kappa^{F}$，$\kappa^{S}$ で作ったものをそれぞれ $W^{(F,\cdot)}$，$W^{(S,\cdot)}$，$R^{F}$，$R^{S}$ と書く。
+すると $G^{DC} = -G + (\text{集束要素の項}) + (\text{六極磁石の項})$ であり，集束要素のオフセンター通過は}
+\begin{equation}
+  \begin{aligned}
+  \oint G\kappa^{F}G\,\mathrm{d}s' = \frac{\sqrt{\beta\beta_0}}{8\sin^2\pi\nu}\Bigl\{
+  &\cos\Delta\,\bigl[W^{(F,0)}_{0,s_0} + W^{(F,0)}_{s,L}\bigr] + \cos(\Delta - \mu)\,W^{(F,0)}_{s_0,s} \\
+  &+ R^{F}(\psi + \psi_0 - \mu;\,0, s_0) + R^{F}(\psi + \psi_0;\,s_0, s) \\
+  &+ R^{F}(\psi + \psi_0 + \mu;\,s, L)\Bigr\} ,
+  \end{aligned}
+  \label{eq:conv_F}
+\end{equation}
+\en{Substituting \eqref{eq:R}, the focusing part \eqref{eq:conv_F} reads}%
+\ja{式 \eqref{eq:R} を代入すると，集束要素の項 \eqref{eq:conv_F} は}
+\begin{equation}
+  \begin{aligned}
+  \oint G\kappa^{F}G\,\mathrm{d}s' = \frac{\sqrt{\beta\beta_0}}{8\sin^2\pi\nu}\Bigl\{
+  &\cos\Delta\,\bigl[W^{(F,0)}_{0,s_0} + W^{(F,0)}_{s,L}\bigr] + \cos(\Delta - \mu)\,W^{(F,0)}_{s_0,s} \\
+  &+ \cos(\psi + \psi_0 - \mu)\,W^{(F,c)}_{0,s_0} \\
+  &+ \sin(\psi + \psi_0 - \mu)\,W^{(F,s)}_{0,s_0} \\
+  &+ \cos(\psi + \psi_0)\,W^{(F,c)}_{s_0,s} \\
+  &+ \sin(\psi + \psi_0)\,W^{(F,s)}_{s_0,s} \\
+  &+ \cos(\psi + \psi_0 + \mu)\,W^{(F,c)}_{s,L} \\
+  &+ \sin(\psi + \psi_0 + \mu)\,W^{(F,s)}_{s,L} \Bigr\} .
+  \end{aligned}
+  \label{eq:conv_F_expl}
+\end{equation}
+\en{and the sextupole magnets off center}%
+\ja{六極磁石のオフセンター通過は}
+\begin{equation}
+  \begin{aligned}
+  \oint G\kappa^{S}G\,\mathrm{d}s' = \frac{\sqrt{\beta\beta_0}}{8\sin^2\pi\nu}\Bigl\{
+  &\cos\Delta\,\bigl[W^{(S,0)}_{0,s_0} + W^{(S,0)}_{s,L}\bigr] + \cos(\Delta - \mu)\,W^{(S,0)}_{s_0,s} \\
+  &+ R^{S}(\psi + \psi_0 - \mu;\,0, s_0) + R^{S}(\psi + \psi_0;\,s_0, s) \\
+  &+ R^{S}(\psi + \psi_0 + \mu;\,s, L)\Bigr\} ,
+  \end{aligned}
+  \label{eq:conv_S}
+\end{equation}
+\en{Substituting \eqref{eq:R}, the sextupole part \eqref{eq:conv_S} reads}%
+\ja{式 \eqref{eq:R} を代入すると，六極磁石の項 \eqref{eq:conv_S} は}
+\begin{equation}
+  \begin{aligned}
+  \oint G\kappa^{S}G\,\mathrm{d}s' = \frac{\sqrt{\beta\beta_0}}{8\sin^2\pi\nu}\Bigl\{
+  &\cos\Delta\,\bigl[W^{(S,0)}_{0,s_0} + W^{(S,0)}_{s,L}\bigr] + \cos(\Delta - \mu)\,W^{(S,0)}_{s_0,s} \\
+  &+ \cos(\psi + \psi_0 - \mu)\,W^{(S,c)}_{0,s_0} \\
+  &+ \sin(\psi + \psi_0 - \mu)\,W^{(S,s)}_{0,s_0} \\
+  &+ \cos(\psi + \psi_0)\,W^{(S,c)}_{s_0,s} \\
+  &+ \sin(\psi + \psi_0)\,W^{(S,s)}_{s_0,s} \\
+  &+ \cos(\psi + \psi_0 + \mu)\,W^{(S,c)}_{s,L} \\
+  &+ \sin(\psi + \psi_0 + \mu)\,W^{(S,s)}_{s,L} \Bigr\} .
+  \end{aligned}
+  \label{eq:conv_S_expl}
+\end{equation}
+\en{The weights in the interval $[s_0, s]$ are, from \eqref{eq:weights} with $\kappa^{F}$ and $\kappa^{S}$ (upper sign $x$, lower sign $y$),}%
+\ja{区間 $[s_0, s]$ の重みは，式 \eqref{eq:weights} を $\kappa^{F}$，$\kappa^{S}$ で作ったものである（上の符号が $x$，下の符号が $y$）。}
+\begin{equation}
+  \begin{aligned}
+  W^{(F,c)}_{s_0,s} &= \int_{s_0}^{s}\kappa^{F}\beta\cos 2\psi\,\mathrm{d}s' , &
+  W^{(F,s)}_{s_0,s} &= \int_{s_0}^{s}\kappa^{F}\beta\sin 2\psi\,\mathrm{d}s' , \\
+  W^{(S,c)}_{s_0,s} &= \mp\,m\int_{s_0}^{s}D_x\,\beta\cos 2\psi\,\mathrm{d}s' , &
+  W^{(S,s)}_{s_0,s} &= \mp\,m\int_{s_0}^{s}D_x\,\beta\sin 2\psi\,\mathrm{d}s' ,
+  \end{aligned}
+  \label{eq:W_interval}
+\end{equation}
+\en{with $\kappa^{F}_x = h^2 + k$ and $\kappa^{F}_y = -k$. Here $m$ is constant in a sextupole magnet and zero elsewhere. For thin elements $j$ at $s_j$
+in $[s_0, s]$, with $\kappa^{F}_j l_j = K_j$ ($-K_j$ in $y$) for a quadrupole magnet and $m_j l_j$ the integrated sextupole strength,}%
+\ja{ここで $\kappa^{F}_x = h^2 + k$，$\kappa^{F}_y = -k$ である。$m$ は六極磁石の中でだけ一定の値を持ち，その外では 0 である。区間 $[s_0, s]$ にある位置 $s_j$ の薄肉要素
+$j$ では，四極磁石の $\kappa^{F}_j l_j = K_j$（$y$ では $-K_j$），六極磁石の積分強度 $m_j l_j$ を用いて}
+\begin{equation}
+  \begin{aligned}
+  W^{(F,c)}_{s_0,s} &= \sum_{s_j\in[s_0,s]}\kappa^{F}_j l_j\,\beta_j\cos 2\psi_j , \\
+  W^{(F,s)}_{s_0,s} &= \sum_{s_j\in[s_0,s]}\kappa^{F}_j l_j\,\beta_j\sin 2\psi_j , \\
+  W^{(S,c)}_{s_0,s} &= \mp\sum_{s_j\in[s_0,s]}m_j l_j\,D_{x,j}\,\beta_j\cos 2\psi_j , \\
+  W^{(S,s)}_{s_0,s} &= \mp\sum_{s_j\in[s_0,s]}m_j l_j\,D_{x,j}\,\beta_j\sin 2\psi_j .
+  \end{aligned}
+  \label{eq:W_thin}
+\end{equation}
+\en{The weights of the other intervals $[0, s_0]$ and $[s, L]$, and $W^{(\cdot,0)}$, are obtained by replacing the interval and the factor
+$\cos 2\psi$ or $\sin 2\psi$ by $1$. In practice they are differences of the prefix sums of the weights.}%
+\ja{他の区間 $[0, s_0]$，$[s, L]$ の重みと $W^{(\cdot,0)}$ は，区間を置き換え，$\cos 2\psi$ または $\sin 2\psi$ を $1$ に置き換えれば得られる。
+実際には重みの累積和の差として計算する。}
+\en{The sum of the two is \eqref{eq:conv}. The weights $W^{(F,\cdot)}$ are fixed by the lattice alone, while $W^{(S,\cdot)}$ also contains $D_x$ and the
+sextupole strength $m$, so the sextupole part can be updated alone when the sextupole magnets are changed.}%
+\ja{両者の和が式 \eqref{eq:conv} である。重み $W^{(F,\cdot)}$ はラティスだけで決まり，$W^{(S,\cdot)}$ は $D_x$ と六極磁石の強さ $m$ も含む。
+したがって，六極磁石を変えたときは六極磁石の項だけを更新すればよい。}
 \en{For $s < s_0$ exchange the roles of $s$ and $s_0$: the Green function is symmetric, so is the convolution. Together with \eqref{eq:GDC},
 $G^{DC}$ is a function of $\beta$, $\psi$, $\nu$ at the two positions and the prefix sums of the weights at $s_0$ and at $s$ only. The weights
 (three numbers per element and plane, with $D_x$ included for the sextupole magnets) are the parameters that can be computed in advance for the
@@ -273,11 +363,31 @@ $x_c(s;\delta) = G_\delta(s;s_0)\,\theta/P$ なので}
   \frac{\Delta D}{\theta} = \frac{\partial}{\partial\delta}\Bigl[\frac{G_\delta}{P}\Bigr]_{\delta=0} = \partial_\delta G - G .
   \label{eq:dG_ddelta}
 \end{equation}
-\en{Here $-G$ is the first term of \eqref{eq:GDC}, so $\partial_\delta G$ must equal the convolution. We check this by differentiating the closed form
-\eqref{eq:G}. With $\partial_\delta K = -\kappa$ (and $\kappa = h^2 + k - m D_x$ again) the chromatic functions are given by
+\en{Here $-G$ is the first term of \eqref{eq:GDC}, so $\partial_\delta G$ must equal the convolution. This holds in general; it is the first variation of
+the inverse of an operator (the resolvent identity, $\mathrm{d}(A^{-1}) = -A^{-1}\,\mathrm{d}A\,A^{-1}$).
+Let $L_\delta = \mathrm{d}^2/\mathrm{d}s^2 + K_\delta(s)$ be the Hill operator on periodic functions, so that $G_\delta$ is its inverse: $L_\delta G_\delta(s;s_0) = \delta_\mathrm{D}(s - s_0)$.
+Differentiating with respect to $\delta$ at $\delta = 0$ and using $\partial_\delta K = -\kappa$ gives $L\,\partial_\delta G = -(\partial_\delta K)\,G = \kappa\,G$. The periodic solution of $L u = f$ is
+$u = \oint G f\,\mathrm{d}s'$, hence}%
+\ja{ここで $-G$ は式 \eqref{eq:GDC} の第 1 項であるから，$\partial_\delta G$ が畳み込みに等しくなければならない。これは一般に成り立つ。作用素の逆の 1 次の変分
+（リゾルベント恒等式，$\mathrm{d}(A^{-1}) = -A^{-1}\,\mathrm{d}A\,A^{-1}$）である。
+周期関数に作用する Hill 作用素を $L_\delta = \mathrm{d}^2/\mathrm{d}s^2 + K_\delta(s)$ とすると，$G_\delta$ はその逆であり $L_\delta G_\delta(s;s_0) = \delta_\mathrm{D}(s - s_0)$ を満たす。
+これを $\delta = 0$ で $\delta$ について微分し，$\partial_\delta K = -\kappa$ を用いると $L\,\partial_\delta G = -(\partial_\delta K)\,G = \kappa\,G$ となる。
+$L u = f$ の周期解は $u = \oint G f\,\mathrm{d}s'$ なので}
+\begin{equation}
+  \partial_\delta G(s;s_0) = \oint G(s;s')\,\kappa(s')\,G(s';s_0)\,\mathrm{d}s' .
+  \label{eq:dG_general}
+\end{equation}
+\en{The proof needs only that the periodic boundary condition does not depend on $\delta$ and that $L$ is invertible ($\nu$ is not an integer); it holds for any $\kappa$,
+so also for the focusing and the sextupole parts separately. Hence methods A and B are the same function for every lattice. The rest of this section and Sec.~\ref{sec:b_weights} check this
+explicitly with the closed forms of the chromatic functions, which also tests those closed forms. We differentiate the closed form
+\eqref{eq:G}.}%
+\ja{証明に必要なのは，周期境界条件が $\delta$ に依らないことと，$L$ が可逆であること（$\nu$ が整数でないこと）だけである。任意の $\kappa$ について成り立つので，
+集束要素の項と六極磁石の項のそれぞれについても成り立つ。したがって方法 A と B は，どのラティスでも同じ関数である。この節の残りと第~\ref{sec:b_weights} 節は，
+これをクロマティックな関数の閉じた式で明示的に確かめるものであり，その閉じた式自体の検証にもなる。閉じた式 \eqref{eq:G} を微分する。}
+
+\en{With $\partial_\delta K = -\kappa$ (and $\kappa = h^2 + k - m D_x$ again) the chromatic functions are given by
 the first-order Green functions of \cite{2026-016}:}%
-\ja{ここで $-G$ は式 \eqref{eq:GDC} の第 1 項であるから，$\partial_\delta G$ が畳み込みに等しくなければならない。これを閉じた式 \eqref{eq:G} の微分で確かめる。
-$\partial_\delta K = -\kappa$（$\kappa = h^2 + k - m D_x$ は同じ）として，クロマティックな関数は \cite{2026-016} の 1 次の Green 関数で与えられる。}
+\ja{$\partial_\delta K = -\kappa$（$\kappa = h^2 + k - m D_x$ は同じ）として，クロマティックな関数は \cite{2026-016} の 1 次の Green 関数で与えられる。}
 \begin{equation}
   \xi = \partial_\delta\nu = -\frac{W^{(0)}_{0,L}}{4\pi}, \qquad
   b(\psi) = \frac{\partial_\delta\beta}{\beta} = \frac{1}{2\sin\mu}\oint\kappa\beta'\cos\bigl(2|\psi - \psi'| - \mu\bigr)\,\mathrm{d}s' .
@@ -315,13 +425,13 @@ factor $1/\sin\pi\nu$. With \eqref{eq:dG_ddelta} this is the response $G^{DC} = 
 beta beat and the phase-advance change, which are standard chromatic functions, and it does not use a Green function of the dispersion. The
 result is a function of the same prefix sums of the weights as method A. The two methods agree: in the notebook the closed forms \eqref{eq:conv} and \eqref{eq:dG_closed} differ by at most $2\times10^{-15}$ relative
 on the test ring, and by at most $10^{-14}$ relative for random values of $\beta$, $\psi$, $\nu$ and the prefix sums that are not tied to any ring. We take this as numerical
-evidence that they are two forms of the same function, as expected because $\partial_\delta G$ is the first-order response of the Green function of the Hill equation to the strength change $-\kappa\,\delta$;
-an algebraic proof is not given here.}%
+evidence that they are two forms of the same function, as expected because $\partial_\delta G$ is the first-order response of the Green function of the Hill equation to the strength change $-\kappa\,\delta$.
+The general proof is \eqref{eq:dG_general}, and the explicit algebraic reduction is given in Sec.~\ref{sec:b_weights}.}%
 \ja{である。ここで $b = b(\psi)$，$b_0 = b(\psi_0)$ である。三つの項は，振幅の変化，余弦の中の位相進みとチューンの変化，因子 $1/\sin\pi\nu$ の変化である。
 式 \eqref{eq:dG_ddelta} と合わせると，これが方法 B の応答 $G^{DC} = \partial_\delta G - G$ である。使うのはクロマティシティ，ベータビート，位相進みの変化という
 標準的なクロマティックな関数だけで，分散関数の Green 関数は使わない。結果は方法 A と同じ重みの累積和の関数である。二つの方法は一致する。ノートブックでは，閉じた式 \eqref{eq:conv} と \eqref{eq:dG_closed} の相対差は，試験用リングで最大 $2\times10^{-15}$，リングに結び付けない
 $\beta$，$\psi$，$\nu$，重みの累積和のランダムな値でも最大 $10^{-14}$ であった。これを，二つが同じ関数の二つの形であることの数値的な裏付けとする。$\partial_\delta G$ は，強さの変化 $-\kappa\,\delta$ に対する Hill 方程式の
-Green 関数の 1 次の応答だから，一致は予想どおりである。代数的な証明は本メモでは与えない。}
+Green 関数の 1 次の応答だから，一致は予想どおりである。一般的な証明は式 \eqref{eq:dG_general} であり，明示的な代数的変形は第~\ref{sec:b_weights} 節で与える。}
 
 % Slides for this section.
 \slidetitle{\en{Method B: differentiate the COD Green function}\ja{方法 B: COD の Green 関数の微分}}
@@ -330,6 +440,200 @@ Green 関数の 1 次の応答だから，一致は予想どおりである。�
 \slidepoint{\en{Chromaticity, beta beat, phase-advance change: all sums of the same weights}%
             \ja{クロマティシティ，ベータビート，位相進みの変化: すべて同じ重みの和}}
 \slidepoint{\en{Agrees with method A to rounding error}\ja{方法 A と丸め誤差の範囲で一致}}
+
+\section{\en{Method B written with the weights}\ja{重みで書き下した方法 B}}
+\label{sec:b_weights}
+
+\en{To bring \eqref{eq:dG_closed} close to the closed form \eqref{eq:conv} of method A, we write every ingredient of it with the weights of Sec.~\ref{sec:weights}.
+Take $s_0 < s$, so $\psi_\mathrm{lo} = \psi_0 = \psi(s_0)$, $\psi_\mathrm{hi} = \psi = \psi(s)$, and $\Delta = \psi - \psi_0$, and use the combinations
+$R$ of \eqref{eq:R} and
+$S(\varphi; a, b) = \sin\varphi\,W^{(c)}_{a,b} - \cos\varphi\,W^{(s)}_{a,b} = \int_a^b\kappa\beta\sin(\varphi - 2\psi')\,\mathrm{d}s'$.
+Here $W$ is the weight of the total $\kappa = \kappa^{F} + \kappa^{S}$; it is the sum of the weights of the focusing elements and of the sextupole magnets, as in
+\eqref{eq:conv_F} and \eqref{eq:conv_S}.}%
+\ja{式 \eqref{eq:dG_closed} を方法 A の閉じた式 \eqref{eq:conv} に近づけるため，その材料をすべて第~\ref{sec:weights} 節の重みで書き下す。
+$s_0 < s$ とし，$\psi_\mathrm{lo} = \psi_0 = \psi(s_0)$，$\psi_\mathrm{hi} = \psi = \psi(s)$，$\Delta = \psi - \psi_0$ とおく。
+式 \eqref{eq:R} の $R$ と，
+$S(\varphi; a, b) = \sin\varphi\,W^{(c)}_{a,b} - \cos\varphi\,W^{(s)}_{a,b} = \int_a^b\kappa\beta\sin(\varphi - 2\psi')\,\mathrm{d}s'$
+を用いる。ここで $W$ は全体の $\kappa = \kappa^{F} + \kappa^{S}$ の重みであり，式 \eqref{eq:conv_F}，\eqref{eq:conv_S} と同様に，集束要素の重みと六極磁石の重みの和である。}
+
+\en{\textbf{The beta beat $b(\psi)$.} In \eqref{eq:xi_b} the absolute value $|\psi - \psi'|$ splits the ring at $s$: $\psi' < \psi$ gives
+$\cos(2\psi - 2\psi' - \mu) = \cos(2\psi - \mu)\cos2\psi' + \sin(2\psi - \mu)\sin2\psi'$ and $\psi' > \psi$ gives
+$\cos(2\psi' - 2\psi - \mu) = \cos(2\psi + \mu)\cos2\psi' + \sin(2\psi + \mu)\sin2\psi'$. Hence}%
+\ja{\textbf{ベータビート $b(\psi)$。}式 \eqref{eq:xi_b} の絶対値 $|\psi - \psi'|$ は，リングを $s$ で分ける。$\psi' < \psi$ では
+$\cos(2\psi - 2\psi' - \mu) = \cos(2\psi - \mu)\cos2\psi' + \sin(2\psi - \mu)\sin2\psi'$，$\psi' > \psi$ では
+$\cos(2\psi' - 2\psi - \mu) = \cos(2\psi + \mu)\cos2\psi' + \sin(2\psi + \mu)\sin2\psi'$ となる。したがって}
+\begin{equation}
+  \begin{aligned}
+  b(\psi) = \frac{1}{2\sin\mu}\Bigl[
+  &\cos(2\psi - \mu)\,W^{(c)}_{0,s} + \sin(2\psi - \mu)\,W^{(s)}_{0,s} \\
+  &+ \cos(2\psi + \mu)\,W^{(c)}_{s,L} + \sin(2\psi + \mu)\,W^{(s)}_{s,L}\Bigr] \\
+  = \frac{1}{2\sin\mu}&\bigl[R(2\psi - \mu;\,0, s) + R(2\psi + \mu;\,s, L)\bigr] ,
+  \end{aligned}
+  \label{eq:b_weights}
+\end{equation}
+\en{and $b_0 = b(\psi_0)$ is the same expression with $s \to s_0$ and $\psi \to \psi_0$.}%
+\ja{であり，$b_0 = b(\psi_0)$ は $s \to s_0$，$\psi \to \psi_0$ とした同じ式である。}
+
+\en{\textbf{The phase-advance change $\Phi$.} The three pieces of $F$ in \eqref{eq:Phi}, integrated with $\kappa\beta'$ over $[0, s_0]$, $[s_0, s]$, and $[s, L]$, give
+$\tfrac12[S(2\psi - \mu;0,s_0) - S(2\psi_0 - \mu;0,s_0)]$,
+$\tfrac12[S(2\psi - \mu;s_0,s) - S(2\psi_0 + \mu;s_0,s) + 2\sin\mu\,W^{(0)}_{s_0,s}]$, and
+$\tfrac12[S(2\psi + \mu;s,L) - S(2\psi_0 + \mu;s,L)]$. Joining the terms with the same phase,}%
+\ja{\textbf{位相進みの変化 $\Phi$。}式 \eqref{eq:Phi} の $F$ の三つの場合に $\kappa\beta'$ を掛けて $[0, s_0]$，$[s_0, s]$，$[s, L]$ で積分すると，それぞれ
+$\tfrac12[S(2\psi - \mu;0,s_0) - S(2\psi_0 - \mu;0,s_0)]$，
+$\tfrac12[S(2\psi - \mu;s_0,s) - S(2\psi_0 + \mu;s_0,s) + 2\sin\mu\,W^{(0)}_{s_0,s}]$，
+$\tfrac12[S(2\psi + \mu;s,L) - S(2\psi_0 + \mu;s,L)]$ となる。同じ位相の項をまとめると}
+\begin{equation}
+  \begin{aligned}
+  \Phi = -\frac{1}{4\sin\mu}\Bigl\{
+  &S(2\psi - \mu;\,0, s) + S(2\psi + \mu;\,s, L) \\
+  &- S(2\psi_0 - \mu;\,0, s_0) - S(2\psi_0 + \mu;\,s_0, L) + 2\sin\mu\,W^{(0)}_{s_0,s}\Bigr\} ,
+  \end{aligned}
+  \label{eq:Phi_weights}
+\end{equation}
+\en{and the chromaticity is $\xi = -W^{(0)}_{0,L}/(4\pi)$ from \eqref{eq:xi_b}.}%
+\ja{であり，クロマティシティは式 \eqref{eq:xi_b} の $\xi = -W^{(0)}_{0,L}/(4\pi)$ である。}
+
+\en{\textbf{Substitution into \eqref{eq:dG_closed}.} Insert $G = \sqrt{\beta\beta_0}\cos(\Delta - \pi\nu)/(2\sin\pi\nu)$ from \eqref{eq:G},
+$\xi$ from \eqref{eq:xi_b}, so that $-\pi\xi = W^{(0)}_{0,L}/4$, and $\Phi$ from \eqref{eq:Phi}:}%
+\ja{\textbf{式 \eqref{eq:dG_closed} への代入。}式 \eqref{eq:G} の $G = \sqrt{\beta\beta_0}\cos(\Delta - \pi\nu)/(2\sin\pi\nu)$，式 \eqref{eq:xi_b} の $\xi$（$-\pi\xi = W^{(0)}_{0,L}/4$），
+式 \eqref{eq:Phi} の $\Phi$ を代入すると}
+\begin{equation}
+  \begin{aligned}
+  \partial_\delta G = \frac{\sqrt{\beta\beta_0}}{2\sin\pi\nu}\Bigl\{
+  &\Bigl[\frac{b + b_0}{2} + \frac{W^{(0)}_{0,L}}{4}\cot\pi\nu\Bigr]\cos(\Delta - \pi\nu) \\
+  &- \Bigl[\Phi + \frac{W^{(0)}_{0,L}}{4}\Bigr]\sin(\Delta - \pi\nu)\Bigr\} ,
+  \end{aligned}
+  \label{eq:dG_subst}
+\end{equation}
+\en{with $b$, $b_0$ from \eqref{eq:b_weights} and $\Phi$ from \eqref{eq:Phi_weights}. The terms with $W^{(0)}_{0,L}$ combine by
+$\cot\pi\nu\cos(\Delta - \pi\nu) - \sin(\Delta - \pi\nu) = \cos\Delta/\sin\pi\nu$:}%
+\ja{ここで $b$，$b_0$ は式 \eqref{eq:b_weights}，$\Phi$ は式 \eqref{eq:Phi_weights} である。$W^{(0)}_{0,L}$ を含む項は
+$\cot\pi\nu\cos(\Delta - \pi\nu) - \sin(\Delta - \pi\nu) = \cos\Delta/\sin\pi\nu$ によってまとまり}
+\begin{equation}
+  \partial_\delta G = \frac{\sqrt{\beta\beta_0}}{2\sin\pi\nu}\Bigl\{
+  \frac{b + b_0}{2}\cos(\Delta - \pi\nu) - \Phi\,\sin(\Delta - \pi\nu)\Bigr\}
+  + \frac{\sqrt{\beta\beta_0}}{8\sin^2\pi\nu}\,W^{(0)}_{0,L}\cos\Delta .
+  \label{eq:dG_subst2}
+\end{equation}
+\en{The last term has the same prefactor $\sqrt{\beta\beta_0}/(8\sin^2\pi\nu)$ as \eqref{eq:conv}. The terms with $b$, $b_0$, and $\Phi$ are brought to the same
+prefactor below.}%
+\ja{最後の項は，式 \eqref{eq:conv} と同じ係数 $\sqrt{\beta\beta_0}/(8\sin^2\pi\nu)$ を持つ。$b$，$b_0$，$\Phi$ を含む項を同じ係数にそろえる作業は，以下で行う。}
+
+\en{Substitute \eqref{eq:b_weights} and \eqref{eq:Phi_weights} into the first term of \eqref{eq:dG_subst2}. The mean beta beat is}%
+\ja{式 \eqref{eq:dG_subst2} の第 1 項に式 \eqref{eq:b_weights}，\eqref{eq:Phi_weights} を代入する。平均のベータビートは}
+\begin{equation}
+  \begin{aligned}
+  \frac{b + b_0}{2} = \frac{1}{4\sin\mu}\bigl[&R(2\psi - \mu;0,s) + R(2\psi + \mu;s,L) \\
+  &+ R(2\psi_0 - \mu;0,s_0) + R(2\psi_0 + \mu;s_0,L)\bigr] ,
+  \end{aligned}
+\end{equation}
+\en{so the prefactor becomes $\sqrt{\beta\beta_0}/(8\sin\pi\nu\sin\mu)$ and}%
+\ja{なので，係数は $\sqrt{\beta\beta_0}/(8\sin\pi\nu\sin\mu)$ となり}
+\begin{equation}
+  \begin{aligned}
+  \partial_\delta G ={}& \frac{\sqrt{\beta\beta_0}}{8\sin\pi\nu\sin\mu}\Bigl\{ \\
+  &\quad\bigl[R(2\psi - \mu;\,0, s) + R(2\psi + \mu;\,s, L)\bigr]\cos(\Delta - \pi\nu) \\
+  &+ \bigl[R(2\psi_0 - \mu;\,0, s_0) + R(2\psi_0 + \mu;\,s_0, L)\bigr]\cos(\Delta - \pi\nu) \\
+  &+ \bigl[S(2\psi - \mu;\,0, s) + S(2\psi + \mu;\,s, L)\bigr]\sin(\Delta - \pi\nu) \\
+  &- \bigl[S(2\psi_0 - \mu;\,0, s_0) + S(2\psi_0 + \mu;\,s_0, L)\bigr]\sin(\Delta - \pi\nu) \\
+  &+ 2\sin\mu\,W^{(0)}_{s_0,s}\sin(\Delta - \pi\nu)\Bigr\}
+  + \frac{\sqrt{\beta\beta_0}}{8\sin^2\pi\nu}\,W^{(0)}_{0,L}\cos\Delta .
+  \end{aligned}
+  \label{eq:dG_subst3}
+\end{equation}
+\en{Here $R$ and $S$ are the combinations of the weights $W^{(c)}$ and $W^{(s)}$ defined above, and $W$ is the weight of the total $\kappa$.}%
+\ja{ここで $R$，$S$ は上で定義した重み $W^{(c)}$，$W^{(s)}$ の組合せであり，$W$ は全体の $\kappa$ の重みである。}
+
+\en{\textbf{Double-angle replacement.} With $\sin\mu = 2\sin\pi\nu\cos\pi\nu$ the prefactor of \eqref{eq:dG_subst3} is
+$\sqrt{\beta\beta_0}/(16\sin^2\pi\nu\cos\pi\nu)$, the term $2\sin\mu\,W^{(0)}_{s_0,s}$ becomes $4\sin\pi\nu\cos\pi\nu\,W^{(0)}_{s_0,s}$, and the last
+term of \eqref{eq:dG_subst3} has the same prefactor if its numerator is multiplied by $2\cos\pi\nu$:}%
+\ja{\textbf{倍角公式による置き換え。}$\sin\mu = 2\sin\pi\nu\cos\pi\nu$ により，式 \eqref{eq:dG_subst3} の係数は
+$\sqrt{\beta\beta_0}/(16\sin^2\pi\nu\cos\pi\nu)$，項 $2\sin\mu\,W^{(0)}_{s_0,s}$ は $4\sin\pi\nu\cos\pi\nu\,W^{(0)}_{s_0,s}$ となり，式 \eqref{eq:dG_subst3} の最後の項も，
+分子に $2\cos\pi\nu$ を掛ければ同じ係数になる。}
+\begin{equation}
+  \begin{aligned}
+  \partial_\delta G ={}& \frac{\sqrt{\beta\beta_0}}{16\sin^2\pi\nu\cos\pi\nu}\Bigl\{ \\
+  &\quad\bigl[R(2\psi - 2\pi\nu;\,0, s) + R(2\psi + 2\pi\nu;\,s, L)\bigr]\cos(\Delta - \pi\nu) \\
+  &\quad+ \bigl[R(2\psi_0 - 2\pi\nu;\,0, s_0) + R(2\psi_0 + 2\pi\nu;\,s_0, L)\bigr]\cos(\Delta - \pi\nu) \\
+  &\quad+ \bigl[S(2\psi - 2\pi\nu;\,0, s) + S(2\psi + 2\pi\nu;\,s, L)\bigr]\sin(\Delta - \pi\nu) \\
+  &\quad- \bigl[S(2\psi_0 - 2\pi\nu;\,0, s_0) + S(2\psi_0 + 2\pi\nu;\,s_0, L)\bigr]\sin(\Delta - \pi\nu) \\
+  &\quad+ 4\sin\pi\nu\cos\pi\nu\,W^{(0)}_{s_0,s}\sin(\Delta - \pi\nu) \\
+  &\quad+ 2\cos\pi\nu\,W^{(0)}_{0,L}\cos\Delta\Bigr\} .
+  \end{aligned}
+  \label{eq:dG_half}
+\end{equation}
+
+\en{\textbf{$R$ and $S$ with the weights.} By definition $R(\varphi;a,b) = \cos\varphi\,W^{(c)}_{a,b} + \sin\varphi\,W^{(s)}_{a,b}$ and
+$S(\varphi;a,b) = \sin\varphi\,W^{(c)}_{a,b} - \cos\varphi\,W^{(s)}_{a,b}$. In \eqref{eq:dG_half} each $R$ appears with $\cos\theta$ and the $S$ with the same arguments
+with $\pm\sin\theta$, where $\theta = \Delta - \pi\nu$. The product-to-sum formulas give
+$R(\varphi)\cos\theta + S(\varphi)\sin\theta = R(\varphi - \theta)$ and $R(\varphi)\cos\theta - S(\varphi)\sin\theta = R(\varphi + \theta)$ for the same interval.
+With $\Theta = \psi + \psi_0$, the arguments are $2\psi - 2\pi\nu - \theta = \Theta - \pi\nu$, $2\psi + 2\pi\nu - \theta = \Theta + 3\pi\nu$,
+$2\psi_0 - 2\pi\nu + \theta = \Theta - 3\pi\nu$, and $2\psi_0 + 2\pi\nu + \theta = \Theta + \pi\nu$. Writing $R$ with the weights,}%
+\ja{\textbf{$R$ と $S$ の重みによる表現。}定義により $R(\varphi;a,b) = \cos\varphi\,W^{(c)}_{a,b} + \sin\varphi\,W^{(s)}_{a,b}$，
+$S(\varphi;a,b) = \sin\varphi\,W^{(c)}_{a,b} - \cos\varphi\,W^{(s)}_{a,b}$ である。式 \eqref{eq:dG_half} では，各 $R$ に $\cos\theta$ が，同じ引数の $S$ に $\pm\sin\theta$ が掛かる。ここで
+$\theta = \Delta - \pi\nu$ である。積和の公式により，同じ区間で
+$R(\varphi)\cos\theta + S(\varphi)\sin\theta = R(\varphi - \theta)$，$R(\varphi)\cos\theta - S(\varphi)\sin\theta = R(\varphi + \theta)$ となる。
+$\Theta = \psi + \psi_0$ とおくと，引数は $2\psi - 2\pi\nu - \theta = \Theta - \pi\nu$，$2\psi + 2\pi\nu - \theta = \Theta + 3\pi\nu$，
+$2\psi_0 - 2\pi\nu + \theta = \Theta - 3\pi\nu$，$2\psi_0 + 2\pi\nu + \theta = \Theta + \pi\nu$ である。$R$ を重みで書くと}
+\begin{equation}
+  \begin{aligned}
+  \partial_\delta G ={}& \frac{\sqrt{\beta\beta_0}}{16\sin^2\pi\nu\cos\pi\nu}\Bigl\{ \\
+  &\quad\cos(\Theta - \pi\nu)\,W^{(c)}_{0,s} + \sin(\Theta - \pi\nu)\,W^{(s)}_{0,s} \\
+  &\quad+ \cos(\Theta + 3\pi\nu)\,W^{(c)}_{s,L} + \sin(\Theta + 3\pi\nu)\,W^{(s)}_{s,L} \\
+  &\quad+ \cos(\Theta - 3\pi\nu)\,W^{(c)}_{0,s_0} + \sin(\Theta - 3\pi\nu)\,W^{(s)}_{0,s_0} \\
+  &\quad+ \cos(\Theta + \pi\nu)\,W^{(c)}_{s_0,L} + \sin(\Theta + \pi\nu)\,W^{(s)}_{s_0,L} \\
+  &\quad+ 4\sin\pi\nu\cos\pi\nu\,W^{(0)}_{s_0,s}\sin(\Delta - \pi\nu) \\
+  &\quad+ 2\cos\pi\nu\,W^{(0)}_{0,L}\cos\Delta\Bigr\} .
+  \end{aligned}
+  \label{eq:dG_half_W}
+\end{equation}
+
+\en{\textbf{Reduction to the closed form of method A.} In \eqref{eq:dG_half_W} collect the terms by interval. The intervals $[0, s]$ and $[s_0, L]$ overlap
+in $[s_0, s]$, so the braces contain
+$R(\Theta - \pi\nu) + R(\Theta - 3\pi\nu)$ on $[0, s_0]$, $R(\Theta - \pi\nu) + R(\Theta + \pi\nu)$ on $[s_0, s]$, and
+$R(\Theta + 3\pi\nu) + R(\Theta + \pi\nu)$ on $[s, L]$. Because $\cos(\varphi + a) + \cos(\varphi - a) = 2\cos\varphi\cos a$ and the same for $\sin$,}%
+\ja{\textbf{方法 A の閉じた式への変形。}式 \eqref{eq:dG_half_W} で区間ごとに項を集める。区間 $[0, s]$ と $[s_0, L]$ は $[s_0, s]$ で重なるので，波括弧の中には
+$[0, s_0]$ で $R(\Theta - \pi\nu) + R(\Theta - 3\pi\nu)$，$[s_0, s]$ で $R(\Theta - \pi\nu) + R(\Theta + \pi\nu)$，
+$[s, L]$ で $R(\Theta + 3\pi\nu) + R(\Theta + \pi\nu)$ が現れる。$\cos(\varphi + a) + \cos(\varphi - a) = 2\cos\varphi\cos a$（$\sin$ も同様）なので}
+\begin{equation}
+  \begin{aligned}
+  R(\Theta - \pi\nu;\,a, b) + R(\Theta - 3\pi\nu;\,a, b) &= 2\cos\pi\nu\,R(\Theta - \mu;\,a, b) , \\
+  R(\Theta - \pi\nu;\,a, b) + R(\Theta + \pi\nu;\,a, b) &= 2\cos\pi\nu\,R(\Theta;\,a, b) , \\
+  R(\Theta + 3\pi\nu;\,a, b) + R(\Theta + \pi\nu;\,a, b) &= 2\cos\pi\nu\,R(\Theta + \mu;\,a, b) .
+  \end{aligned}
+  \label{eq:R_sum}
+\end{equation}
+\en{The $W^{(0)}$ terms are rewritten with $2\sin\pi\nu\sin(\Delta - \pi\nu) = \cos(\Delta - \mu) - \cos\Delta$:
+$2\sin\pi\nu\,W^{(0)}_{s_0,s}\sin(\Delta - \pi\nu) + W^{(0)}_{0,L}\cos\Delta
+= \cos(\Delta - \mu)\,W^{(0)}_{s_0,s} + \cos\Delta\,[W^{(0)}_{0,s_0} + W^{(0)}_{s,L}]$, because $W^{(0)}_{0,L} = W^{(0)}_{0,s_0} + W^{(0)}_{s_0,s} + W^{(0)}_{s,L}$.
+Every term of the braces of \eqref{eq:dG_half_W} then has the factor $2\cos\pi\nu$, which cancels the $\cos\pi\nu$ of the prefactor:}%
+\ja{$W^{(0)}$ の項は $2\sin\pi\nu\sin(\Delta - \pi\nu) = \cos(\Delta - \mu) - \cos\Delta$ を使って書き換える。
+$W^{(0)}_{0,L} = W^{(0)}_{0,s_0} + W^{(0)}_{s_0,s} + W^{(0)}_{s,L}$ なので，
+$2\sin\pi\nu\,W^{(0)}_{s_0,s}\sin(\Delta - \pi\nu) + W^{(0)}_{0,L}\cos\Delta
+= \cos(\Delta - \mu)\,W^{(0)}_{s_0,s} + \cos\Delta\,[W^{(0)}_{0,s_0} + W^{(0)}_{s,L}]$ である。
+式 \eqref{eq:dG_half_W} の波括弧の中の項はすべて因子 $2\cos\pi\nu$ を持ち，係数の $\cos\pi\nu$ と約分される。}
+\begin{equation}
+  \begin{aligned}
+  \partial_\delta G = \frac{\sqrt{\beta\beta_0}}{8\sin^2\pi\nu}\Bigl\{
+  &\cos\Delta\,\bigl[W^{(0)}_{0,s_0} + W^{(0)}_{s,L}\bigr] + \cos(\Delta - \mu)\,W^{(0)}_{s_0,s} \\
+  &+ R(\Theta - \mu;\,0, s_0) + R(\Theta;\,s_0, s) + R(\Theta + \mu;\,s, L)\Bigr\} .
+  \end{aligned}
+  \label{eq:dG_final}
+\end{equation}
+\en{This is exactly the convolution \eqref{eq:conv}, $\partial_\delta G = \oint G\kappa G\,\mathrm{d}s'$ with $\Theta = \psi + \psi_0$. Hence method B, $G^{DC} = \partial_\delta G - G$,
+equals method A, $G^{DC} = -G + \oint G\kappa G\,\mathrm{d}s'$, for any lattice: the agreement is an identity, not only a numerical coincidence. It holds for $\kappa = \kappa^{F} + \kappa^{S}$, so it holds
+for the focusing and the sextupole parts separately.}%
+\ja{これは畳み込み \eqref{eq:conv} そのもの，すなわち $\partial_\delta G = \oint G\kappa G\,\mathrm{d}s'$（$\Theta = \psi + \psi_0$）である。したがって方法 B の $G^{DC} = \partial_\delta G - G$ は
+方法 A の $G^{DC} = -G + \oint G\kappa G\,\mathrm{d}s'$ に，どのラティスでも等しい。一致は数値的な偶然ではなく恒等式である。$\kappa = \kappa^{F} + \kappa^{S}$ について成り立つので，
+集束要素の項と六極磁石の項のそれぞれについても成り立つ。}
+
+% Slides for this section.
+\slidetitle{\en{Method B with the weights}\ja{重みで書き下した方法 B}}
+\slidemath{b(\psi) = \frac{R(2\psi - \mu;\,0, s) + R(2\psi + \mu;\,s, L)}{2\sin\mu}}
+\slidemath{\partial_\delta G = \frac{\sqrt{\beta\beta_0}}{2\sin\pi\nu}\Bigl\{\frac{b + b_0}{2}\cos(\Delta - \pi\nu) - \Phi\sin(\Delta - \pi\nu)\Bigr\}
+  + \frac{\sqrt{\beta\beta_0}}{8\sin^2\pi\nu}W^{(0)}_{0,L}\cos\Delta}
+\slidepoint{\en{b, b_0, Phi, xi are all sums of the weights of Sec. 4}\ja{b, b₀, Φ, ξ はすべて第 4 節の重みの和}}
+\slidepoint{\en{Collecting terms by interval reduces it exactly to the convolution of method A}\ja{区間ごとに項を集めると方法 A の畳み込みに厳密に一致する}}
 
 \section{\en{Several kicks and the response matrix}\ja{複数のキックと応答行列}}
 \label{sec:response}
@@ -393,7 +697,7 @@ $\Delta D = [D(\theta_0) - D(-\theta_0)]/(2\theta_0)$，$D = [x_c(\delta) - x_c(
     六極磁石なしの直接計算と一致する（$1.3\times10^{-6}$）。}
   \item \en{A horizontal kick leaves $D_y$ unchanged and a vertical kick leaves $D_x$ unchanged (exactly zero in the direct calculation, because the sextupole terms
     couple the planes only through products of orbits that are not both nonzero at this order).}%
-        \ja{水平キックは $D_y$ を変えず，鉛直キックは $D_x$ を変えない（直接計算で厳密に 0 である。この次数では，六極磁石の項が二つの面を結合するのは，
+        \ja{水平キックは $D_y$ を変えず，鉛直キックは $D_x$ を変えない（直接計算で厳密に 0 である。この範囲では，六極磁石の項が二つの面を結合するのは，
     二つとも 0 でない軌道の積だけだからである）。}
 \end{itemize}
 
@@ -411,8 +715,8 @@ $\Delta D = [D(\theta_0) - D(-\theta_0)]/(2\theta_0)$，$D = [x_c(\delta) - x_c(
   \label{eq:summary}
 \end{equation}
 \en{where the convolution has the closed form \eqref{eq:conv} with the weights \eqref{eq:weights} of the elements, and equals
-$\partial_\delta G$ of \eqref{eq:dG_closed}. Open points and extensions not treated here:}%
-\ja{だけ変える。畳み込みは，要素の重み \eqref{eq:weights} を用いた閉じた式 \eqref{eq:conv} で書け，式 \eqref{eq:dG_closed} の $\partial_\delta G$ に等しい。
+$\partial_\delta G$ of \eqref{eq:dG_closed}; this equality is an algebraic identity (Sec.~\ref{sec:b_weights}), so methods A and B give the same function. Open points and extensions not treated here:}%
+\ja{だけ変える。畳み込みは，要素の重み \eqref{eq:weights} を用いた閉じた式 \eqref{eq:conv} で書け，式 \eqref{eq:dG_closed} の $\partial_\delta G$ に等しい。この等式は代数的な恒等式であり（第~\ref{sec:b_weights} 節），方法 A と B は同じ関数を与える。
 本メモで扱わない点と拡張を次に挙げる。}
 \begin{enumerate}
   \item \en{A ring with a vertical dispersion or coupling in the ideal optics (the planes then mix at first order).}%

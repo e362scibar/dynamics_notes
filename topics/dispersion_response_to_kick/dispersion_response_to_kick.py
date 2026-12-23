@@ -512,6 +512,113 @@ print(f"random inputs: max relative difference between the closed forms A and B 
 assert max_diff < 1.0e-10
 
 # %% [markdown]
+# Method B written with the weights (Sec. "Method B written with the weights"): $b(\psi)$, $\Phi$, and the substituted
+# $\partial_\delta G$ (with the $W^{(0)}_{0,L}$ terms combined) are built directly from the prefix sums and compared with method A
+# for random inputs.
+
+# %%
+def response_b_substituted(cum: np.ndarray, b: np.ndarray, ps: np.ndarray, nu: float, i0: int) -> np.ndarray:
+    """Return Delta D / theta from the substituted forms b_weights, Phi_weights, and dG_subst2 of the memo."""
+    mu = 2.0 * np.pi * nu
+    n = len(b)
+    w0_total = cum[-1, 0]
+
+    def interval(j1: int, j2: int) -> np.ndarray:
+        return cum[j2] - cum[j1]
+
+    def r_comb(phi: float, j1: int, j2: int) -> float:
+        w = interval(j1, j2)
+        return np.cos(phi) * w[1] + np.sin(phi) * w[2]
+
+    def s_comb(phi: float, j1: int, j2: int) -> float:
+        w = interval(j1, j2)
+        return np.sin(phi) * w[1] - np.cos(phi) * w[2]
+
+    def beat(j: int) -> float:
+        return (r_comb(2.0 * ps[j] - mu, 0, j) + r_comb(2.0 * ps[j] + mu, j, n - 1)) / (2.0 * np.sin(mu))
+
+    out = np.zeros(n)
+    for k in range(n):
+        lo, hi = (i0, k) if i0 <= k else (k, i0)
+        delta_psi = ps[hi] - ps[lo]
+        phi_change = -(
+            s_comb(2.0 * ps[hi] - mu, 0, hi)
+            + s_comb(2.0 * ps[hi] + mu, hi, n - 1)
+            - s_comb(2.0 * ps[lo] - mu, 0, lo)
+            - s_comb(2.0 * ps[lo] + mu, lo, n - 1)
+            + 2.0 * np.sin(mu) * interval(lo, hi)[0]
+        ) / (4.0 * np.sin(mu))
+        amp = np.sqrt(b[k] * b[i0]) / (2.0 * np.sin(np.pi * nu))
+        dg = amp * (
+            0.5 * (beat(k) + beat(i0)) * np.cos(delta_psi - np.pi * nu) - phi_change * np.sin(delta_psi - np.pi * nu)
+        ) + np.sqrt(b[k] * b[i0]) / (8.0 * np.sin(np.pi * nu) ** 2) * w0_total * np.cos(delta_psi)
+        out[k] = dg - green_closed_orbit(b, ps, nu, i0)[k]
+    return out
+
+
+max_diff = 0.0
+for _ in range(20):
+    n_b = 9
+    nu_r = RNG.uniform(1.0, 7.0)
+    ps_r = np.sort(RNG.uniform(0.0, 2.0 * np.pi * nu_r, n_b))
+    ps_r[0], ps_r[-1] = 0.0, 2.0 * np.pi * nu_r
+    b_r = RNG.uniform(1.0, 10.0, n_b)
+    cum_r = RNG.normal(size=(n_b, 3))
+    cum_r[0] = 0.0
+    i_r = int(RNG.integers(0, n_b))
+    a_r = response_method_a(cum_r, b_r, ps_r, nu_r, i_r)
+    s_r = response_b_substituted(cum_r, b_r, ps_r, nu_r, i_r)
+    max_diff = max(max_diff, np.max(np.abs(a_r - s_r)) / np.max(np.abs(a_r)))
+print(f"random inputs: max relative difference between method A and the substituted method B = {max_diff:.2e}")
+assert max_diff < 1.0e-10
+
+
+# %% [markdown]
+# The double-angle form of $\partial_\delta G$ with $R(\Theta \mp \pi\nu, \Theta \mp 3\pi\nu)$ (equation `dG_half_W` of the memo).
+
+# %%
+def response_b_half_angle(cum: np.ndarray, b: np.ndarray, ps: np.ndarray, nu: float, i0: int) -> np.ndarray:
+    """Return Delta D / theta from the half-angle form dG_half_W of the memo."""
+    pn = np.pi * nu
+    n = len(b)
+
+    def r_comb(phi: float, j1: int, j2: int) -> float:
+        return np.cos(phi) * (cum[j2, 1] - cum[j1, 1]) + np.sin(phi) * (cum[j2, 2] - cum[j1, 2])
+
+    out = np.zeros(n)
+    for k in range(n):
+        lo, hi = (i0, k) if i0 <= k else (k, i0)
+        delta_psi = ps[hi] - ps[lo]
+        theta_sum = ps[hi] + ps[lo]
+        braces = (
+            r_comb(theta_sum - pn, 0, hi)
+            + r_comb(theta_sum + 3.0 * pn, hi, n - 1)
+            + r_comb(theta_sum - 3.0 * pn, 0, lo)
+            + r_comb(theta_sum + pn, lo, n - 1)
+            + 4.0 * np.sin(pn) * np.cos(pn) * (cum[hi, 0] - cum[lo, 0]) * np.sin(delta_psi - pn)
+            + 2.0 * np.cos(pn) * cum[-1, 0] * np.cos(delta_psi)
+        )
+        out[k] = np.sqrt(b[k] * b[i0]) / (16.0 * np.sin(pn) ** 2 * np.cos(pn)) * braces - green_closed_orbit(b, ps, nu, i0)[k]
+    return out
+
+
+max_diff = 0.0
+for _ in range(20):
+    n_b = 9
+    nu_r = RNG.uniform(1.0, 7.0)
+    ps_r = np.sort(RNG.uniform(0.0, 2.0 * np.pi * nu_r, n_b))
+    ps_r[0], ps_r[-1] = 0.0, 2.0 * np.pi * nu_r
+    b_r = RNG.uniform(1.0, 10.0, n_b)
+    cum_r = RNG.normal(size=(n_b, 3))
+    cum_r[0] = 0.0
+    i_r = int(RNG.integers(0, n_b))
+    a_r = response_method_a(cum_r, b_r, ps_r, nu_r, i_r)
+    h_r = response_b_half_angle(cum_r, b_r, ps_r, nu_r, i_r)
+    max_diff = max(max_diff, np.max(np.abs(a_r - h_r)) / np.max(np.abs(a_r)))
+print(f"random inputs: max relative difference between method A and the half-angle form = {max_diff:.2e}")
+assert max_diff < 1.0e-10
+
+# %% [markdown]
 # ### Check 2: the three contributions
 
 # %%
