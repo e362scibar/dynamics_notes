@@ -102,3 +102,8 @@ status = "active"
 slug = "dispersion_green_function"
 title = "Green functions of the dispersion response to a thin quadrupole magnet and a thin skew quadrupole magnet"
 status = "active"
+
+[documents."2026-018"]
+slug = "dispersion_response_to_kick"
+title = "Green function of the dispersion response to a single steering kick: kick, quadrupole, and sextupole contributions"
+status = "active"

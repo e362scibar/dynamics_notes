@@ -341,3 +341,11 @@ ja = "半整数共鳴"
 [terms.thin_skew_quadrupole_magnet]
 en = "thin skew quadrupole magnet"
 ja = "薄肉スキュー四極磁石"
+
+[terms.chromaticity]
+en = "chromaticity"
+ja = "クロマティシティ"
+
+[terms.feed_down]
+en = "feed-down"
+ja = "フィードダウン"

@@ -1,0 +1,444 @@
+% topics/dispersion_response_to_kick/main.tex
+% Copyright (C) 2026 Hirokazu Maesaka (RIKEN SPring-8 Center)
+% SPDX-License-Identifier: CC-BY-4.0
+%
+% Bilingual memo. Build with the commands in AGENTS.md (English: \memolang=en, Japanese: \memolang=ja).
+
+\input{common/tex/preamble.tex}
+\setmemonumber{2026-018}
+
+\title{\en{Green function of the dispersion response to a single steering kick: kick, quadrupole, and sextupole contributions}%
+       \ja{単一のステアリングキックに対する分散関数の応答の Green 関数: キック，四極磁石，六極磁石の寄与}}
+\author{Hirokazu Maesaka}
+\date{Memo~\memonumber, 2026}
+
+\begin{document}
+\maketitle
+
+% Title slide. The slides of each section are written at the end of that section (see AGENTS.md).
+\slidetitle{\en{Green function of the dispersion response to a single steering kick}%
+            \ja{単一のステアリングキックに対する分散関数の応答の Green 関数}}
+\slidepoint{\en{A kick makes a COD and also changes the dispersion around the ring}%
+            \ja{キックは COD を作り，さらに全周の分散関数を変える}}
+\slidepoint{\en{Three effects: the kick itself, focusing elements, and sextupoles}%
+            \ja{三つの効果: キック自身，集束要素，六極磁石}}
+\slidenote{\en{Derived in two independent ways: adding up the three effects (A) and differentiating the closed-orbit Green function with respect to the momentum deviation (B). Both are checked against a direct closed-orbit calculation.}%
+           \ja{二通りの独立な方法で導く。三つの効果を足し合わせる方法（A）と，閉軌道の Green 関数を運動量偏差で微分する方法（B）である。どちらも閉軌道の直接計算と比較して確認する。}}
+
+\section{\en{Scope and conventions}\ja{対象と記号の規約}}
+
+\en{A thin steering kick of angle $\theta$ at $s_0$ makes the closed-orbit distortion (COD) $x_c(s) = G(s;s_0)\,\theta$ with the
+Green function $G$ of \cite{2026-015}. The same kick also changes the dispersion function around the whole ring. To first
+order in $\theta$,}%
+\ja{位置 $s_0$ にキック角 $\theta$ の薄肉ステアリングキックを置くと，\cite{2026-015} の Green 関数 $G$ により閉軌道のひずみ（COD）
+$x_c(s) = G(s;s_0)\,\theta$ ができる。同じキックは全周の分散関数も変える。$\theta$ の 1 次で}
+\begin{equation}
+  \Delta D_x(s) = G^{DC}_{x}(s;s_0)\,\theta_x, \qquad \Delta D_y(s) = G^{DC}_{y}(s;s_0)\,\theta_y .
+  \label{eq:def_GDC}
+\end{equation}
+\en{The response is not just the dispersion carried around the ring by the kick. Three effects contribute: (1) the kick
+itself depends on the momentum, (2) the COD passes the focusing elements (quadrupole magnets and bending magnets) off center,
+and (3) the COD passes the sextupole magnets off center, which gives them a normal quadrupole component (horizontal COD) and a
+skew quadrupole component (vertical COD) acting on the dispersion. This memo derives $G^{DC}$ in closed form in two
+independent ways: (A) by adding up the three effects with the Green functions of \cite{2026-015} and \cite{2026-017}, and
+(B) by differentiating the COD Green function $G$ with respect to the momentum deviation $\delta$, with the chromatic functions
+of \cite{2026-016}. The two results are compared analytically and numerically, and both are compared with a direct
+closed-orbit calculation in the companion notebook \texttt{dispersion\_response\_to\_kick.py}.}%
+\ja{応答は，キックが作った分散がリングを伝わるだけではない。三つの効果が寄与する。(1) キック自身が運動量に依存する，
+(2) COD が集束要素（四極磁石と偏向磁石）をオフセンターで通る，(3) COD が六極磁石をオフセンターで通り，六極磁石が分散関数に作用する
+ノーマル四極成分（水平 COD）とスキュー四極成分（鉛直 COD）を持つ。本メモでは $G^{DC}$ を二通りの独立な方法で閉じた式として導く。
+(A) \cite{2026-015} と \cite{2026-017} の Green 関数を使って三つの効果を足し合わせる方法，(B) COD の Green 関数 $G$ を運動量偏差
+$\delta$ で微分し，\cite{2026-016} のクロマティックな関数を用いる方法である。二つの結果を解析的にも数値的にも比べ，さらに付随する
+ノートブック \texttt{dispersion\_response\_to\_kick.py} で，閉軌道の直接計算とも比べる。}
+
+\en{The following assumptions hold throughout.}%
+\ja{以下の仮定を全体で用いる。}
+\begin{itemize}
+  \item \en{Static magnetic field (no RF) and a fixed momentum deviation $\delta$, $P = 1 + \delta$. The equations of motion are those of
+    \cite{2026-012}, $x'' + (h^2 + k)\,x/P = h(P-1)/P$ and $y'' - k\,y/P = 0$, with the slopes $x' = p_x/P$ and $y' = p_y/P$.
+    The ideal ring has no coupling and $D_y = 0$. The dispersion is the periodic solution for a unit momentum deviation
+    \cite{2026-005}.}%
+        \ja{静磁場のみ（RF なし）で，運動量偏差 $\delta$ は一定とし，$P = 1 + \delta$ とする。運動方程式は \cite{2026-012} の
+    $x'' + (h^2 + k)\,x/P = h(P-1)/P$，$y'' - k\,y/P = 0$ で，傾きは $x' = p_x/P$，$y' = p_y/P$ である。理想リングは結合がなく
+    $D_y = 0$ である。分散関数は単位運動量偏差に対する周期解である \cite{2026-005}。}
+  \item \en{The steering kick changes the canonical momentum, $\Delta p_x = \theta_x$ and $\Delta p_y = \theta_y$, so the slope jumps by
+    $\theta/P$. A sextupole magnet of strength $m = k_2$ (density $m(s)$, integrated strength $m\,l$ for a thin element) gives
+    $\Delta p_x = -m\,l\,(x^2 - y^2)/2$ and $\Delta p_y = m\,l\,x y$. Quadrupole magnets have $K = k\,l > 0$ focusing in $x$.}%
+        \ja{ステアリングキックは正準運動量を変え，$\Delta p_x = \theta_x$，$\Delta p_y = \theta_y$ である。したがって傾きは $\theta/P$ だけ
+    跳ぶ。強さ $m = k_2$（密度 $m(s)$，薄肉の要素では積分強度 $m\,l$）の六極磁石は $\Delta p_x = -m\,l\,(x^2 - y^2)/2$，
+    $\Delta p_y = m\,l\,x y$ を与える。四極磁石は $K = k\,l > 0$ で $x$ 方向に集束する。}
+  \item \en{The optics is that of the ideal ring: the beta function $\beta$, the phase advance $\psi$ ($\psi(0) = 0$, $\psi(L) = 2\pi\nu$ over
+    the ring of length $L$), the tune $\nu$, and $D_x$. $G$ is the closed-orbit Green function of \eqref{eq:G} below, built with
+    the optics of the plane concerned, and $\mu = 2\pi\nu$.}%
+        \ja{オプティクスは理想リングのものである。ベータ関数 $\beta$，位相進み $\psi$（周長 $L$ のリングで $\psi(0) = 0$，$\psi(L) = 2\pi\nu$），
+    チューン $\nu$，および $D_x$ を用いる。$G$ は以下の式 \eqref{eq:G} の閉軌道の Green 関数で，対象とする面のオプティクスで作る。
+    $\mu = 2\pi\nu$ とする。}
+  \item \en{Not treated: $R_{56}$, the momentum compaction, and the circumference change; second order in $\theta$; the sextupole
+    nonlinearity beyond the feed-down by the COD and by the dispersion; an ideal ring with a vertical dispersion. The results
+    are standard consequences of closed-orbit perturbation theory (see \cite{lee2019,wiedemann2015}); the page-level content of
+    those references has not been re-checked against this memo.}%
+        \ja{扱わないもの: $R_{56}$，モーメンタムコンパクション，周長の変化，$\theta$ の 2 次，COD と分散関数によるフィードダウン以外の
+    六極磁石の非線形性，鉛直分散のある理想リング。結果は閉軌道の摂動論の標準的な帰結である（\cite{lee2019,wiedemann2015} を参照）が，
+    それらの文献の該当ページの内容は本メモ執筆時に再確認していない。}
+\end{itemize}
+
+% Slides for this section.
+\slidetitle{\en{Scope and conventions}\ja{対象と記号の規約}}
+\slidemath{\Delta D_x(s) = G^{DC}_{x}(s;s_0)\,\theta_x, \qquad \Delta D_y(s) = G^{DC}_{y}(s;s_0)\,\theta_y}
+\slidepoint{\en{Fixed delta, no RF; x'' + (h^2+k) x / P = h (P-1)/P}%
+            \ja{δ 固定，RF なし。x'' + (h²+k) x / P = h (P-1)/P}}
+\slidepoint{\en{The kick changes p_x, so the slope jumps by theta / P}%
+            \ja{キックは p_x を変えるので，傾きは θ / P だけ跳ぶ}}
+
+\section{\en{The order $\delta\theta$ of the equation of motion}\ja{運動方程式の $\delta\theta$ の次数}}
+\label{sec:order}
+
+\en{Add the kick and a distributed sextupole density $m(s)$ to the horizontal equation of \cite{2026-012}, in terms of the slope,}%
+\ja{\cite{2026-012} の水平方向の方程式に，キックと分布した六極磁石の密度 $m(s)$ を加える。傾きを用いて}
+\begin{equation}
+  x'' = -\frac{K_x(s)}{P}\,x - \frac{m(s)}{2P}\,x^2 + \frac{h\,(P-1)}{P} + \frac{\theta}{P}\,\delta_\mathrm{D}(s - s_0), \qquad K_x = h^2 + k ,
+  \label{eq:eom_x}
+\end{equation}
+\en{with the Dirac delta $\delta_\mathrm{D}$. Expand the closed orbit as $x = D_x\,\delta + \theta\,x_1 + \delta\theta\,x_{11}$.
+The order $\theta$ gives $x_1'' + K_x x_1 = \delta_\mathrm{D}(s - s_0)$, so $x_1 = G(s;s_0)$ with}%
+\ja{ここで $\delta_\mathrm{D}$ は Dirac のデルタ関数である。閉軌道を $x = D_x\,\delta + \theta\,x_1 + \delta\theta\,x_{11}$ と展開する。
+$\theta$ の次数は $x_1'' + K_x x_1 = \delta_\mathrm{D}(s - s_0)$ を与えるので，$x_1 = G(s;s_0)$ で}
+\begin{equation}
+  G(s;s_0) = \frac{\sqrt{\beta(s)\beta(s_0)}}{2\sin\pi\nu}\cos\bigl(|\psi(s) - \psi(s_0)| - \pi\nu\bigr),
+  \label{eq:G}
+\end{equation}
+\en{and the order $\delta$ gives $D_x'' + K_x D_x = h$. The sextupole term of \eqref{eq:eom_x} has the cross term $-m\,D_x\,x_1$ at the order
+$\delta\theta$. Collecting the coefficient of $\delta\theta$ (checked with sympy),}%
+\ja{であり，$\delta$ の次数は $D_x'' + K_x D_x = h$ を与える。\eqref{eq:eom_x} の六極磁石の項は $\delta\theta$ の次数で交差項 $-m\,D_x\,x_1$ を持つ。
+$\delta\theta$ の係数を集めると（sympy で確認した）}
+\begin{equation}
+  x_{11}'' + K_x\,x_{11} = \kappa_x(s)\,x_1 - \delta_\mathrm{D}(s - s_0), \qquad \kappa_x = h^2 + k - m\,D_x .
+  \label{eq:x11}
+\end{equation}
+\en{The right-hand side has two sources. The point kick $-1$ comes from $\theta/P = \theta(1 - \delta + \cdots)$: the kick itself acts as a
+dispersive kick $-\theta$. The distributed kick $\kappa_x x_1$ comes from the factor $1/P$ of the focusing, $K_x/P = K_x(1 - \delta + \cdots)$,
+and from the sextupole feed-down; both are proportional to the COD $x_1\theta$ at the element. Hence $x_{11} = \Delta D_x/\theta$ is the
+closed orbit for these kicks, which is}%
+\ja{右辺には二つの源がある。点状のキック $-1$ は $\theta/P = \theta(1 - \delta + \cdots)$ から来る。キック自身が分散的なキック
+$-\theta$ として働く。分布したキック $\kappa_x x_1$ は，集束の因子 $1/P$（$K_x/P = K_x(1 - \delta + \cdots)$）と六極磁石のフィードダウンから来る。
+どちらも素子位置の COD $x_1\theta$ に比例する。したがって $x_{11} = \Delta D_x/\theta$ は，これらのキックに対する閉軌道であり}
+\begin{equation}
+  \boxed{\;
+  G^{DC}_{x}(s;s_0) = -G(s;s_0) + \oint G(s;s')\,\kappa_x(s')\,G(s';s_0)\,\mathrm{d}s' \;}
+  \label{eq:GDC}
+\end{equation}
+\en{with $\kappa_x = h^2 + k - m D_x$. The vertical plane obeys $y'' + K_y y/P - m\,x\,y/P = \theta_y\delta_\mathrm{D}(s - s_0)/P$ with $K_y = -k$, where $x$
+is the dispersive orbit $D_x\delta$ at the order considered. The same steps give the same equation \eqref{eq:GDC} with $G_y$ built with
+$\beta_y$, $\psi_y$, and $\nu_y$, and}%
+\ja{である。鉛直方向は，$K_y = -k$ として $y'' + K_y y/P - m\,x\,y/P = \theta_y\delta_\mathrm{D}(s - s_0)/P$ に従う。ここで $x$ は，考えている次数では
+分散による軌道 $D_x\delta$ である。同じ手順で，$\beta_y$，$\psi_y$，$\nu_y$ で作った $G_y$ を用いた同じ式 \eqref{eq:GDC} が得られ，}
+\begin{equation}
+  \kappa_y = -k + m\,D_x .
+  \label{eq:kappa_y}
+\end{equation}
+\en{The sign of the sextupole term is opposite in the two planes, as it is for a normal quadrupole component of a sextupole magnet. A
+horizontal kick does not change $D_y$, and a vertical kick does not change $D_x$, at this order: the sextupole terms $\pm m(x^2 - y^2)/2$
+and $m x y$ couple the planes only through the products of the two orbits.}%
+\ja{六極磁石のノーマル四極成分と同様に，六極磁石の項の符号は二つの面で逆である。この次数では，水平キックは $D_y$ を変えず，
+鉛直キックは $D_x$ を変えない。六極磁石の項 $\pm m(x^2 - y^2)/2$ と $m x y$ が二つの面を結合するのは，二つの軌道の積を通してだけだからである。}
+
+% Slides for this section.
+\slidetitle{\en{The order delta theta}\ja{δθ の次数}}
+\slidemath{x_{11}'' + K_x\,x_{11} = \kappa_x\,x_1 - \delta_\mathrm{D}(s - s_0), \qquad \kappa_x = h^2 + k - m\,D_x}
+\slidemath{G^{DC}_{x}(s;s_0) = -G(s;s_0) + \oint G(s;s')\,\kappa_x(s')\,G(s';s_0)\,\mathrm{d}s'}
+\slidepoint{\en{Vertical: same form with G_y, kappa_y = -k + m D_x}%
+            \ja{鉛直: G_y を用いた同じ形で，κ_y = -k + m D_x}}
+
+\section{\en{Method A: the three contributions}\ja{方法 A: 三つの寄与}}
+\label{sec:method_a}
+
+\en{Equation \eqref{eq:GDC} is the sum of three terms.}%
+\ja{式 \eqref{eq:GDC} は三つの項の和である。}
+\begin{enumerate}
+  \item \en{\textbf{The kick itself}, $-G(s;s_0)$. The kick is a change of $p_x$, so the slope jump $\theta/P$ depends on $\delta$. The
+    derivative with respect to $\delta$ is the dispersive kick $-\theta$, and the response of the ring to it is the COD Green function.}%
+        \ja{\textbf{キック自身}，$-G(s;s_0)$。キックは $p_x$ の変化なので，傾きの跳び $\theta/P$ は $\delta$ に依存する。$\delta$ による微分が分散的なキック
+    $-\theta$ であり，リングの応答は COD の Green 関数である。}
+  \item \en{\textbf{Focusing elements off center}, $\oint G\,(h^2 + k)\,G\,\mathrm{d}s'$. The focusing $(h^2 + k)/P$ of a quadrupole magnet or a bending
+    magnet decreases with $\delta$. A particle on the COD $x_1\theta$ at the element receives the extra kick $+(h^2 + k)\,x_1\theta\,\delta$ per unit length, which
+    is the dispersion generated by a finite betatron amplitude \cite[Sec.~7]{2026-005}. The two expressions are the same effect: in the canonical
+    variables $(x, p_x)$ of \cite{2026-005} it appears in the drift spaces, where $x' = p_x/P$, and in the slope variable used here it appears at the
+    focusing elements. This equivalence is not compared term by term here; the numerical check of Sec.~\ref{sec:checks} uses the canonical
+    maps.}%
+        \ja{\textbf{集束要素のオフセンター通過}，$\oint G\,(h^2 + k)\,G\,\mathrm{d}s'$。四極磁石と偏向磁石の集束 $(h^2 + k)/P$ は $\delta$ とともに弱くなる。
+    素子位置で COD $x_1\theta$ の上にある粒子は，単位長さあたり追加のキック $+(h^2 + k)\,x_1\theta\,\delta$ を受ける。これは有限のベータトロン振幅が作る
+    分散 \cite[第~7 節]{2026-005} である。二つの表現は同じ効果である。\cite{2026-005} の正準変数 $(x, p_x)$ ではドリフトスペース（$x' = p_x/P$）に現れ，
+    ここで用いた傾きの変数では集束要素に現れる。この同等性は項ごとには比べていない。第~\ref{sec:checks} 節の数値的な確認は正準写像を用いている。}
+  \item \en{\textbf{Sextupole magnets off center}, $-\oint G\,m D_x\,G\,\mathrm{d}s'$. A horizontal COD $x_c = G\theta$ at a sextupole magnet gives the normal quadrupole
+    strength $m\,x_c$, which acts on the dispersion $D_x$. By \cite{2026-017} this gives $\Delta D_x = -D_x(s')\,G(s;s')\,K_j$ with $K_j = m l\,x_c(s')$ for
+    a thin element, that is the third term of \eqref{eq:GDC}. For a vertical COD $y_c$ the sextupole magnet has the skew quadrupole strength
+    $\grave{K} = \pm m l\,y_c$, and the response is the $\Delta D_y$ of \cite{2026-017}, which is the vertical case of \eqref{eq:kappa_y}.}%
+        \ja{\textbf{六極磁石のオフセンター通過}，$-\oint G\,m D_x\,G\,\mathrm{d}s'$。六極磁石での水平 COD $x_c = G\theta$ はノーマル四極の強さ $m\,x_c$ を与え，
+    これが分散関数 $D_x$ に作用する。\cite{2026-017} により，薄肉の要素では $K_j = m l\,x_c(s')$ として $\Delta D_x = -D_x(s')\,G(s;s')\,K_j$ となり，
+    これが式 \eqref{eq:GDC} の第 3 項である。鉛直 COD $y_c$ では，六極磁石はスキュー四極の強さ $\grave{K} = \pm m l\,y_c$ を持ち，応答は
+    \cite{2026-017} の $\Delta D_y$ であり，式 \eqref{eq:kappa_y} の鉛直の場合である。}
+\end{enumerate}
+\en{In the notebook the third term of a thin sextupole magnet agrees with the superposition of \cite{2026-017} to the rounding error
+($1.7\times 10^{-15}$ relative). The decomposition is exact in the first-order sense: \eqref{eq:GDC} is linear in $\kappa$, so
+the contributions of the focusing elements and of the sextupole magnets add.}%
+\ja{ノートブックでは，薄肉六極磁石の第 3 項は \cite{2026-017} の重ね合わせと丸め誤差の範囲（相対 $1.7\times 10^{-15}$）で一致する。分解は 1 次の意味で厳密である。
+式 \eqref{eq:GDC} は $\kappa$ について線形なので，集束要素の寄与と六極磁石の寄与は足し合わされる。}
+
+% Slides for this section.
+\slidetitle{\en{Method A: three contributions}\ja{方法 A: 三つの寄与}}
+\slidepoint{\en{1. Kick itself: p_x is fixed, the slope jump theta/P gives -G}%
+            \ja{1. キック自身: p_x が一定で傾きの跳び θ/P が -G を与える}}
+\slidepoint{\en{2. Focusing elements: (h^2+k)/P is weaker off momentum; the COD gives an extra kick}%
+            \ja{2. 集束要素: (h²+k)/P は運動量がずれると弱くなる。COD が追加のキックを与える}}
+\slidepoint{\en{3. Sextupoles: the COD makes a quadrupole component acting on D_x [2026-017]}%
+            \ja{3. 六極磁石: COD が D_x に作用する四極成分を作る [2026-017]}}
+\slidemath{\kappa_x = h^2 + k - m\,D_x, \qquad \kappa_y = -k + m\,D_x}
+
+\section{\en{Thick magnets and the weights of the elements}\ja{厚みのある磁石と要素の重み}}
+\label{sec:weights}
+
+\en{Quadrupole magnets, bending magnets, and sextupole magnets have a length, so $\kappa(s')$ in \eqref{eq:GDC} is integrated over each element. The
+integral is simple because it enters the convolution only through the product $G(s;s')\,G(s';s_0)$, in which $\beta(s')$ and the phases
+$\psi(s')$ appear in a fixed way. For $\psi_0 = \psi(s_0) < \psi = \psi(s)$ and $\psi' = \psi(s')$ the product is
+$\beta(s')\sqrt{\beta\beta_0}\cos a\cos b/(4\sin^2\pi\nu)$ with three forms (product-to-sum, checked with sympy), according to the place of $\psi'$:}%
+\ja{四極磁石，偏向磁石，六極磁石には長さがあるので，式 \eqref{eq:GDC} の $\kappa(s')$ は各要素で積分する。この積分は簡単である。畳み込みに現れるのは積
+$G(s;s')\,G(s';s_0)$ だけで，その中で $\beta(s')$ と位相 $\psi(s')$ は決まった形で現れるからである。$\psi_0 = \psi(s_0) < \psi = \psi(s)$，
+$\psi' = \psi(s')$ のとき，積は $\beta(s')\sqrt{\beta\beta_0}\cos a\cos b/(4\sin^2\pi\nu)$ であり，$\psi'$ の位置によって次の三つの形を持つ
+（積和の公式，sympy で確認した）。}
+\begin{equation}
+  \cos a\cos b = \frac12
+  \begin{cases}
+    \cos(\psi - \psi_0) + \cos(\psi + \psi_0 - 2\psi' - \mu), & \psi' < \psi_0 , \\
+    \cos(\psi - \psi_0 - \mu) + \cos(\psi + \psi_0 - 2\psi'), & \psi_0 < \psi' < \psi , \\
+    \cos(\psi - \psi_0) + \cos(2\psi' - \psi - \psi_0 - \mu), & \psi' > \psi .
+  \end{cases}
+  \label{eq:product}
+\end{equation}
+\en{Therefore each element $j$ enters only through three real numbers of the ideal ring, the weights}%
+\ja{したがって，各要素 $j$ は理想リングの三つの実数，すなわち重み}
+\begin{equation}
+  W^{(0)}_j = \int_j\kappa\beta\,\mathrm{d}s, \qquad
+  W^{(c)}_j = \int_j\kappa\beta\cos 2\psi\,\mathrm{d}s, \qquad
+  W^{(s)}_j = \int_j\kappa\beta\sin 2\psi\,\mathrm{d}s .
+  \label{eq:weights}
+\end{equation}
+\en{For a thin element they are $\kappa l$ times $\beta$, $\beta\cos2\psi$, $\beta\sin2\psi$ at the element, with $\kappa l = K$ for a quadrupole magnet
+($-K$ in $y$), $\kappa l = -m l\,D_x$ for a sextupole magnet in $x$ ($+m l\,D_x$ in $y$). For a sector bending magnet $\kappa_x = h^2$ and the integral is
+taken over the magnet (for a combined-function magnet, $h^2 + k$). The weights do not depend on $s$, $s_0$, or $\theta$, so they are computed once.
+For an interval $[a, b]$ of the ring write $W^{(\cdot)}_{a,b}$ for the sum over the elements in it, and}%
+\ja{で入る。薄肉の要素では，$\kappa l$ に素子位置での $\beta$，$\beta\cos2\psi$，$\beta\sin2\psi$ を掛けたもので，$\kappa l$ は四極磁石で $K$（$y$ では $-K$），
+六極磁石で $x$ では $-m l\,D_x$（$y$ では $+m l\,D_x$）である。扇型偏向磁石では $\kappa_x = h^2$ で，磁石全体で積分する（複合機能型では $h^2 + k$）。
+重みは $s$，$s_0$，$\theta$ に依らないので，一度だけ計算すればよい。リングの区間 $[a, b]$ に含まれる要素の和を $W^{(\cdot)}_{a,b}$ と書き，}
+\begin{equation}
+  R(\varphi; a, b) = \cos\varphi\,W^{(c)}_{a,b} + \sin\varphi\,W^{(s)}_{a,b} = \int_a^b\kappa\beta\cos(2\psi' - \varphi)\,\mathrm{d}s' .
+  \label{eq:R}
+\end{equation}
+\en{For $s_0 < s$ with $\Delta = \psi(s) - \psi(s_0)$ the convolution of \eqref{eq:GDC} becomes the closed form}%
+\ja{とおく。$s_0 < s$ で $\Delta = \psi(s) - \psi(s_0)$ のとき，式 \eqref{eq:GDC} の畳み込みは次の閉じた式になる。}
+\begin{equation}
+  \begin{aligned}
+  \oint G\kappa G\,\mathrm{d}s' = \frac{\sqrt{\beta\beta_0}}{8\sin^2\pi\nu}\Bigl\{
+  &\cos\Delta\,\bigl[W^{(0)}_{0,s_0} + W^{(0)}_{s,L}\bigr] + \cos(\Delta - \mu)\,W^{(0)}_{s_0,s} \\
+  &+ R(\psi + \psi_0 - \mu;\,0, s_0) + R(\psi + \psi_0;\,s_0, s) \\
+  &+ R(\psi + \psi_0 + \mu;\,s, L)\Bigr\} .
+  \end{aligned}
+  \label{eq:conv}
+\end{equation}
+\en{For $s < s_0$ exchange the roles of $s$ and $s_0$: the Green function is symmetric, so is the convolution. Together with \eqref{eq:GDC},
+$G^{DC}$ is a function of $\beta$, $\psi$, $\nu$ at the two positions and the prefix sums of the weights at $s_0$ and at $s$ only. The weights
+(three numbers per element and plane, with $D_x$ included for the sextupole magnets) are the parameters that can be computed in advance for the
+ideal ring.}%
+\ja{$s < s_0$ では $s$ と $s_0$ の役割を入れ替える。Green 関数は対称なので畳み込みも対称である。式 \eqref{eq:GDC} と合わせると，
+$G^{DC}$ は二つの位置での $\beta$，$\psi$，$\nu$ と，$s_0$ および $s$ までの重みの累積和だけの関数である。重み（要素と面ごとに三つの数で，
+六極磁石には $D_x$ を含める）は，理想リングについて事前に計算できるパラメータである。}
+
+% Slides for this section.
+\slidetitle{\en{Thick magnets: weights of the elements}\ja{厚みのある磁石: 要素の重み}}
+\slidemath{W^{(0)}_j = \int_j\kappa\beta\,\mathrm{d}s, \quad
+           W^{(c)}_j = \int_j\kappa\beta\cos 2\psi\,\mathrm{d}s, \quad
+           W^{(s)}_j = \int_j\kappa\beta\sin 2\psi\,\mathrm{d}s}
+\slidepoint{\en{Three numbers per element and plane, computed once for the ideal ring}%
+            \ja{要素と面ごとに三つの数。理想リングについて一度だけ計算する}}
+\slidepoint{\en{G^DC needs only beta, psi, nu and prefix sums of the weights at s and s0}%
+            \ja{G^DC に必要なのは β，ψ，ν と，s と s0 での重みの累積和だけ}}
+
+\section{\en{Method B: differentiating the COD Green function}\ja{方法 B: COD の Green 関数の微分}}
+\label{sec:method_b}
+
+\en{An independent route does not use the Green function of the dispersion at all. The closed orbit at momentum deviation $\delta$ is
+$x_c(s;\delta) = G_\delta(s;s_0)\,\theta/P$ in the optics at $\delta$, so}%
+\ja{独立な別の経路は，分散関数の Green 関数をまったく使わない。運動量偏差 $\delta$ での閉軌道は，$\delta$ でのオプティクスの
+$x_c(s;\delta) = G_\delta(s;s_0)\,\theta/P$ なので}
+\begin{equation}
+  \frac{\Delta D}{\theta} = \frac{\partial}{\partial\delta}\Bigl[\frac{G_\delta}{P}\Bigr]_{\delta=0} = \partial_\delta G - G .
+  \label{eq:dG_ddelta}
+\end{equation}
+\en{Here $-G$ is the first term of \eqref{eq:GDC}, so $\partial_\delta G$ must equal the convolution. We check this by differentiating the closed form
+\eqref{eq:G}. With $\partial_\delta K = -\kappa$ (and $\kappa = h^2 + k - m D_x$ again) the chromatic functions are given by
+the first-order Green functions of \cite{2026-016}:}%
+\ja{ここで $-G$ は式 \eqref{eq:GDC} の第 1 項であるから，$\partial_\delta G$ が畳み込みに等しくなければならない。これを閉じた式 \eqref{eq:G} の微分で確かめる。
+$\partial_\delta K = -\kappa$（$\kappa = h^2 + k - m D_x$ は同じ）として，クロマティックな関数は \cite{2026-016} の 1 次の Green 関数で与えられる。}
+\begin{equation}
+  \xi = \partial_\delta\nu = -\frac{W^{(0)}_{0,L}}{4\pi}, \qquad
+  b(\psi) = \frac{\partial_\delta\beta}{\beta} = \frac{1}{2\sin\mu}\oint\kappa\beta'\cos\bigl(2|\psi - \psi'| - \mu\bigr)\,\mathrm{d}s' .
+  \label{eq:xi_b}
+\end{equation}
+\en{The first is the chromaticity $\xi$ of the plane (the sextupole magnets add $+\oint\beta m D_x\,\mathrm{d}s/(4\pi)$ in $x$). The second is the beta beat
+for the strength change $-\kappa\,\delta$, from the Green function $G_\beta$ of \cite{2026-016}. The phase advance changes by
+$\partial_\delta\psi' = -b/\beta$, so for $\psi_\mathrm{lo} < \psi_\mathrm{hi}$ (the two positions in the order of the phase)}%
+\ja{一つめは，その面のクロマティシティ $\xi$ である。
+六極磁石は $x$ で $\xi$ に $+\oint\beta m D_x\,\mathrm{d}s/(4\pi)$ を加える。二つめは，強さの変化 $-\kappa\,\delta$ に対する
+ベータビートで，\cite{2026-016} の Green 関数 $G_\beta$ から得られる。位相進みの変化は $\partial_\delta\psi' = -b/\beta$ なので，
+$\psi_\mathrm{lo} < \psi_\mathrm{hi}$（位相の順に並べた二つの位置）として}
+\begin{equation}
+  \Phi = \partial_\delta(\psi_\mathrm{hi} - \psi_\mathrm{lo}) = -\int_{\psi_\mathrm{lo}}^{\psi_\mathrm{hi}} b\,\mathrm{d}\psi
+  = -\frac{1}{2\sin\mu}\oint\kappa\beta'\,F(\psi')\,\mathrm{d}s' ,
+  \label{eq:Phi}
+\end{equation}
+\en{where $F$ is the integral of $\cos(2|\psi'' - \psi'| - \mu)$ over $\psi''\in[\psi_\mathrm{lo},\psi_\mathrm{hi}]$ (three pieces, checked with sympy):
+$\tfrac12[\sin(2\psi_\mathrm{hi} - 2\psi' - \mu) - \sin(2\psi_\mathrm{lo} - 2\psi' - \mu)]$ for $\psi' < \psi_\mathrm{lo}$,
+$\tfrac12[\sin(2\psi' - 2\psi_\mathrm{lo} - \mu) - \sin(2\psi' - 2\psi_\mathrm{hi} - \mu)]$ for $\psi' > \psi_\mathrm{hi}$, and
+$\tfrac12[\sin(2\psi_\mathrm{hi} - 2\psi' - \mu) + \sin(2\psi' - 2\psi_\mathrm{lo} - \mu) + 2\sin\mu]$ in between. Like the convolution \eqref{eq:conv}, $b$ and $\Phi$ are
+sums of the same weights. Differentiating \eqref{eq:G} with $\Delta = \psi_\mathrm{hi} - \psi_\mathrm{lo}$,}%
+\ja{ここで $F$ は $\cos(2|\psi'' - \psi'| - \mu)$ を $\psi''\in[\psi_\mathrm{lo},\psi_\mathrm{hi}]$ で積分したもの（三つの場合，sympy で確認した）である。
+$\psi' < \psi_\mathrm{lo}$ では $\tfrac12[\sin(2\psi_\mathrm{hi} - 2\psi' - \mu) - \sin(2\psi_\mathrm{lo} - 2\psi' - \mu)]$，
+$\psi' > \psi_\mathrm{hi}$ では $\tfrac12[\sin(2\psi' - 2\psi_\mathrm{lo} - \mu) - \sin(2\psi' - 2\psi_\mathrm{hi} - \mu)]$，間では
+$\tfrac12[\sin(2\psi_\mathrm{hi} - 2\psi' - \mu) + \sin(2\psi' - 2\psi_\mathrm{lo} - \mu) + 2\sin\mu]$ である。畳み込み \eqref{eq:conv} と同様に，$b$ と $\Phi$ も
+同じ重みの和である。$\Delta = \psi_\mathrm{hi} - \psi_\mathrm{lo}$ として式 \eqref{eq:G} を微分すると}
+\begin{equation}
+  \partial_\delta G = \frac{b + b_0}{2}\,G
+  - \frac{\sqrt{\beta\beta_0}}{2\sin\pi\nu}\sin(\Delta - \pi\nu)\,(\Phi - \pi\xi) - \pi\xi\cot(\pi\nu)\,G ,
+  \label{eq:dG_closed}
+\end{equation}
+\en{with $b = b(\psi)$ and $b_0 = b(\psi_0)$. The three terms are the changes of the amplitude, of the phase advance and the tune in the cosine, and of the
+factor $1/\sin\pi\nu$. With \eqref{eq:dG_ddelta} this is the response $G^{DC} = \partial_\delta G - G$ of method B. It uses the chromaticity, the
+beta beat and the phase-advance change, which are standard chromatic functions, and it does not use a Green function of the dispersion. The
+result is a function of the same prefix sums of the weights as method A. The two methods agree: in the notebook the closed forms \eqref{eq:conv} and \eqref{eq:dG_closed} differ by at most $2\times10^{-15}$ relative
+on the test ring, and by at most $10^{-14}$ relative for random values of $\beta$, $\psi$, $\nu$ and the prefix sums that are not tied to any ring. We take this as numerical
+evidence that they are two forms of the same function, as expected because $\partial_\delta G$ is the first-order response of the Green function of the Hill equation to the strength change $-\kappa\,\delta$;
+an algebraic proof is not given here.}%
+\ja{である。ここで $b = b(\psi)$，$b_0 = b(\psi_0)$ である。三つの項は，振幅の変化，余弦の中の位相進みとチューンの変化，因子 $1/\sin\pi\nu$ の変化である。
+式 \eqref{eq:dG_ddelta} と合わせると，これが方法 B の応答 $G^{DC} = \partial_\delta G - G$ である。使うのはクロマティシティ，ベータビート，位相進みの変化という
+標準的なクロマティックな関数だけで，分散関数の Green 関数は使わない。結果は方法 A と同じ重みの累積和の関数である。二つの方法は一致する。ノートブックでは，閉じた式 \eqref{eq:conv} と \eqref{eq:dG_closed} の相対差は，試験用リングで最大 $2\times10^{-15}$，リングに結び付けない
+$\beta$，$\psi$，$\nu$，重みの累積和のランダムな値でも最大 $10^{-14}$ であった。これを，二つが同じ関数の二つの形であることの数値的な裏付けとする。$\partial_\delta G$ は，強さの変化 $-\kappa\,\delta$ に対する Hill 方程式の
+Green 関数の 1 次の応答だから，一致は予想どおりである。代数的な証明は本メモでは与えない。}
+
+% Slides for this section.
+\slidetitle{\en{Method B: differentiate the COD Green function}\ja{方法 B: COD の Green 関数の微分}}
+\slidemath{x_c(s;\delta) = G_\delta(s;s_0)\,\theta/P, \qquad \Delta D/\theta = \partial_\delta G - G}
+\slidemath{\xi = -\frac{W^{(0)}_{0,L}}{4\pi}, \qquad b = \frac{\partial_\delta\beta}{\beta}, \qquad \Phi = \partial_\delta(\psi_\mathrm{hi} - \psi_\mathrm{lo})}
+\slidepoint{\en{Chromaticity, beta beat, phase-advance change: all sums of the same weights}%
+            \ja{クロマティシティ，ベータビート，位相進みの変化: すべて同じ重みの和}}
+\slidepoint{\en{Agrees with method A to rounding error}\ja{方法 A と丸め誤差の範囲で一致}}
+
+\section{\en{Several kicks and the response matrix}\ja{複数のキックと応答行列}}
+\label{sec:response}
+
+\en{The first-order response is linear in the kicks, so for steering kicks $\theta_j$ at $s_j$ (horizontal for $\Delta D_x$, vertical for $\Delta D_y$)}%
+\ja{1 次の応答はキックについて線形なので，位置 $s_j$ のステアリングキック $\theta_j$（$\Delta D_x$ には水平，$\Delta D_y$ には鉛直）に対して}
+\begin{equation}
+  \Delta D_x(s_i) = \sum_j G^{DC}_{x}(s_i;s_j)\,\theta_{x,j}, \qquad \Delta D_y(s_i) = \sum_j G^{DC}_{y}(s_i;s_j)\,\theta_{y,j} .
+  \label{eq:response}
+\end{equation}
+\en{The matrices $G^{DC}_{x}(s_i;s_j)$ and $G^{DC}_{y}(s_i;s_j)$ are the response matrices of the dispersion to the steering magnets. The COD correction
+changes the steering magnets and therefore changes the dispersion through these matrices; the effect is the sum of the COD-induced terms 2 and 3 (that is the
+first-order effect of the COD correction on the dispersion) plus the term 1 of the kicks themselves. The matrices need only the optics, $D_x$, the
+tunes, and the weights \eqref{eq:weights} of the elements, all of the ideal ring. For a steering magnet of finite length replace $\theta$ by the integrated kick and
+take $s_j$ at its center. The first-order formula needs the COD to be small enough that the sextupole nonlinearity beyond the feed-down is negligible,
+and the tune not to be close to an integer or a half integer (the denominators $\sin\pi\nu$ and $\sin2\pi\nu$).}%
+\ja{行列 $G^{DC}_{x}(s_i;s_j)$ と $G^{DC}_{y}(s_i;s_j)$ は，ステアリング磁石に対する分散関数の応答行列である。COD 補正はステアリング磁石を変えるので，
+これらの行列を通して分散関数も変える。その効果は，COD が起こす項 2 と 3（COD 補正が分散関数に及ぼす 1 次の効果）に，キック自身の項 1 を加えたものである。
+行列に必要なのは，オプティクス，$D_x$，チューン，および要素の重み \eqref{eq:weights} だけで，すべて理想リングの量である。有限長のステアリング磁石では，$\theta$ を
+積分したキックに置き換え，$s_j$ を中心にとる。1 次の式が成り立つには，COD が十分小さくて，フィードダウン以外の六極磁石の非線形性が無視でき，
+チューンが整数や半整数に近くない（分母 $\sin\pi\nu$ と $\sin2\pi\nu$）必要がある。}
+
+% Slides for this section.
+\slidetitle{\en{Response matrices}\ja{応答行列}}
+\slidemath{\Delta D_x(s_i) = \sum_j G^{DC}_{x}(s_i;s_j)\,\theta_{x,j}, \qquad \Delta D_y(s_i) = \sum_j G^{DC}_{y}(s_i;s_j)\,\theta_{y,j}}
+\slidepoint{\en{Needs only the ideal-ring optics, D_x, tunes, and the element weights}%
+            \ja{必要なのは理想リングのオプティクス，D_x，チューン，要素の重みだけ}}
+
+\section{\en{Checks}\ja{確認}}
+\label{sec:checks}
+
+\en{The notebook performs the following checks. The ring is that of \cite{2026-017}: $16$ cells, two sector bending magnets
+($\rho = 20\,\mathrm{m}$) per cell sliced into $20$ pieces each side, thin quadrupole magnets of focal length $4\,\mathrm{m}$,
+$\nu_x = 5.599$, $\nu_y = 5.332$, $\max D_x = 2.4\,\mathrm{m}$, with a thin sextupole magnet after every quadrupole magnet
+($m l = +0.8$ and $-1.5\,\mathrm{m}^{-2}$ after the focusing and the defocusing quadrupole). The reference is a direct calculation with the
+exact fixed-$\delta$ maps (canonical variables, slope $p/P$ in the drifts, $h^2/P$ in the bends, nonlinear sextupole kick, kick $\theta$ in $p$): the closed
+orbit of the full $x$--$y$ one-turn map is found by Newton iteration for $\delta = \pm10^{-5}$ and $\theta = \pm\theta_0$, and
+$\Delta D = [D(\theta_0) - D(-\theta_0)]/(2\theta_0)$, $D = [x_c(\delta) - x_c(-\delta)]/(2\delta)$. None of the closed forms is used.}%
+\ja{ノートブックでは次の確認を行っている。リングは \cite{2026-017} のもので，セル数 $16$，各セルに扇形偏向磁石（$\rho = 20\,\mathrm{m}$）2 台
+（それぞれ 20 個に分割），焦点距離 $4\,\mathrm{m}$ の薄肉四極磁石，$\nu_x = 5.599$，$\nu_y = 5.332$，$\max D_x = 2.4\,\mathrm{m}$ で，
+すべての四極磁石の後に薄肉六極磁石を置く（集束四極磁石の後に $m l = +0.8$，発散四極磁石の後に $-1.5\,\mathrm{m}^{-2}$）。基準は，固定 $\delta$ の厳密な写像
+（正準変数，ドリフトでは傾き $p/P$，偏向磁石では $h^2/P$，非線形な六極磁石のキック，$p$ へのキック $\theta$）による直接計算である。
+$x$--$y$ 結合を含む 1 周写像の閉軌道を Newton 法で $\delta = \pm10^{-5}$，$\theta = \pm\theta_0$ について求め，
+$\Delta D = [D(\theta_0) - D(-\theta_0)]/(2\theta_0)$，$D = [x_c(\delta) - x_c(-\delta)]/(2\delta)$ とする。閉じた式は使っていない。}
+\begin{itemize}
+  \item \en{With sympy: the $\delta\theta$ coefficients of the equations of motion (\eqref{eq:x11} and the vertical one with \eqref{eq:kappa_y}), the three reductions \eqref{eq:product}, and the three pieces of $F$.}%
+        \ja{sympy により，運動方程式の $\delta\theta$ の係数（式 \eqref{eq:x11} と，式 \eqref{eq:kappa_y} を持つ鉛直方向のもの），三つの積和の公式 \eqref{eq:product}，$F$ の三つの場合を確認した。}
+  \item \en{Methods A and B against the direct calculation, for kicks at three places in both planes: the relative difference (to the maximum response, about $10^2$ to $10^3\,\mathrm{m/rad}$) is
+    $1.1$ to $3.3\times10^{-6}$ for both methods, and the two methods differ by $\le 1.7\times10^{-15}$. The residual is the trapezoid quadrature of the bend weights
+    (it falls by $4.0$ each time the number of slices is doubled: $1.4\times10^{-4}$, $3.5\times10^{-5}$, $8.6\times10^{-6}$, $2.1\times10^{-6}$ for $5$, $10$, $20$, $40$ slices without sextupole magnets)
+    and the $O(\theta_0^2)$ nonlinearity (relative $1.0\times10^{-4}$ for $\theta_0 = 10^{-4}$ and below the quadrature level for $\theta_0 \le 10^{-5}$).}%
+        \ja{3 か所のキックと二つの面について，方法 A と B を直接計算と比べた。最大の応答（$10^2$ から $10^3\,\mathrm{m/rad}$ 程度）に対する相対差は，
+    どちらの方法も $1.1$ から $3.3\times10^{-6}$ で，二つの方法の差は $1.7\times10^{-15}$ 以下である。残差は偏向磁石の重みの台形則による求積誤差
+    （六極磁石なしで分割数を $5$，$10$，$20$，$40$ としたときの $1.4\times10^{-4}$，$3.5\times10^{-5}$，$8.6\times10^{-6}$，$2.1\times10^{-6}$ のように，分割数を倍にするごとに $4.0$ 分の 1 になる）と，
+    $O(\theta_0^2)$ の非線形性（$\theta_0 = 10^{-4}$ で相対 $1.0\times10^{-4}$，$\theta_0 \le 10^{-5}$ では求積誤差の水準以下）である。}
+  \item \en{Contributions in the horizontal plane (kick at index $181$): the largest values of the three terms are $4.3$ (kick), $113$ (focusing elements), and $861\,\mathrm{m/rad}$ (sextupole magnets),
+    so the sextupole feed-down dominates in this ring. The sextupole part agrees with the difference of the direct calculations with and without sextupole magnets
+    ($2.0\times10^{-6}$), and kick plus focusing elements agrees with the direct calculation without sextupole magnets ($1.3\times10^{-6}$).}%
+        \ja{水平面の各寄与（インデックス $181$ のキック）: 三つの項の最大値は，キックが $4.3$，集束要素が $113$，六極磁石が $861\,\mathrm{m/rad}$ で，このリングでは
+    六極磁石のフィードダウンが支配的である。六極磁石の部分は，六極磁石ありとなしの直接計算の差と一致し（$2.0\times10^{-6}$），キックと集束要素の和は
+    六極磁石なしの直接計算と一致する（$1.3\times10^{-6}$）。}
+  \item \en{A horizontal kick leaves $D_y$ unchanged and a vertical kick leaves $D_x$ unchanged (exactly zero in the direct calculation, because the sextupole terms
+    couple the planes only through products of orbits that are not both nonzero at this order).}%
+        \ja{水平キックは $D_y$ を変えず，鉛直キックは $D_x$ を変えない（直接計算で厳密に 0 である。この次数では，六極磁石の項が二つの面を結合するのは，
+    二つとも 0 でない軌道の積だけだからである）。}
+\end{itemize}
+
+% no slide: the checks are summarized in the notebook and in the summary slides.
+
+\section{\en{Summary and open points}\ja{まとめと未解決の点}}
+
+\en{A thin steering kick $\theta$ at $s_0$ changes the dispersion of the plane concerned by}%
+\ja{位置 $s_0$ の薄肉ステアリングキック $\theta$ は，対象の面の分散関数を}
+\begin{equation}
+  \begin{gathered}
+  \Delta D(s) = \theta\Bigl[-G(s;s_0) + \oint G(s;s')\,\kappa(s')\,G(s';s_0)\,\mathrm{d}s'\Bigr], \\
+  \kappa_x = h^2 + k - m D_x, \quad \kappa_y = -k + m D_x ,
+  \end{gathered}
+  \label{eq:summary}
+\end{equation}
+\en{where the convolution has the closed form \eqref{eq:conv} with the weights \eqref{eq:weights} of the elements, and equals
+$\partial_\delta G$ of \eqref{eq:dG_closed}. Open points and extensions not treated here:}%
+\ja{だけ変える。畳み込みは，要素の重み \eqref{eq:weights} を用いた閉じた式 \eqref{eq:conv} で書け，式 \eqref{eq:dG_closed} の $\partial_\delta G$ に等しい。
+本メモで扱わない点と拡張を次に挙げる。}
+\begin{enumerate}
+  \item \en{A ring with a vertical dispersion or coupling in the ideal optics (the planes then mix at first order).}%
+        \ja{理想オプティクスに鉛直分散や結合のあるリング（面が 1 次で混ざる）。}
+  \item \en{Second order in $\theta$ (the dispersion change that is quadratic in the COD) and the nonlinearity of the sextupole magnets beyond the feed-down.}%
+        \ja{$\theta$ の 2 次（COD について 2 次の分散関数の変化）と，フィードダウン以外の六極磁石の非線形性。}
+  \item \en{$R_{56}$, the momentum compaction, and the circumference change caused by the kick; the equivalence with the finite-amplitude dispersion of \cite{2026-005}
+    term by term.}%
+        \ja{キックが起こす $R_{56}$，モーメンタムコンパクション，周長の変化。\cite{2026-005} の有限振幅の分散関数との項ごとの同等性。}
+  \item \en{A comparison with a full beam-dynamics code for the real ring, which is outside the scope of this memo.}%
+        \ja{実際のリングに対する，完全なビームダイナミクスのコードとの比較。本メモの範囲外である。}
+\end{enumerate}
+
+% Slides for this section.
+\slidetitle{\en{Summary}\ja{まとめ}}
+\slidemath{\Delta D = \theta\Bigl[-G(s;s_0) + \oint G(s;s')\,\kappa(s')\,G(s';s_0)\,\mathrm{d}s'\Bigr]}
+\slidemath{\kappa_x = h^2 + k - m\,D_x, \qquad \kappa_y = -k + m\,D_x}
+\slidepoint{\en{Closed form with three weights per element; equals d G / d delta}%
+            \ja{要素ごとに三つの重みの閉じた式。dG/dδ に等しい}}
+\slidepoint{\en{Verified against a direct closed-orbit calculation with sextupoles}%
+            \ja{六極磁石を含む閉軌道の直接計算で確認}}
+
+\printbibliography[title={\en{References}\ja{参考文献}}]
+
+\section*{\en{License}\ja{ライセンス}}
+\en{This document is licensed under CC BY 4.0. Code snippets are GPL-3.0-or-later. See \texttt{LICENSING.md}.}%
+\ja{本文書は CC BY 4.0 で提供する。コードの断片は GPL-3.0-or-later である。詳細は \texttt{LICENSING.md} を参照すること。}
+
+\end{document}

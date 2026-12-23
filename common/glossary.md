@@ -16,6 +16,7 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `betatron_phase_advance` | betatron phase advance | ベータトロン位相進み | — | — |
 | `betatron_tune` | betatron tune | ベータトロンチューン | — | — |
 | `canonical` | canonical | 正準 | — | — |
+| `chromaticity` | chromaticity | クロマティシティ | — | — |
 | `closed_orbit` | closed orbit | 閉軌道 | — | — |
 | `closed_orbit_distortion` | closed-orbit distortion | 閉軌道のひずみ | — | Abbreviated COD. |
 | `conjugate` | conjugate | 共役 | — | — |
@@ -31,6 +32,7 @@ used; `common/python/tests/test_topics_glossary.py` fails when one of them appea
 | `equation_of_motion` | equation of motion | 運動方程式 | — | — |
 | `equilibrium_point` | equilibrium point | 平衡点 | — | — |
 | `expansion` | expansion | 展開 | — | Taylor or series expansion. Write 2 次まで展開 for expansion to second order. |
+| `feed_down` | feed-down | フィードダウン | — | — |
 | `floquet_theorem` | Floquet theorem | フロケの定理 | — | — |
 | `focal_length` | focal length | 焦点距離 | — | — |
 | `focusing` | focusing | 集束 | 収束 | 集束 for beam focusing. 収束 is for numerical convergence. |
